@@ -175,6 +175,33 @@ a{color:inherit}
 .o-det .w-box{transform:translateY(20px) scale(.97)}
 .o-det.show .w-box{transform:none}
 
+/* ================= 6. ANI KÜRESİ + ================= */
+#d-orb2{background:#03040a;overflow:hidden;user-select:none;cursor:grab}
+#d-orb2.drag{cursor:grabbing}
+.q-sky{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;will-change:transform;pointer-events:none}
+.q-sky i{position:absolute;width:80vmax;height:80vmax;border-radius:50%;animation:qDrift 46s ease-in-out infinite alternate;will-change:transform}
+.q-sky i:nth-child(1){left:10%;top:15%;background:radial-gradient(circle,rgba(84,96,255,.42),transparent 64%)}
+.q-sky i:nth-child(2){left:45%;top:40%;background:radial-gradient(circle,rgba(190,70,200,.32),transparent 64%);animation-duration:58s;animation-delay:-20s}
+.q-sky i:nth-child(3){left:20%;top:52%;background:radial-gradient(circle,rgba(255,150,80,.26),transparent 62%);animation-duration:70s;animation-delay:-35s}
+.q-sky i:nth-child(4){left:52%;top:5%;background:radial-gradient(circle,rgba(40,190,210,.26),transparent 62%);animation-duration:64s;animation-delay:-10s}
+@keyframes qDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(9vmax,-6vmax) scale(1.18)}100%{transform:translate(-7vmax,8vmax) scale(.92)}}
+.q-stars{position:absolute;left:-512px;top:-512px;right:-512px;bottom:-512px;background-repeat:repeat;will-change:transform;pointer-events:none}
+#qStars1{opacity:.75}
+#qStars2{animation:qTw 5s ease-in-out infinite alternate}
+@keyframes qTw{to{opacity:.55}}
+.q-scene{position:absolute;inset:0;perspective:520px;perspective-origin:50% 50%}
+#d-orb2 .o-t .in{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s,opacity .3s}
+#d-orb2 .o-t:hover .in,#d-orb2 .o-t.sel .in{transform:scale(1.45);box-shadow:0 0 0 2px #fff,0 0 60px rgba(255,220,160,.55)}
+#d-orb2 .o-t.gone .in{opacity:0}
+.q-fly{position:fixed;z-index:200;overflow:hidden;border-radius:5px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.15);pointer-events:none;
+  transition-property:left,top,width,height,border-radius;transition-timing-function:cubic-bezier(.65,0,.25,1)}
+.q-fly img,.q-fly .ph{width:100%;height:100%;object-fit:cover;display:block}
+#qDet{transition:opacity .6s ease}
+#qDet .pv{visibility:hidden}
+#qDet .pv.vis{visibility:visible}
+#qDet .w-box > div:last-child{opacity:0;transform:translateX(24px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#qDet.show .w-box > div:last-child{opacity:1;transform:none;transition-delay:.35s}
+
 @media (max-width:760px){
   #switch{font-size:11px}#switch button{padding:7px 9px}#switch a{display:none}
   .c-card{width:180px;height:270px;margin:-135px 0 0 -90px}
@@ -192,6 +219,7 @@ a{color:inherit}
   <button data-d="wall">Afiş duvarı</button>
   <button data-d="ring">Döner galeri</button>
   <button data-d="orb">Anı küresi</button>
+  <button data-d="orb2">Anı küresi +</button>
   <a href="./">← Asıl site</a>
 </nav>
 <div id="loading">YÜKLENİYOR…</div>
@@ -246,6 +274,18 @@ a{color:inherit}
   <div class="o-count"><b id="oCount"></b>Sürükle — etrafına bak<br>Tekerlek — yaklaş / uzaklaş<br>Bir anıya tıkla — içine gir</div>
   <div class="o-info" id="oInfo"></div>
   <div class="o-det" id="oDet"><div class="w-box" id="oBox"></div></div>
+</section>
+
+<!-- 6. Anı küresi + -->
+<section class="demo" id="d-orb2">
+  <div class="q-sky" id="qSky"><i></i><i></i><i></i><i></i></div>
+  <div class="q-stars" id="qStars1"></div><div class="q-stars" id="qStars2"></div>
+  <div class="q-scene"><div class="o-world" id="qWorld"></div></div>
+  <div class="o-light"></div>
+  <div class="o-year" id="qYear"></div>
+  <div class="o-count"><b id="qCount"></b>Sürükle — etrafına bak<br>Tekerlek — yaklaş / uzaklaş<br>Bir anıya tıkla — içine gir</div>
+  <div class="o-info" id="qInfo"></div>
+  <div class="o-det" id="qDet"><div class="w-box" id="qBox"></div></div>
 </section>
 
 <script>
@@ -649,8 +689,166 @@ const Orb = (() => {
   };
 })();
 
+/* ================= 6. ANI KÜRESİ + ================= */
+const Orb2 = (() => {
+  const root = $('#d-orb2'), world = $('#qWorld'), sky = $('#qSky'), st1 = $('#qStars1'), st2 = $('#qStars2'), det = $('#qDet');
+  const RAD = Math.PI / 180, P = 520, R = 900, T = 512;
+  let built = false, tiles = [], raf = 0, last = 0, drag = null, anim = null, hov = null, shown = null, paused = false, focus = null, idleAt = 0, spin = 0, flying = null;
+  const cur = { y: 0, p: 0, d: 0 }, tgt = { y: 0, p: 0, d: 0 }, vel = { y: 0, p: 0 };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const smooth = (rate, dt) => 1 - Math.exp(-rate * dt);              // kare hızından bağımsız yumuşatma
+  function starTile(n, maxR, alpha, seed){
+    const c = document.createElement('canvas'); c.width = c.height = T; const g = c.getContext('2d');
+    let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < n; i++){
+      const r = rnd() * maxR + .3; g.globalAlpha = alpha * (.35 + rnd() * .65);
+      g.fillStyle = rnd() < .15 ? '#ffe2b8' : rnd() < .3 ? '#b8ccff' : '#fff';
+      g.beginPath(); g.arc(rnd() * T, rnd() * T, r, 0, 7); g.fill();
+    }
+    return c.toDataURL();
+  }
+  function build(){
+    const W = 58, H = 87, G = 42, latStep = (H + G) / R / RAD, rows = [];
+    for (let lat = 0; lat <= 58; lat += latStep){ rows.push(lat); if (lat) rows.push(-lat); }
+    rows.sort((a, b) => Math.abs(a) - Math.abs(b));
+    let k = 0; const frag = document.createDocumentFragment();
+    for (const lat of rows){
+      const n = Math.floor(2 * Math.PI * R * Math.cos(lat * RAD) / (W + G)), off = (k * 7) % 360;
+      for (let i = 0; i < n; i++){
+        const lon = off + i * 360 / n, it = desc[k % desc.length]; k++;
+        const el = document.createElement('div'); el.className = 'o-t';
+        el.style.cssText = `width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px;transform:rotateY(${lon.toFixed(2)}deg) rotateX(${lat.toFixed(2)}deg) translateZ(${-R}px);opacity:${(.55 + ((k * 37) % 45) / 100).toFixed(2)}`;
+        el.innerHTML = `<div class="in">${img(it)}</div>`; el.dataset.id = it.id;
+        const ca = Math.cos(lat * RAD);
+        tiles.push({ el, lat, lon, x: -ca * Math.sin(lon * RAD), y: Math.sin(lat * RAD), z: -ca * Math.cos(lon * RAD), vis: true });
+        frag.appendChild(el);
+      }
+    }
+    world.appendChild(frag);
+    $('#qCount').textContent = `${tiles.length} anı`;
+    st1.style.backgroundImage = `url(${starTile(140, .9, .7, 7)})`;
+    st2.style.backgroundImage = `url(${starTile(45, 1.6, .95, 99)})`;
+
+    root.addEventListener('wheel', e => { e.preventDefault(); if (focus || anim) return; tgt.d = clamp(tgt.d - e.deltaY * .7, -260, 560); idleAt = performance.now(); }, { passive:false });
+    root.addEventListener('pointerdown', e => {
+      if (e.target.closest('#switch,.o-det') || anim || focus) return;
+      drag = { x:e.clientX, y:e.clientY, lx:e.clientX, ly:e.clientY, t:performance.now(), moved:0, tile:e.target.closest('.o-t') };
+      vel.y = vel.p = 0; root.classList.add('drag');
+    });
+    addEventListener('pointermove', e => {
+      root.style.setProperty('--x', e.clientX + 'px'); root.style.setProperty('--y', e.clientY + 'px');
+      if (!drag) return;
+      const now = performance.now(), dt = Math.max(.008, (now - drag.t) / 1000), dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
+      const s = .11 * P / (P + Math.max(0, cur.d) * 1.6);              // yakınken daha ince ayar
+      drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y));
+      tgt.y += dx * s; tgt.p = clamp(tgt.p - dy * s, -50, 50);
+      vel.y = vel.y * .5 + (dx * s / dt) * .5; vel.p = vel.p * .5 + (-dy * s / dt) * .5;
+      drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now; idleAt = now;
+    });
+    addEventListener('pointerup', () => {
+      if (!drag) return; const d = drag; drag = null; root.classList.remove('drag');
+      if (performance.now() - d.t > 90){ vel.y = vel.p = 0; }          // durup bıraktıysa süzülme yok
+      if (d.moved < 6 && d.tile && active === 'orb2'){ vel.y = vel.p = 0; const t = tiles.find(t => t.el === d.tile); if (t) openTile(t); }
+    });
+    world.addEventListener('mouseover', e => { if (focus) return; const t = e.target.closest('.o-t'); hov = t ? items.find(i => i.id === t.dataset.id) : null; });
+    world.addEventListener('mouseout', e => { if (!e.relatedTarget?.closest?.('.o-t')) hov = null; });
+    det.addEventListener('click', closeTile);
+    built = true;
+  }
+  function tween(to, dur, done){ anim = { from: { ...cur }, to, t0: performance.now(), dur, done }; }
+  function openTile(t){
+    if (focus || anim) return;
+    focus = t; hov = null; t.el.classList.add('sel');
+    let ty = -t.lon; ty += 360 * Math.round((cur.y - ty) / 360);    // en kısa yoldan dön
+    focus.back = { y: ty, p: clamp(-t.lat, -50, 50) * .4, d: 0 };
+    tween({ y: ty, p: clamp(-t.lat, -50, 50), d: 590 }, 1300, () => showDetail(t));
+  }
+  function flyEl(it, from, to, ms, done){                             // kutunun görseli panelin afişine dönüşür
+    const f = document.createElement('div'); f.className = 'q-fly'; f.innerHTML = img(it);
+    Object.assign(f.style, { left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px' });
+    document.body.appendChild(f); void f.offsetWidth;
+    f.style.transitionDuration = ms + 'ms';
+    Object.assign(f.style, { left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px', borderRadius: (to.width > 150 ? 8 : 5) + 'px' });
+    setTimeout(() => { done && done(); f.remove(); }, ms + 30);
+    return f;
+  }
+  function showDetail(t){
+    const it = items.find(i => i.id === t.el.dataset.id); info(it);
+    const facts = [[it.type==='film'?'İzlendi':'Son oynama', fmtDate(it.date)]];
+    if (it.type==='game') facts.push(['Süre', `${(it.playtime||0).toLocaleString('tr')} saat`]); else if (it.extra) facts.push(['Yapım', it.extra]);
+    facts.push(['Puan', it.rating ? stars(it.rating) : '—']);
+    $('#qBox').innerHTML = `<div class="pv">${img(it)}</div><div><small>${it.type==='film'?'Film':'Oyun'}</small><h2>${esc(it.title)}</h2>
+      <div class="meta">${facts.map(([a,b])=>`<div><span>${esc(a)}</span>${esc(b)}</div>`).join('')}</div>
+      <p>${esc(it.note || (it.type==='game' ? 'Kütüphanende bekleyen bir hikâye.' : 'Henüz bir not yazılmamış.'))}</p><div class="close">Kapatmak için bir yere tıkla</div></div>`;
+    det.classList.add('show');
+    const pv = $('#qBox .pv'), from = t.el.querySelector('.in').getBoundingClientRect();
+    t.el.classList.add('gone');
+    requestAnimationFrame(() => { const to = pv.getBoundingClientRect(); flyEl(it, from, to, 750, () => pv.classList.add('vis')); });
+  }
+  function closeTile(){
+    if (!focus || anim || !det.classList.contains('show')) return;
+    const t = focus, it = items.find(i => i.id === t.el.dataset.id), pv = $('#qBox .pv');
+    const from = pv.getBoundingClientRect(), to = t.el.querySelector('.in').getBoundingClientRect();
+    pv.classList.remove('vis'); det.classList.remove('show');
+    flyEl(it, from, to, 600, () => {
+      t.el.classList.remove('gone');
+      tween(t.back, 1200, () => { t.el.classList.remove('sel'); focus = null; idleAt = performance.now(); });
+    });
+  }
+  function info(it){
+    if (it === shown) return; shown = it;
+    const el = $('#qInfo');
+    el.innerHTML = it ? `<h2>${esc(it.title)}</h2><p>${it.type==='film'?'Film':'Oyun'} · ${esc(metaLine(it))}${it.rating ? ` · <b>${'★'.repeat(it.rating)}</b>` : ''}</p>` : '';
+    el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+    if (it) $('#qYear').textContent = it.date.slice(0, 4);
+  }
+  const wrap = (v, m) => ((v % m) + m) % m - m;
+  function frame(now){
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (anim){
+      const k = Math.min(1, (now - anim.t0) / anim.dur), e = ease(k);
+      for (const a of ['y', 'p', 'd']){ cur[a] = anim.from[a] + (anim.to[a] - anim.from[a]) * e; tgt[a] = cur[a]; }
+      if (k >= 1){ const d = anim.done; anim = null; d && d(); }
+    } else {
+      const want = paused || focus || hov || drag ? 0 : 2.4;
+      spin += (want - spin) * smooth(want ? .8 : 3.5, dt);           // dönüş yumuşakça başlar ve durur
+      if (!drag){
+        tgt.y += (vel.y + spin) * dt; tgt.p = clamp(tgt.p + vel.p * dt, -50, 50);
+        const f = Math.exp(-dt * 2.4); vel.y *= f; vel.p *= f;
+        if (!focus && now - idleAt > 2500) tgt.p += (0 - tgt.p) * smooth(.35, dt);
+      }
+      const a = smooth(drag ? 16 : 9, dt);
+      cur.y += (tgt.y - cur.y) * a; cur.p += (tgt.p - cur.p) * a; cur.d += (tgt.d - cur.d) * smooth(4.5, dt);
+    }
+    world.style.transform = `translateZ(${(P + cur.d).toFixed(1)}px) rotateX(${cur.p.toFixed(3)}deg) rotateY(${cur.y.toFixed(3)}deg)`;
+    // arka fon: yıldızlar iki farklı derinlikte kayar, bulutsu yavaşça döner
+    const z = 1 + cur.d / 2400;
+    st1.style.transform = `translate3d(${wrap(cur.y * 4, T).toFixed(1)}px,${wrap(cur.p * 4, T).toFixed(1)}px,0) scale(${z.toFixed(3)})`;
+    st2.style.transform = `translate3d(${wrap(cur.y * 9, T).toFixed(1)}px,${wrap(cur.p * 9, T).toFixed(1)}px,0) scale(${(z * 1.04).toFixed(3)})`;
+    sky.style.transform = `rotate(${(cur.y * .25).toFixed(2)}deg) translate3d(0,${(cur.p * 3).toFixed(1)}px,0) scale(${(1 + cur.d / 1600).toFixed(3)})`;
+    const cy = Math.cos(cur.y * RAD), sy = Math.sin(cur.y * RAD), cp = Math.cos(cur.p * RAD), sp = Math.sin(cur.p * RAD), lim = -(cur.d + 60) / R;
+    for (const o of tiles){
+      const z1 = -o.x * sy + o.z * cy, z2 = o.y * sp + z1 * cp, v = z2 < Math.min(-.2, lim);
+      if (v !== o.vis){ o.vis = v; o.el.style.visibility = v ? '' : 'hidden'; }
+    }
+    if (!focus) info(hov);
+    raf = requestAnimationFrame(frame);
+  }
+  return {
+    start(){ if (!built) build(); last = performance.now(); raf = requestAnimationFrame(frame); },
+    stop(){ cancelAnimationFrame(raf); },
+    key(e){
+      if (e.key === ' '){ e.preventDefault(); paused = !paused; }
+      if (e.key === 'Escape') closeTile();
+      if (focus) return;
+      if (e.key === 'ArrowRight') vel.y -= 30; if (e.key === 'ArrowLeft') vel.y += 30;
+      if (e.key === 'ArrowUp') vel.p += 30; if (e.key === 'ArrowDown') vel.p -= 30;
+    }
+  };
+})();
+
 /* ---------- Stil seçici ---------- */
-const DEMOS = { modern: Modern, cover: Cover, wall: Wall, ring: Ring, orb: Orb };
+const DEMOS = { modern: Modern, cover: Cover, wall: Wall, ring: Ring, orb: Orb, orb2: Orb2 };
 let active = null;
 function open(name){
   if (!DEMOS[name]) name = 'modern';
@@ -663,7 +861,7 @@ function open(name){
 }
 $('#switch').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.d); });
 addEventListener('keydown', e => {
-  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'ring', '5':'orb' }[e.key]; if (n) return open(n);
+  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'ring', '5':'orb', '6':'orb2' }[e.key]; if (n) return open(n);
   if (active) DEMOS[active].key(e);
 });
 
