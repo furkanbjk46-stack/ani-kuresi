@@ -118,44 +118,71 @@ a{color:inherit}
 .w-box p{margin-top:20px;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;line-height:1.5;color:#d8d8d8;max-width:40ch}
 .w-box .close{margin-top:26px;font-size:12px;letter-spacing:.24em;color:#9a9a9a;text-transform:uppercase}
 
-/* ================= 4. YILLIK ================= */
-#d-year{background:#0b0a0d;overflow-y:auto;overflow-x:hidden;transition:background-color 1.2s ease;scrollbar-width:thin;scrollbar-color:#333 transparent}
-.y-intro{height:92vh;display:flex;flex-direction:column;justify-content:center;padding:0 7vw}
-.y-intro small{font-size:12px;letter-spacing:.4em;color:#ff6b3d;text-transform:uppercase;font-weight:600}
-.y-intro h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(80px,13vw,200px);line-height:.86;margin-top:14px}
-.y-intro p{margin-top:22px;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:#b9b4ab;max-width:34ch;line-height:1.45}
-.y-intro .cue{margin-top:46px;font-size:12px;letter-spacing:.3em;color:#777;text-transform:uppercase;animation:yCue 2s ease-in-out infinite}
-@keyframes yCue{50%{transform:translateY(8px);opacity:.5}}
-.y-sec{position:relative;display:grid;grid-template-columns:minmax(260px,38%) 1fr;gap:4vw;padding:12vh 7vw 14vh}
-.y-left{position:sticky;top:90px;align-self:start}
-.y-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(120px,19vw,300px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85)}
-.y-sec.on .y-num{color:#fff;-webkit-text-stroke:0;transition:color .6s}
-.y-stats{display:flex;gap:28px;margin-top:22px}
-.y-stats div b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:42px;line-height:1;color:#ffc24a}
-.y-stats div span{font-size:11px;letter-spacing:.24em;color:#8f8a82;text-transform:uppercase}
-.y-bars{display:flex;align-items:flex-end;gap:5px;height:70px;margin-top:30px}
-.y-bars i{flex:1;background:rgba(255,255,255,.22);border-radius:2px 2px 0 0;position:relative;min-height:2px}
-.y-bars i::after{content:attr(data-m);position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font-size:9px;font-style:normal;letter-spacing:.05em;color:#77726b}
-.y-best{margin-top:44px;font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#c9c3b8;line-height:1.5;max-width:30ch}
-.y-best b{font-style:normal;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.24em;color:#8f8a82;text-transform:uppercase;display:block;margin-bottom:6px}
-.y-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
-.y-col{display:flex;flex-direction:column;gap:18px;will-change:transform}
-.y-col:nth-child(2){margin-top:90px}.y-col:nth-child(3){margin-top:30px}
-.y-t{position:relative;cursor:default}
-.y-t .im{aspect-ratio:2/3;border-radius:5px;overflow:hidden;background:#1a1a1a;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.y-t:hover .im{transform:translateY(-6px)}
-.y-t img,.y-t .ph{width:100%;height:100%;object-fit:cover;display:block}
-.y-t figcaption{margin-top:9px;font-size:13px;line-height:1.35}
-.y-t figcaption span{display:block;font-size:11px;color:#8f8a82;letter-spacing:.06em;margin-top:2px}
-.y-more{grid-column:1/-1;font-size:12px;letter-spacing:.26em;color:#7c776f;text-transform:uppercase;text-align:right;margin-top:10px}
+/* ================= 4. SİNEMA SALONU ================= */
+#d-hall{background:#060304;overflow:hidden;--sw:min(80vw,calc((100vh - 300px) * 2.2));--sh:calc(var(--sw) / 2.2);--st:max(80px,12vh)}
+.h-spill{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:blur(90px) saturate(1.6);opacity:.28;transition:opacity 1s}
+#d-hall.shut .h-spill{opacity:.06}
+.h-wall{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 35%,transparent 30%,rgba(6,3,4,.9) 80%)}
+.h-screen{position:absolute;left:50%;top:var(--st);width:var(--sw);height:var(--sh);transform:translateX(-50%);background:#0d0b0c;overflow:hidden;
+  box-shadow:0 0 0 6px #120c0d,0 0 0 8px #241718,0 30px 120px rgba(255,240,220,.12)}
+.h-blur,.h-img{position:absolute;inset:0;background-position:center;background-repeat:no-repeat;transition:opacity .5s}
+.h-blur{background-size:cover;filter:blur(30px) brightness(.55);transform:scale(1.15)}
+.h-img{background-size:cover}
+.h-img.tall{background-size:contain}
+#d-hall.shut .h-img,#d-hall.shut .h-blur{opacity:0}
+.h-flick{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);animation:hFlick .12s steps(2) infinite}
+@keyframes hFlick{50%{opacity:.6}}
+.h-cred{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:4% 5%;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}
+.h-cred small{font-size:11px;letter-spacing:.5em;color:rgba(255,255,255,.65);text-transform:uppercase}
+.h-cred h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(26px,3.6vw,58px);line-height:1.05;margin-top:8px}
+.h-cred.swap > *{animation:hCred 1.6s cubic-bezier(.2,.8,.2,1) both}
+.h-cred.swap > :nth-child(2){animation-delay:.25s}
+@keyframes hCred{from{opacity:0;letter-spacing:.35em;filter:blur(6px)}}
+/* perdeler */
+.h-cur{position:absolute;top:calc(var(--st) - 30px);height:calc(var(--sh) + 60px);width:calc(var(--sw) / 2 + 60px);z-index:3;transition:transform 1s cubic-bezier(.7,0,.25,1);
+  background:repeating-linear-gradient(90deg,#4a0b10 0,#7c1620 22px,#a32230 34px,#6a121a 48px,#3a070b 60px);box-shadow:inset 0 -40px 60px rgba(0,0,0,.6),0 0 40px rgba(0,0,0,.8)}
+.h-cur::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 18%,transparent 80%,rgba(0,0,0,.5))}
+.h-cur.l{right:50%;transform:translateX(calc(-1 * var(--sw) / 2 + 40px));border-radius:0 0 40% 0}
+.h-cur.r{left:50%;transform:translateX(calc(var(--sw) / 2 - 40px));border-radius:0 0 0 40%}
+#d-hall.shut .h-cur.l,#d-hall.shut .h-cur.r{transform:none}
+.h-val{position:absolute;left:50%;top:calc(var(--st) - 46px);width:calc(var(--sw) + 140px);height:52px;transform:translateX(-50%);z-index:4;border-radius:0 0 12px 12px;
+  background:repeating-linear-gradient(90deg,#5c0e15 0,#8e1b27 18px,#5c0e15 36px);box-shadow:0 10px 24px rgba(0,0,0,.7)}
+/* projektör ışığı */
+.h-beam{position:absolute;left:0;right:0;bottom:0;height:calc(100% - var(--st) - var(--sh) * .5);z-index:2;pointer-events:none;
+  background:linear-gradient(0deg,rgba(255,244,220,.11),rgba(255,244,220,.03) 60%,rgba(255,244,220,0));clip-path:polygon(48.6% 100%,51.4% 100%,82% 0,18% 0);mix-blend-mode:screen;animation:hBeam 3s ease-in-out infinite}
+@keyframes hBeam{50%{opacity:.75}}
+.h-dust{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.h-dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(255,245,225,.7);animation:hDust linear infinite}
+@keyframes hDust{0%{transform:translate(0,0);opacity:0}20%,80%{opacity:.8}100%{transform:translate(var(--dx),-120px);opacity:0}}
+/* koltuklar */
+.h-seats{position:absolute;left:-40px;right:-40px;bottom:0;height:23vh;z-index:5;pointer-events:none}
+.h-row{position:absolute;left:0;right:0;bottom:0;height:100%;background:
+  radial-gradient(ellipse 15px 18px at 50% 38%,#030102 96%,transparent 100%) 0 0/84px 100% repeat-x,
+  radial-gradient(ellipse 38px 70% at 50% 100%,#070304 97%,transparent 100%) 0 0/84px 100% repeat-x}
+.h-row.b{height:72%;opacity:.95;transform:translateX(42px) scale(.82);transform-origin:50% 100%;bottom:9vh;filter:brightness(1.6)}
+.h-row.a{z-index:1}
+/* bilet */
+.h-ticket{position:absolute;right:3vw;bottom:4vh;z-index:6;display:flex;transform:rotate(-4deg);filter:drop-shadow(0 14px 30px rgba(0,0,0,.7));transition:transform .5s,opacity .4s}
+#d-hall.shut .h-ticket{transform:rotate(-12deg) translateY(30px);opacity:0}
+.h-tk{background:#efe3c8;color:#2a1a12;padding:14px 18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;min-width:220px;max-width:280px;
+  -webkit-mask:radial-gradient(circle 7px at 100% 50%,transparent 97%,#000) ;mask:radial-gradient(circle 7px at 100% 50%,transparent 97%,#000)}
+.h-tk b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;letter-spacing:.03em;line-height:1;margin:6px 0 10px;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-tk .g{display:grid;grid-template-columns:repeat(3,auto);gap:4px 16px}
+.h-tk .g span{display:block;font-size:8px;color:#8a6f5c}
+.h-stub{background:#e2d2b0;color:#2a1a12;width:62px;border-left:2px dashed #b9a17e;display:grid;place-items:center;writing-mode:vertical-rl;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.12em;
+  -webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 97%,#000);mask:radial-gradient(circle 7px at 0 50%,transparent 97%,#000)}
+.h-nav{position:absolute;top:var(--st);height:var(--sh);width:calc((100vw - var(--sw)) / 2);z-index:6;font-size:44px;color:rgba(255,255,255,.25);transition:color .2s}
+.h-nav:hover{color:#fff}
+.h-nav.p{left:0}.h-nav.n{right:0}
+.h-help{position:absolute;left:3vw;bottom:4vh;z-index:6;font-size:11px;letter-spacing:.3em;color:#6d5a55;text-transform:uppercase}
 
 @media (max-width:760px){
   #switch{font-size:11px}#switch button{padding:7px 9px}#switch a{display:none}
   .c-card{width:180px;height:270px;margin:-135px 0 0 -90px}
   .w-box{grid-template-columns:1fr}.w-box .pv{width:160px;height:240px}
-  .y-sec{grid-template-columns:1fr}.y-left{position:relative;top:0}.y-grid{grid-template-columns:repeat(2,1fr)}.y-col:nth-child(3){display:none}
+  #d-hall{--sw:92vw}.h-ticket{transform:rotate(-4deg) scale(.8);transform-origin:100% 100%}.h-help{display:none}
 }
-@media (prefers-reduced-motion:reduce){.y-intro .cue{animation:none}}
+@media (prefers-reduced-motion:reduce){.h-flick,.h-beam,.h-dust{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -164,7 +191,7 @@ a{color:inherit}
   <button data-d="modern">Modern</button>
   <button data-d="cover">Kapak akışı</button>
   <button data-d="wall">Afiş duvarı</button>
-  <button data-d="year">Yıllık</button>
+  <button data-d="hall">Sinema salonu</button>
   <a href="./">← Asıl site</a>
 </nav>
 <div id="loading">YÜKLENİYOR…</div>
@@ -198,15 +225,17 @@ a{color:inherit}
   <div class="w-det" id="wDet"><div class="w-box" id="wBox"></div></div>
 </section>
 
-<!-- 4. Yıllık -->
-<section class="demo" id="d-year">
-  <div class="y-intro">
-    <small>Yıllık</small>
-    <h1 id="yRange"></h1>
-    <p>Her yıl bir bölüm. İzlediklerin, oynadıkların ve o yıldan aklında kalanlar.</p>
-    <div class="cue">↓ Aşağı kaydır</div>
-  </div>
-  <div id="ySecs"></div>
+<!-- 4. Sinema salonu -->
+<section class="demo shut" id="d-hall">
+  <div class="h-spill" id="hSpill"></div>
+  <div class="h-wall"></div>
+  <div class="h-screen"><div class="h-blur" id="hBlur"></div><div class="h-img" id="hImg"></div><div class="h-cred" id="hCred"></div><div class="h-flick"></div></div>
+  <div class="h-cur l"></div><div class="h-cur r"></div><div class="h-val"></div>
+  <div class="h-beam"></div><div class="h-dust" id="hDust"></div>
+  <div class="h-seats"><div class="h-row b"></div><div class="h-row a"></div></div>
+  <button class="h-nav p" id="hPrev" aria-label="Önceki">‹</button><button class="h-nav n" id="hNext" aria-label="Sonraki">›</button>
+  <div class="h-ticket"><div class="h-tk" id="hTk"></div><div class="h-stub" id="hStub"></div></div>
+  <div class="h-help">← → seans değiştir</div>
 </section>
 
 <script>
@@ -408,55 +437,50 @@ const Wall = (() => {
   };
 })();
 
-/* ================= 4. YILLIK ================= */
-const Year = (() => {
-  const root = $('#d-year'); let built = false, secs = [], ticking = false;
-  const PER = 24;
+/* ================= 4. SİNEMA SALONU ================= */
+const Hall = (() => {
+  const root = $('#d-hall'); let built = false, i = 0, seq = 0, timer = null, hold = 0;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const ratioOf = src => new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth / (im.naturalHeight || 1)); im.onerror = () => res(1.78); im.src = src; });
   function build(){
-    const years = [...new Set(desc.map(i=>i.date.slice(0,4)))];
-    $('#yRange').innerHTML = `${years[years.length-1]}<br>— ${years[0]}`;
-    $('#ySecs').innerHTML = years.map(y => {
-      const list = desc.filter(i=>i.date.startsWith(y));
-      const films = list.filter(i=>i.type==='film').length, games = list.filter(i=>i.type==='game');
-      const hours = Math.round(games.reduce((a,g)=>a+(g.playtime||0),0));
-      const per = Array.from({ length: 12 }, (_, m) => list.filter(i=>+i.date.slice(5,7)===m+1).length), mx = Math.max(1, ...per);
-      const best = [...list].sort((a,b)=>(b.rating||0)-(a.rating||0) || (b.playtime||0)-(a.playtime||0))[0];
-      const show = list.slice(0, PER), cols = [[],[],[]]; show.forEach((it,i)=>cols[i%3].push(it));
-      const tile = it => `<figure class="y-t"><div class="im">${img(it, true)}</div><figcaption>${esc(it.title)}<span>${esc(fmtDate(it.date))} · ${it.type==='film'?'Film':'Oyun'}</span></figcaption></figure>`;
-      return `<section class="y-sec" data-y="${y}">
-        <div class="y-left"><div class="y-num">${y}</div>
-          <div class="y-stats"><div><b>${films}</b><span>Film</span></div><div><b>${games.length}</b><span>Oyun</span></div><div><b>${hours.toLocaleString('tr')}</b><span>Saat oyun</span></div></div>
-          <div class="y-bars">${per.map((n,m)=>`<i data-m="${AY[m].slice(0,1)}" style="height:${(n/mx*100).toFixed(0)}%" title="${AY[m]}: ${n}"></i>`).join('')}</div>
-          ${best ? `<div class="y-best"><b>Yılın favorisi</b>${esc(best.title)}</div>` : ''}
-        </div>
-        <div class="y-grid">${cols.map(c=>`<div class="y-col">${c.map(tile).join('')}</div>`).join('')}
-          ${list.length > PER ? `<div class="y-more">+ ${list.length - PER} kayıt daha</div>` : ''}</div>
-      </section>`;
+    $('#hDust').innerHTML = Array.from({ length: 34 }, (_, k) => {
+      const x = 30 + ((k * 37) % 40), y = 45 + ((k * 53) % 50);
+      return `<i style="left:${x}%;top:${y}%;--dx:${((k * 29) % 60) - 30}px;animation-duration:${6 + (k % 7)}s;animation-delay:-${(k * 1.3) % 9}s"></i>`;
     }).join('');
-    secs = $$('.y-sec').map(el => ({ el, y: el.dataset.y, cols: [...el.querySelectorAll('.y-col')] }));
-    root.addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive:true });
+    $('#hPrev').onclick = () => { hold = Date.now() + 20000; go(i - 1); };
+    $('#hNext').onclick = () => { hold = Date.now() + 20000; go(i + 1); };
     built = true;
   }
-  function update(){
-    ticking = false; const vh = innerHeight; let act = null;
-    for (const s of secs){
-      const r = s.el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) continue;
-      const p = (vh - r.top) / (vh + r.height);            // 0..1 bölümün ekrandan geçişi
-      s.cols.forEach((c, i) => { const f = [-.10, .16, -.04][i]; c.style.transform = `translate3d(0,${((p - .5) * f * r.height).toFixed(1)}px,0)`; });
-      if (r.top < vh * .5 && r.bottom > vh * .5) act = s;
-    }
-    secs.forEach(s => s.el.classList.toggle('on', s === act));
-    root.style.backgroundColor = act ? `hsl(${(+act.y * 47) % 360} 22% 8%)` : '#0b0a0d';
+  async function go(n){
+    const L = desc.length; i = ((n % L) + L) % L; const it = desc[i], my = ++seq;
+    root.classList.add('shut');
+    const [src] = await Promise.all([firstOk(wideSrcs(it)), sleep(1050)]);
+    if (my !== seq) return;
+    const r = src ? await ratioOf(src) : 1.78; if (my !== seq) return;
+    const url = src ? `url("${src}")` : `linear-gradient(160deg,hsl(${hue(it.title)} 45% 30%),hsl(${(hue(it.title)+40)%360} 50% 10%))`;
+    $('#hImg').style.backgroundImage = $('#hBlur').style.backgroundImage = $('#hSpill').style.backgroundImage = url;
+    $('#hImg').classList.toggle('tall', r < 1.5);
+    const cred = $('#hCred');
+    cred.innerHTML = `<small>${it.type==='film' ? 'Bir film' : 'Bir oyun'} · ${esc(fmtDate(it.date))}</small><h2>${esc(it.title)}</h2>`;
+    cred.classList.remove('swap'); void cred.offsetWidth; cred.classList.add('swap');
+    const h = hue(it.id), row = 'ABCDEFGHJK'[h % 10], seat = 1 + (h % 24), salon = 1 + (h % 7);
+    const facts = [['Tarih', fmtDate(it.date)], ['Salon', salon], ['Koltuk', row + seat]];
+    if (it.type==='game') facts.push(['Süre', `${(it.playtime||0).toLocaleString('tr')} sa`]); else if (it.extra) facts.push(['Yapım', it.extra]);
+    if (it.rating) facts.push(['Puan', '★'.repeat(it.rating)]);
+    $('#hTk').innerHTML = `Sinema Rulosu · ${it.type==='film' ? 'Film' : 'Oyun'}<b>${esc(it.title)}</b><div class="g">${facts.map(([a,b])=>`<div><span>${esc(a)}</span>${esc(b)}</div>`).join('')}</div>`;
+    $('#hStub').textContent = `No ${String(desc.length - i).padStart(4, '0')}`;
+    root.classList.remove('shut');
   }
   return {
-    start(){ if (!built) build(); update(); },
-    stop(){},
-    key(e){ if (e.key==='ArrowDown') root.scrollBy({ top: innerHeight * .8, behavior:'smooth' }); if (e.key==='ArrowUp') root.scrollBy({ top: -innerHeight * .8, behavior:'smooth' }); }
+    start(){ if (!built) build(); go(i);
+      timer = setInterval(() => { if (Date.now() > hold) go(i + 1); }, 9000); },
+    stop(){ clearInterval(timer); seq++; root.classList.add('shut'); },
+    key(e){ if (e.key==='ArrowRight'){ hold = Date.now() + 20000; go(i + 1); } if (e.key==='ArrowLeft'){ hold = Date.now() + 20000; go(i - 1); } }
   };
 })();
 
 /* ---------- Stil seçici ---------- */
-const DEMOS = { modern: Modern, cover: Cover, wall: Wall, year: Year };
+const DEMOS = { modern: Modern, cover: Cover, wall: Wall, hall: Hall };
 let active = null;
 function open(name){
   if (!DEMOS[name]) name = 'modern';
@@ -469,7 +493,7 @@ function open(name){
 }
 $('#switch').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.d); });
 addEventListener('keydown', e => {
-  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'year' }[e.key]; if (n) return open(n);
+  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'hall' }[e.key]; if (n) return open(n);
   if (active) DEMOS[active].key(e);
 });
 
