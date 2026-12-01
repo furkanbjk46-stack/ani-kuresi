@@ -118,41 +118,44 @@ a{color:inherit}
 .w-box p{margin-top:20px;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;line-height:1.5;color:#d8d8d8;max-width:40ch}
 .w-box .close{margin-top:26px;font-size:12px;letter-spacing:.24em;color:#9a9a9a;text-transform:uppercase}
 
-/* ================= 4. ZAMAN TÜNELİ ================= */
-#d-tunnel{background:radial-gradient(circle at 50% 50%,#1b1426 0%,#0a0710 35%,#020104 75%);overflow:hidden;user-select:none;cursor:grab}
-#d-tunnel.drag{cursor:grabbing}
-.t-glow{position:absolute;left:50%;top:50%;width:46vmin;height:46vmin;margin:-23vmin 0 0 -23vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,190,120,.22),transparent 65%);animation:tPulse 4s ease-in-out infinite}
-@keyframes tPulse{50%{transform:scale(1.12);opacity:.7}}
-.t-lines{position:absolute;inset:0;opacity:.35;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.05) 0deg .4deg,transparent .4deg 9deg);
-  -webkit-mask:radial-gradient(circle at 50% 50%,transparent 6%,#000 60%);mask:radial-gradient(circle at 50% 50%,transparent 6%,#000 60%)}
-.t-space{position:absolute;inset:0;perspective:700px;perspective-origin:50% 50%}
-.t-world{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
-.t-p{position:absolute;width:150px;height:225px;margin:-112px 0 0 -75px;border-radius:4px;overflow:hidden;background:#151018;cursor:pointer;will-change:transform,opacity;
-  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.6)}
-.t-p img,.t-p .ph{width:100%;height:100%;object-fit:cover;display:block}
-.t-p.cur{box-shadow:0 0 0 2px #ffc24a,0 0 50px rgba(255,194,74,.35)}
-.t-ring{position:absolute;border-radius:50%;border:2px solid rgba(255,194,74,.5);will-change:transform,opacity;pointer-events:none;
-  box-shadow:0 0 40px rgba(255,194,74,.18),inset 0 0 40px rgba(255,194,74,.12)}
-.t-ring b{position:absolute;left:50%;top:-.62em;transform:translateX(-50%);font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:150px;line-height:1;color:#ffc24a;
-  padding:0 30px;background:transparent;text-shadow:0 0 30px rgba(255,194,74,.5)}
-.t-shade{position:absolute;left:0;right:0;bottom:0;height:42vh;pointer-events:none;background:linear-gradient(0deg,rgba(2,1,4,.92),rgba(2,1,4,.55) 45%,transparent)}
-.t-hud{position:absolute;left:4vw;bottom:5vh;text-shadow:0 2px 14px #000;pointer-events:none;max-width:min(520px,80vw)}
-.t-hud .yr{font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,10vw,150px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
-.t-hud h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(24px,2.6vw,38px);margin-top:10px;line-height:1.15}
-.t-hud p{margin-top:6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a89cb4}
-.t-hud p b{color:#ffc24a;font-weight:500;letter-spacing:3px}
-.t-hud.swap h2,.t-hud.swap p{animation:mUp .5s cubic-bezier(.2,.8,.2,1) both}
-.t-help{position:absolute;right:4vw;bottom:5vh;text-align:right;font-size:11px;letter-spacing:.28em;color:#7a6e86;text-transform:uppercase;line-height:2;pointer-events:none}
-.t-speed{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:3px;height:30vh;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
-.t-speed i{position:absolute;left:0;right:0;bottom:0;background:#ffc24a;border-radius:3px}
+/* ================= 4. AKORDEON ================= */
+#d-acc{background:#0b0b0c;overflow:hidden}
+.a-row{position:absolute;left:24px;right:24px;top:72px;bottom:64px;display:flex;gap:10px}
+.a-s{flex:1 1 0;min-width:0;position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:#18181a;
+  transition:flex-grow .75s cubic-bezier(.2,.8,.2,1),opacity .6s,margin .75s cubic-bezier(.2,.8,.2,1)}
+.a-s.on{flex-grow:7;cursor:default}
+.a-s.in,.a-s.out{flex-grow:0;opacity:0;margin-right:-10px}
+.a-s .p,.a-s .w{position:absolute;inset:0;transition:opacity .7s,transform 6s ease-out}
+.a-s .p img,.a-s .p .ph{width:100%;height:100%;object-fit:cover;display:block}
+.a-s .w{background-size:cover;background-position:center 30%;opacity:0;transform:scale(1.08)}
+.a-s.on .w{opacity:1;transform:scale(1)}
+.a-s.on.ready .p{opacity:0}
+.a-s::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.15) 45%,rgba(0,0,0,.05));transition:background .6s}
+.a-s:not(.on):hover::after{background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%)}
+.a-s.on::after{background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.2) 50%,transparent),linear-gradient(90deg,rgba(0,0,0,.55),transparent 60%)}
+.a-v{position:absolute;left:50%;bottom:22px;z-index:2;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:14px;font-weight:600;letter-spacing:.04em;
+  white-space:nowrap;max-height:70%;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.a-y{position:absolute;left:50%;top:16px;z-index:2;transform:translateX(-50%);font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.7);transition:opacity .3s}
+.a-s.on .a-v,.a-s.on .a-y{opacity:0}
+.a-i{position:absolute;left:clamp(22px,3vw,48px);bottom:clamp(22px,4vh,48px);right:30%;z-index:2;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s;pointer-events:none}
+.a-s.on .a-i{opacity:1;transform:none;transition:opacity .6s .35s,transform .6s .35s cubic-bezier(.2,.8,.2,1)}
+.a-i small{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#ff6b3d;font-weight:700}
+.a-i h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(44px,6vw,96px);line-height:.9;margin:10px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.a-i .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:#ddd}
+.a-i .meta .star{color:#ffc24a;letter-spacing:2px}
+.a-i .meta .pill{border:1px solid rgba(255,255,255,.38);padding:1px 8px;border-radius:4px;font-size:12px}
+.a-i p{margin-top:14px;font-size:15px;line-height:1.55;color:#c4c4c4;max-width:46ch}
+.a-bar{position:absolute;left:24px;right:24px;bottom:22px;display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.22em;color:#77777d;text-transform:uppercase}
+.a-bar .tr{flex:1;height:2px;background:rgba(255,255,255,.12);border-radius:2px;position:relative}
+.a-bar .tr i{position:absolute;top:-2px;height:6px;border-radius:3px;background:#fff;transition:left .5s,width .5s}
 
 @media (max-width:760px){
   #switch{font-size:11px}#switch button{padding:7px 9px}#switch a{display:none}
   .c-card{width:180px;height:270px;margin:-135px 0 0 -90px}
   .w-box{grid-template-columns:1fr}.w-box .pv{width:160px;height:240px}
-  .t-help{display:none}.t-p{width:110px;height:165px;margin:-82px 0 0 -55px}.t-ring b{font-size:100px}
+  .a-row{left:10px;right:10px;gap:6px}.a-s.on{flex-grow:9}.a-i{right:20px}.a-i p{display:none}
 }
-@media (prefers-reduced-motion:reduce){.t-glow{animation:none}}
+@media (prefers-reduced-motion:reduce){.a-s,.a-s .w,.a-s .p{transition:none}}
 </style>
 </head>
 <body>
@@ -161,7 +164,7 @@ a{color:inherit}
   <button data-d="modern">Modern</button>
   <button data-d="cover">Kapak akışı</button>
   <button data-d="wall">Afiş duvarı</button>
-  <button data-d="tunnel">Zaman tüneli</button>
+  <button data-d="acc">Akordeon</button>
   <a href="./">← Asıl site</a>
 </nav>
 <div id="loading">YÜKLENİYOR…</div>
@@ -195,13 +198,10 @@ a{color:inherit}
   <div class="w-det" id="wDet"><div class="w-box" id="wBox"></div></div>
 </section>
 
-<!-- 4. Zaman tüneli -->
-<section class="demo" id="d-tunnel">
-  <div class="t-lines"></div><div class="t-glow"></div>
-  <div class="t-space"><div class="t-world" id="tWorld"></div></div>
-  <div class="t-shade"></div><div class="t-hud" id="tHud"></div>
-  <div class="t-speed"><i id="tSpd"></i></div>
-  <div class="t-help">Tekerlek / sürükle — zamanda ilerle<br>Boşluk — dur / devam<br>Bir afişe tıkla — oraya uç</div>
+<!-- 4. Akordeon -->
+<section class="demo" id="d-acc">
+  <div class="a-row" id="aRow"></div>
+  <div class="a-bar"><span id="aFrom"></span><div class="tr"><i id="aPos"></i></div><span id="aTo"></span><span id="aHelp">Tekerlek / ← → ile gez</span></div>
 </section>
 
 <script>
@@ -403,86 +403,82 @@ const Wall = (() => {
   };
 })();
 
-/* ================= 4. ZAMAN TÜNELİ ================= */
-const Tunnel = (() => {
-  const root = $('#d-tunnel'), world = $('#tWorld');
-  const S = 130, AHEAD = 3400, GA = 2.39996;           // afişler arası derinlik, görüş mesafesi, altın açı
-  let built = false, cam = 0, vel = 0, raf = 0, last = 0, paused = false, drag = null, fly = null, live = new Map(), curK = null, R = 300;
-  const N = () => desc.length, at = k => desc[((k % N()) + N()) % N()];
-  const yearOf = k => at(k).date.slice(0, 4);
+/* ================= 4. AKORDEON ================= */
+const Acc = (() => {
+  const row = $('#aRow');
+  let built = false, s = 0, g = 0, N = 9, els = [], timer = null, hold = 0, wheelAcc = 0, hoverT = null;
+  const len = () => desc.length;
+  function strip(k){
+    const it = desc[k], el = document.createElement('div'); el.className = 'a-s'; el.dataset.k = k;
+    const bits = [];
+    if (it.rating) bits.push(`<span class="star">${'★'.repeat(it.rating)}</span>`);
+    bits.push(`<span>${esc(fmtDate(it.date))}</span>`);
+    if (it.type==='game' && it.playtime) bits.push(`<span>${it.playtime.toLocaleString('tr')} saat</span>`);
+    if (it.extra) bits.push(`<span class="pill">${esc(it.extra)}</span>`);
+    const note = it.note || (it.type==='game' ? `Steam kütüphanenden. Toplam ${(it.playtime||0).toLocaleString('tr')} saat oynadın.` : '');
+    el.innerHTML = `<div class="p">${img(it)}</div><div class="w"></div><div class="a-y">${it.date.slice(0,4)}</div><div class="a-v">${esc(it.title)}</div>
+      <div class="a-i"><small>${it.type==='film'?'Film':'Oyun'}</small><h2>${esc(it.title)}</h2><div class="meta">${bits.join('')}</div>${note ? `<p>${esc(note)}</p>` : ''}</div>`;
+    return el;
+  }
+  function render(){
+    N = clamp(Math.round(innerWidth / 125), 5, 12);
+    s = clamp(g - Math.floor(N / 3), 0, Math.max(0, len() - N));
+    row.textContent = ''; els = [];
+    for (let k = s; k < Math.min(len(), s + N); k++){ const el = strip(k); row.appendChild(el); els.push(el); }
+    activate();
+  }
+  async function activate(){
+    for (const el of els) el.classList.toggle('on', +el.dataset.k === g);
+    const el = els.find(e => +e.dataset.k === g); if (!el) return;
+    const p = $('#aPos'); p.style.left = (s / len() * 100) + '%'; p.style.width = Math.max(.6, N / len() * 100) + '%';
+    if (el.dataset.w) return;
+    el.dataset.w = 1; const src = await firstOk(wideSrcs(desc[g]));
+    if (src){ el.querySelector('.w').style.backgroundImage = `url("${src}")`; el.classList.add('ready'); }
+  }
+  function slide(dir){                                   // pencereyi bir şerit kaydır
+    if (dir > 0){
+      if (s + N >= len()) return;
+      const nu = strip(s + N); nu.classList.add('in'); row.appendChild(nu); els.push(nu);
+      const old = els.shift(); old.classList.add('out'); setTimeout(() => old.remove(), 800);
+      s++;
+    } else {
+      if (s <= 0) return;
+      const nu = strip(s - 1); nu.classList.add('in'); row.insertBefore(nu, els[0]); els.unshift(nu);
+      const old = els.pop(); old.classList.add('out'); setTimeout(() => old.remove(), 800);
+      s--;
+    }
+    void row.offsetWidth; requestAnimationFrame(() => els.forEach(e => e.classList.remove('in')));
+  }
+  function move(d){
+    const ng = clamp(g + d, 0, len() - 1); if (ng === g) return; g = ng;
+    if (g - s > N - 3) slide(+1); else if (g - s < 2) slide(-1);
+    activate();
+  }
   function build(){
-    root.addEventListener('wheel', e => { e.preventDefault(); fly = null; vel += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 4; }, { passive:false });
-    root.addEventListener('pointerdown', e => { if (e.target.closest('#switch')) return; drag = { y:e.clientY, x:e.clientX, c:cam, moved:0, t:e.target.closest('.t-p') }; fly = null; root.classList.add('drag'); });
-    addEventListener('pointermove', e => { if (!drag) return; const dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dy), Math.abs(e.clientX - drag.x)); cam = drag.c + dy * 3; });
-    addEventListener('pointerup', () => {
-      if (!drag) return; const d = drag; drag = null; root.classList.remove('drag');
-      if (d.moved < 6 && d.t) fly = +d.t.dataset.k * S - 420;          // tıklanan afişin önüne uç
+    $('#aFrom').textContent = desc[0].date.slice(0,4); $('#aTo').textContent = desc[len()-1].date.slice(0,4);
+    $('#d-acc').addEventListener('wheel', e => {
+      e.preventDefault(); hold = Date.now() + 15000;
+      wheelAcc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      while (Math.abs(wheelAcc) >= 90){ move(Math.sign(wheelAcc)); wheelAcc -= Math.sign(wheelAcc) * 90; }
+    }, { passive:false });
+    row.addEventListener('mouseover', e => {
+      const el = e.target.closest('.a-s'); if (!el || el.classList.contains('out')) return;
+      clearTimeout(hoverT); hoverT = setTimeout(() => { hold = Date.now() + 15000; g = +el.dataset.k; activate(); }, 140);
     });
+    row.addEventListener('mouseleave', () => clearTimeout(hoverT));
+    addEventListener('resize', () => { if (built && $('#d-acc').classList.contains('on')) render(); });
     built = true;
   }
-  function mkPoster(k){
-    const el = document.createElement('div'); el.className = 't-p'; el.dataset.k = k; el.innerHTML = img(at(k));
-    const a = k * GA, j = .9 + ((k * 7919) % 100) / 500;          // açı + hafif rastgele yarıçap
-    el._x = Math.cos(a) * R * 1.45 * j; el._y = Math.sin(a) * R * j;
-    world.appendChild(el); return el;
-  }
-  function mkRing(k){
-    const el = document.createElement('div'); el.className = 't-ring';
-    const w = R * 3.1, h = R * 2.1; el.style.cssText = `width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px`;
-    el.innerHTML = `<b>${yearOf(k)}</b>`; world.appendChild(el); return el;
-  }
-  function hud(k){
-    const it = at(k), h = $('#tHud');
-    h.innerHTML = `<div class="yr">${it.date.slice(0,4)}</div><h2>${esc(it.title)}</h2><p>${it.type==='film'?'Film':'Oyun'} · ${esc(metaLine(it))}${it.rating ? ` · <b>${'★'.repeat(it.rating)}</b>` : ''}</p>`;
-    h.classList.remove('swap'); void h.offsetWidth; h.classList.add('swap');
-  }
-  function frame(t){
-    const dt = Math.min(.05, (t - last) / 1000); last = t;
-    if (fly !== null){ const d = fly - cam; cam += d * Math.min(1, dt * 3); vel = 0; if (Math.abs(d) < 2) fly = null; }
-    else if (!drag){ cam += ((paused ? 0 : 70) + vel) * dt; vel *= Math.pow(.15, dt); }
-    $('#tSpd').style.height = clamp(Math.abs((paused ? 0 : 70) + vel) / 20, 2, 100).toFixed(0) + '%';
-    const k0 = Math.floor((cam - 300) / S), k1 = Math.ceil((cam + AHEAD) / S), want = new Set();
-    let best = null, bestD = 1e9;
-    for (let k = k0; k <= k1; k++){
-      const d = k * S - cam;                                        // kameradan uzaklık
-      const pk = 'p' + k; want.add(pk);
-      let el = live.get(pk); if (!el){ el = mkPoster(k); live.set(pk, el); }
-      const op = d < 40 ? 0 : d < 220 ? (d - 40) / 180 : d > AHEAD - 900 ? Math.max(0, (AHEAD - d) / 900) : 1;
-      el.style.transform = `translate3d(${el._x.toFixed(1)}px,${el._y.toFixed(1)}px,${(-d).toFixed(1)}px)`;
-      el.style.opacity = op.toFixed(2); el.style.visibility = op <= 0 ? 'hidden' : '';
-      if (d > 650 && d < bestD){ bestD = d; best = k; }
-      if (yearOf(k) !== yearOf(k - 1)){                             // yeni yıl → halka
-        const rk = 'r' + k; want.add(rk);
-        let r = live.get(rk); if (!r){ r = mkRing(k); live.set(rk, r); }
-        const rd = d + S / 2, rop = rd < 60 ? 0 : rd < 400 ? (rd - 60) / 340 : rd > AHEAD - 900 ? Math.max(0, (AHEAD - rd) / 900) : 1;
-        r.style.transform = `translate3d(0,0,${(-rd).toFixed(1)}px)`; r.style.opacity = rop.toFixed(2); r.style.visibility = rop <= 0 ? 'hidden' : '';
-      }
-    }
-    for (const [key, el] of live) if (!want.has(key)){ el.remove(); live.delete(key); }
-    if (best !== curK){
-      live.get('p' + curK)?.classList.remove('cur'); curK = best;
-      live.get('p' + best)?.classList.add('cur'); hud(best);
-    }
-    raf = requestAnimationFrame(frame);
-  }
   return {
-    start(){
-      if (!built) build();
-      const r = Math.min(innerWidth / 1.45, innerHeight) * .88;
-      if (Math.abs(r - R) > 1){ R = r; for (const el of live.values()) el.remove(); live.clear(); curK = null; }
-      last = performance.now(); raf = requestAnimationFrame(frame);
-    },
-    stop(){ cancelAnimationFrame(raf); },
-    key(e){
-      if (e.key === ' '){ e.preventDefault(); paused = !paused; }
-      if (e.key === 'ArrowUp' || e.key === 'ArrowRight'){ fly = (fly ?? cam) + S * 3; }
-      if (e.key === 'ArrowDown' || e.key === 'ArrowLeft'){ fly = (fly ?? cam) - S * 3; }
-    }
+    start(){ if (!built) build(); render();
+      timer = setInterval(() => { if (Date.now() > hold) move(1); }, 6000); },
+    stop(){ clearInterval(timer); clearTimeout(hoverT); },
+    key(e){ if (e.key==='ArrowRight'){ hold = Date.now() + 15000; move(1); } if (e.key==='ArrowLeft'){ hold = Date.now() + 15000; move(-1); } }
   };
 })();
 
 /* ---------- Stil seçici ---------- */
-const DEMOS = { modern: Modern, cover: Cover, wall: Wall, tunnel: Tunnel };
+const DEMOS = { modern: Modern, cover: Cover, wall: Wall, acc: Acc };
 let active = null;
 function open(name){
   if (!DEMOS[name]) name = 'modern';
@@ -495,7 +491,7 @@ function open(name){
 }
 $('#switch').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.d); });
 addEventListener('keydown', e => {
-  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'tunnel' }[e.key]; if (n) return open(n);
+  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'acc' }[e.key]; if (n) return open(n);
   if (active) DEMOS[active].key(e);
 });
 
