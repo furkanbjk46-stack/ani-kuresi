@@ -147,7 +147,7 @@ a{color:inherit}
 .r-det.show .w-box{transform:none}
 
 /* ================= 5. ANI KÜRESİ ================= */
-#d-orb{background:radial-gradient(circle at 50% 50%,#121522 0%,#06070c 70%);overflow:hidden;user-select:none;cursor:grab}
+#d-orb{background:#010106;overflow:hidden;user-select:none;cursor:grab}
 #d-orb.drag{cursor:grabbing}
 .o-scene{position:absolute;inset:0;perspective:500px;perspective-origin:50% 50%}
 .o-world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
@@ -159,6 +159,7 @@ a{color:inherit}
 .o-t:hover .in{transform:scale(1.35);box-shadow:0 0 0 2px #fff,0 0 40px rgba(255,220,160,.45)}
 .o-light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 300px at var(--x,50%) var(--y,50%),rgba(255,236,205,.07),transparent 70%),
   radial-gradient(85% 85% at 50% 50%,transparent 45%,rgba(3,4,8,.85))}
+.o-sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .o-dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .o-dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(210,225,255,.6);animation:oDust linear infinite}
 @keyframes oDust{0%{transform:translateY(20px);opacity:0}30%,70%{opacity:.8}100%{transform:translateY(-60px);opacity:0}}
@@ -267,8 +268,8 @@ a{color:inherit}
 
 <!-- 5. Anı küresi -->
 <section class="demo" id="d-orb">
+  <canvas class="o-sky" id="oSky"></canvas>
   <div class="o-scene" id="oScene"><div class="o-world" id="oWorld"></div></div>
-  <div class="o-dust" id="oDust"></div>
   <div class="o-light"></div>
   <div class="o-year" id="oYear"></div>
   <div class="o-count"><b id="oCount"></b>Sürükle — etrafına bak<br>Tekerlek — yaklaş / uzaklaş<br>Bir anıya tıkla — içine gir</div>
@@ -582,7 +583,119 @@ const Ring = (() => {
 })();
 
 /* ================= 5. ANI KÜRESİ ================= */
+/* ---------- Gerçekçi uzay gökyüzü (Anı küresi arka fonu) ---------- */
+// Sonsuz uzaklıkta bir gökküre: keskin yıldızlar, soluk Samanyolu ve uzakta bir kara delik.
+// Kürenin dönüşüyle birebir aynı açıyla çizilir.
+const makeSky = canvas => {
+  const g = canvas.getContext('2d');
+  let seed = 20261201; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const onSphere = () => { const z = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - z * z); return [r * Math.cos(a), r * Math.sin(a), z]; };
+  const norm = v => { const l = Math.hypot(...v); return v.map(c => c / l); };
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  // çoğunlukla beyaz, hafif soğuk ya da sıcak tonlu yıldızlar
+  const COLS = [[214,224,255,.18],[240,244,255,.4],[255,250,242,.3],[255,232,205,.12]];
+  const pickCol = () => { let r = rnd(); for (const c of COLS){ if ((r -= c[3]) <= 0) return c; } return COLS[1]; };
+  const stars = [];
+  const add = (d, r, a, c) => stars.push({ x: d[0], y: d[1], z: d[2], r, s: `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})` });
+  for (let i = 0; i < 2300; i++){ const c = pickCol(); add(onSphere(), .35 + Math.pow(rnd(), 9) * 1.4, .2 + Math.pow(rnd(), 1.6) * .8, c); }
+  // Samanyolu: eğik büyük çember boyunca soluk yıldız tozu
+  const N = norm([.35, .86, .37]), U = norm(cross(N, [0, 0, 1])), V = cross(N, U);
+  const band = (t, w) => norm(U.map((u, i) => u * Math.cos(t) + V[i] * Math.sin(t) + N[i] * w));
+  const cw = t => .5 + .5 * Math.cos(t - 1.2);
+  for (let i = 0; i < 3600; i++){
+    const t = rnd() * Math.PI * 2; if (rnd() > .35 + .65 * cw(t)) { i--; continue; }
+    add(band(t, gauss() * (.05 + .04 * cw(t))), .3 + rnd() * .4, .08 + rnd() * .3, pickCol());
+  }
+  stars.sort((a, b) => a.r - b.r);
+  const bright = Array.from({ length: 30 }, () => { const d = onSphere(); return { x: d[0], y: d[1], z: d[2], r: 1.2 + rnd() * 1.4, c: pickCol() }; });
+  const glow = (r, gC, b, mid = .35) => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+    const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, `rgba(${r},${gC},${b},1)`); gr.addColorStop(mid, `rgba(${r},${gC},${b},.3)`); gr.addColorStop(1, `rgba(${r},${gC},${b},0)`);
+    x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return c; };
+  const SP = { band: glow(225, 228, 240), star: glow(255, 255, 255, .2) };
+  const clouds = [];
+  for (let i = 0; i < 70; i++){ const t = rnd() * Math.PI * 2; if (rnd() > cw(t)) { i--; continue; } const d = band(t, gauss() * .04);
+    clouds.push({ x: d[0], y: d[1], z: d[2], size: .1 + rnd() * .18 * (.5 + cw(t)), a: .012 + .022 * cw(t) * rnd() }); }
+
+  // Kara delik: siyah gölge, ince foton halkası, arkadan bükülüp üstten/alttan dolanan ışık ve önden geçen parlak disk
+  const BH = (() => {
+    const S = 1024, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), m = S / 2, r0 = S * .12;
+    x.translate(m, m); x.rotate(-.1);
+    const halo = x.createRadialGradient(0, 0, r0, 0, 0, S * .5);
+    halo.addColorStop(0, 'rgba(255,214,160,.35)'); halo.addColorStop(.25, 'rgba(255,190,130,.10)'); halo.addColorStop(1, 'rgba(255,170,110,0)');
+    x.fillStyle = halo; x.beginPath(); x.arc(0, 0, S * .5, 0, 7); x.fill();
+    x.globalCompositeOperation = 'lighter';
+    // arkadaki diskin bükülmüş görüntüsü: gölgenin üstünden ve altından kavis yapan geniş halka
+    for (const [rr, w, a] of [[1.28, .34, .55], [1.12, .12, .9], [1.03, .035, 1]]){
+      x.filter = `blur(${Math.round(w * r0 * .35)}px)`;
+      x.strokeStyle = `rgba(255,${a > .95 ? 246 : 222},${a > .95 ? 225 : 175},${a})`; x.lineWidth = w * r0;
+      x.beginPath(); x.ellipse(0, 0, rr * r0, rr * r0 * .93, 0, 0, 7); x.stroke();
+    }
+    // üstten ve alttan dolanan kalın ışık kavisleri
+    for (const [rx, ry, w, al] of [[1.55, 1.32, .5, .35], [1.3, 1.18, .22, .7]]){
+      x.filter = `blur(${Math.round(w * r0 * .45)}px)`; x.lineWidth = w * r0; x.strokeStyle = `rgba(255,224,180,${al})`;
+      x.beginPath(); x.ellipse(0, 0, rx * r0, ry * r0, 0, Math.PI * 1.08, Math.PI * 1.92); x.stroke();
+      x.beginPath(); x.ellipse(0, 0, rx * r0, ry * r0 * .9, 0, Math.PI * .12, Math.PI * .88); x.stroke();
+    }
+    x.filter = 'none'; x.globalCompositeOperation = 'source-over';
+    x.fillStyle = '#000'; x.beginPath(); x.arc(0, 0, r0 * .98, 0, 7); x.fill();
+    // önden geçen ince disk (sol tarafı daha parlak)
+    x.globalCompositeOperation = 'lighter';
+    const lg = x.createLinearGradient(-S * .48, 0, S * .48, 0);
+    lg.addColorStop(0, 'rgba(255,190,120,0)'); lg.addColorStop(.18, 'rgba(255,214,160,.75)'); lg.addColorStop(.38, 'rgba(255,240,215,1)');
+    lg.addColorStop(.62, 'rgba(255,205,150,.65)'); lg.addColorStop(.85, 'rgba(255,170,110,.35)'); lg.addColorStop(1, 'rgba(255,150,90,0)');
+    for (const [h, b, a] of [[.07, 14, .35], [.03, 5, .8], [.012, 1, 1]]){
+      x.filter = `blur(${b}px)`; x.globalAlpha = a; x.fillStyle = lg;
+      x.beginPath(); x.ellipse(0, 0, S * .47, S * h, 0, 0, 7); x.fill();
+    }
+    x.filter = 'none'; x.globalAlpha = 1;
+    return c;
+  })();
+  const bhDir = norm([-.55, -.22, -.8]);                              // ufkun biraz üstü, açılışta sol önde
+  const BH_A = .62;                                                   // görüntünün yarı açısı (radyan)
+
+  let W = 0, H = 0, dpr = 1;
+  function resize(){ dpr = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; canvas.width = W * dpr; canvas.height = H * dpr; }
+  function draw(yaw, pitch, P){
+    if (canvas.width !== Math.round(innerWidth * Math.min(1.5, devicePixelRatio || 1))) resize();
+    const RAD = Math.PI / 180, cy = Math.cos(yaw * RAD), sy = Math.sin(yaw * RAD), cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD);
+    const cx = W / 2, cyy = H / 2;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    const proj = (ox, oy, oz) => {                                     // CSS ile aynı dönüş: rotateX(pitch) rotateY(yaw)
+      const x1 = ox * cy + oz * sy, z1 = -ox * sy + oz * cy, y2 = oy * cp - z1 * sp, z2 = oy * sp + z1 * cp;
+      if (z2 > -.05) return null; const k = P / -z2; return [cx + x1 * k, cyy + y2 * k, k];
+    };
+    g.globalCompositeOperation = 'lighter';
+    for (const c of clouds){ const p = proj(c.x, c.y, c.z); if (!p) continue; const s = c.size * p[2] * 2;
+      if (p[0] < -s || p[0] > W + s || p[1] < -s || p[1] > H + s) continue; g.globalAlpha = c.a; g.drawImage(SP.band, p[0] - s, p[1] - s, s * 2, s * 2); }
+    g.globalAlpha = 1;
+    for (const st of stars){ const p = proj(st.x, st.y, st.z); if (!p || p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H) continue;
+      g.fillStyle = st.s; const r = st.r; if (r < 1) g.fillRect(p[0], p[1], r * 1.5, r * 1.5); else { g.beginPath(); g.arc(p[0], p[1], r, 0, 6.3); g.fill(); } }
+    for (const b of bright){ const p = proj(b.x, b.y, b.z); if (!p || p[0] < -20 || p[0] > W + 20 || p[1] < -20 || p[1] > H + 20) continue;
+      g.globalAlpha = .28; g.drawImage(SP.star, p[0] - b.r * 6, p[1] - b.r * 6, b.r * 12, b.r * 12);
+      g.globalAlpha = 1; g.fillStyle = `rgb(${b.c[0]},${b.c[1]},${b.c[2]})`; g.beginPath(); g.arc(p[0], p[1], b.r * .7, 0, 6.3); g.fill(); }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    // kara delik: arkasındaki yıldızları örter, ışığı üstüne eklenir
+    const p = proj(bhDir[0], bhDir[1], bhDir[2]);
+    if (p){
+      const s = Math.tan(BH_A) * p[2];
+      if (p[0] > -s && p[0] < W + s && p[1] > -s && p[1] < H + s){
+        // yatay eksen hep ufka paralel kalsın diye, dönüşten gelen eğimi hesapla
+        const q = proj(bhDir[0] + .01 * Math.cos(Math.atan2(bhDir[2], bhDir[0]) + Math.PI / 2), bhDir[1], bhDir[2] + .01 * Math.sin(Math.atan2(bhDir[2], bhDir[0]) + Math.PI / 2));
+        const ang = q ? Math.atan2(q[1] - p[1], q[0] - p[0]) : 0;
+        g.save(); g.translate(p[0], p[1]); g.rotate(Math.abs(ang) > Math.PI / 2 ? ang + Math.PI : ang);
+        g.fillStyle = '#000'; g.beginPath(); g.arc(0, 0, s * .118, 0, 7); g.fill();
+        g.globalCompositeOperation = 'lighter'; g.drawImage(BH, -s, -s, s * 2, s * 2);
+        g.restore(); g.globalCompositeOperation = 'source-over';
+      }
+    }
+  }
+  return { draw, resize };
+};
+
 const Orb = (() => {
+  let sky = null;
   const root = $('#d-orb'), scene = $('#oScene'), world = $('#oWorld');
   const RAD = Math.PI / 180;
   let built = false, tiles = [], yaw = 0, pitch = 0, vy = 0, vp = 0, P = 500, Pt = 500, R = 900, raf = 0, last = 0, drag = null, fly = null, hov = null, shown = null, paused = false;
@@ -607,7 +720,7 @@ const Orb = (() => {
     }
     world.appendChild(frag);
     $('#oCount').textContent = `${tiles.length} anı`;
-    $('#oDust').innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="left:${(i * 53) % 100}%;top:${(i * 31) % 100}%;animation-duration:${7 + i % 6}s;animation-delay:-${(i * 1.7) % 10}s"></i>`).join('');
+    sky = makeSky($('#oSky'));
 
     root.addEventListener('wheel', e => { e.preventDefault(); Pt = clamp(Pt - e.deltaY * .9, 380, 1500); }, { passive:false });
     root.addEventListener('pointerdown', e => {
@@ -620,7 +733,7 @@ const Orb = (() => {
       const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly, now = performance.now(), dt = Math.max(.008, (now - drag.t) / 1000);
       drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y));
       const k = 70 / P;                                             // yakınlaşınca daha hassas
-      yaw += dx * k * .1; pitch = clamp(pitch - dy * k * .1, -45, 45);
+      yaw += dx * k * .1; pitch = clamp(pitch - dy * k * .1, -70, 70);
       vy = dx * k * .1 / dt * .4; vp = -dy * k * .1 / dt * .4;
       drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now;
     });
@@ -635,7 +748,7 @@ const Orb = (() => {
   }
   function flyTo(t){
     let ty = -t.lon; ty += 360 * Math.round((yaw - ty) / 360);       // en kısa yoldan dön
-    fly = { yaw: ty, pitch: clamp(-t.lat, -45, 45), t };
+    fly = { yaw: ty, pitch: clamp(-t.lat, -70, 70), t };
     Pt = 1300;
   }
   function info(it){
@@ -661,13 +774,14 @@ const Orb = (() => {
       const k = Math.min(1, dt * 3.2); yaw += (fly.yaw - yaw) * k; pitch += (fly.pitch - pitch) * k;
       if (Math.abs(fly.yaw - yaw) < .15 && Math.abs(fly.pitch - pitch) < .15 && Math.abs(Pt - P) < 20){ const f = fly; fly = null; detail(items.find(i => i.id === f.t.el.dataset.id)); }
     } else if (!drag){
-      yaw += (vy + (paused || open || hov ? 0 : 2.2)) * dt; pitch = clamp(pitch + vp * dt, -45, 45);
+      yaw += (vy + (paused || open || hov ? 0 : 2.2)) * dt; pitch = clamp(pitch + vp * dt, -70, 70);
       vy *= Math.pow(.12, dt); vp *= Math.pow(.12, dt);
       if (!open) pitch += (0 - pitch) * dt * .08;                    // yavaşça ufka dön
     }
     P += (Pt - P) * Math.min(1, dt * 3.5);
     scene.style.perspective = P.toFixed(1) + 'px';
     world.style.transform = `translateZ(${P.toFixed(1)}px) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`;
+    sky.draw(yaw, pitch, P);
     // arkada kalan kutuları gizle (görüşün dışındakiler çizilmesin)
     const cy = Math.cos(yaw * RAD), sy = Math.sin(yaw * RAD), cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD);
     for (const o of tiles){
