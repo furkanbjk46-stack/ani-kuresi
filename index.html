@@ -22,6 +22,19 @@ input,textarea,select{font:inherit;color:inherit}
 
 /* ---------- Atmosfer katmanları ---------- */
 #bg{position:fixed;inset:-60px;z-index:0}
+/* Orta perde: seçili karenin net görseli; sağ/sol/üst/alt kenarlar bulanık arka plana erir */
+#screen{position:fixed;left:0;right:0;z-index:3;pointer-events:none;
+  top:calc(84px + 2vh + (var(--frameH) + 56px) * var(--s2));
+  bottom:calc(72px + 4vh + var(--frameH) + 80px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);
+  mask-composite:intersect}
+#screen .shot{position:absolute;inset:0;background-repeat:no-repeat;background-position:center 30%;background-size:cover;opacity:0;transition:opacity 1.1s ease;will-change:opacity}
+#screen .shot.on{opacity:1}
+#screen .shot.tall{left:50%;right:auto;transform:translateX(-50%);background-position:center;background-size:auto 100%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+#screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(0,0,0,.55))}
 #bg .layer{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(38px) saturate(1.3) brightness(.42);transform:scale(1.15);opacity:0;transition:opacity 1.6s ease}
 #bg .layer.on{opacity:1}
 #bg .layer{will-change:opacity}
@@ -64,11 +77,12 @@ footer.bar{bottom:0;height:72px;background:linear-gradient(rgba(0,0,0,.92),#000)
 .btn svg{width:15px;height:15px}
 
 /* ---------- Şimdi gösteriliyor ---------- */
-#now{position:fixed;left:0;right:0;top:calc(84px + 4vh + (var(--frameH) + 56px) * var(--s2));z-index:10;text-align:center;pointer-events:none;padding:0 20px}
+#now{position:fixed;left:0;right:0;bottom:calc(72px + 4vh + var(--frameH) + 102px + 1vh);z-index:10;text-align:center;pointer-events:none;padding:0 20px}
 #now .kicker{font-size:11px;letter-spacing:.5em;color:var(--amber);text-transform:uppercase;display:flex;justify-content:center;gap:14px;align-items:center}
 #now .kicker::before,#now .kicker::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
-#now h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,min(6.6vw,8.5vh),96px);letter-spacing:.04em;line-height:.95;margin-top:10px;text-shadow:0 6px 40px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#now .meta{margin-top:10px;font-family:var(--serif);font-style:italic;color:var(--dim);font-size:17px}
+#now h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,min(6.6vw,8.5vh),96px);letter-spacing:.04em;line-height:.95;margin-top:10px;text-shadow:0 2px 4px rgba(0,0,0,.7),0 6px 40px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now .meta{margin-top:10px;font-family:var(--serif);font-style:italic;color:#d6cdbd;font-size:17px;text-shadow:0 1px 3px #000,0 2px 14px rgba(0,0,0,.9)}
+#now .kicker{text-shadow:0 1px 3px #000,0 2px 12px rgba(0,0,0,.9)}
 #now .swap{animation:swap .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -114,7 +128,7 @@ footer.bar{bottom:0;height:72px;background:linear-gradient(rgba(0,0,0,.92),#000)
 .icon svg{width:16px;height:16px}
 .speed{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.25em;color:var(--dim);text-transform:uppercase}
 input[type=range]{accent-color:var(--amber);width:110px}
-.years{display:flex;gap:4px;overflow-x:auto;position:relative;scrollbar-width:none;max-width:52vw}
+.years{display:flex;gap:4px;overflow-x:auto;position:relative;scrollbar-width:none;max-width:92vw}
 .years::-webkit-scrollbar{display:none}
 .years button{font-family:var(--display);font-size:19px;letter-spacing:.08em;padding:4px 10px;color:var(--faint);border-radius:4px;transition:.25s}
 .years button:hover{color:var(--ink)}
@@ -217,16 +231,16 @@ body.authed .guest{display:none!important}
 .frame .shade{position:absolute;inset:0;background:#0c0804;opacity:.58;pointer-events:none;will-change:opacity}
 body.lite #grain,body.lite #leak,body.lite #flicker,body.lite .scratch,body.lite #beam{display:none}
 body.lite #bg .layer{transition:none}
-#fxBtn.off{opacity:.45}
 @media (max-height:820px){:root{--s2:.48}}
 @media (max-height:820px) and (min-width:701px){:root{--cell:160px;--frameW:127px;--frameH:190px}}
-@media (max-height:660px){#stage2{display:none}#now{top:calc(84px + 3vh)}}
+@media (max-height:660px){#stage2{display:none}#screen{top:calc(84px + 1vh)}}
 @media (prefers-reduced-motion:reduce){#grain,#flicker,.scratch,#leak{animation:none}}
 </style>
 </head>
 <body>
 
 <div id="bg"><div class="layer"></div><div class="layer"></div></div>
+<div id="screen"><div class="shot"></div><div class="shot"></div></div>
 <div id="leak"></div><div id="beam"></div>
 
 <header class="bar">
@@ -264,15 +278,9 @@ body.lite #bg .layer{transition:none}
 </div>
 
 <footer class="bar">
-  <div class="ctrl">
-    <button class="icon" id="playBtn" title="Durdur / oynat (Boşluk)"></button>
-    <button class="icon" id="fxBtn" title="Sinema efektleri (E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
-    <div class="speed"><span>Hız</span><input type="range" id="speed" min="0" max="160" value="45"></div>
-  </div>
   <div class="spacer"></div>
   <div class="years" id="years"></div>
   <div class="spacer"></div>
-  <label class="chk"><input type="checkbox" id="showUndated"> Oynanmamışlar</label>
 </footer>
 
 <!-- Ekle / düzenle -->
@@ -572,6 +580,15 @@ function showNow(id){
     const src = await firstOk(heroSrcs(it)); if (!src) return;
     const [a,b] = $$('#bg .layer'); const on = a.classList.contains('on') ? a : b, off = on===a ? b : a;
     off.style.backgroundImage = `url("${src}")`; off.classList.add('on'); on.classList.remove('on');
+    // orta perde: geniş görsel alanı kaplar, dik afiş ortada kendi boyunda durur
+    const im = new Image(); im.src = src; await new Promise(r=>{ if (im.complete && im.naturalWidth) return r(); im.onload = im.onerror = r; });
+    if (lastCenter !== it.id) return;
+    const scr = $('#screen'), [s1, s2] = $$('#screen .shot');
+    const sOn = s1.classList.contains('on') ? s1 : s2, sOff = sOn === s1 ? s2 : s1;
+    const ratio = (im.naturalWidth || 16) / (im.naturalHeight || 9), tall = ratio < 1.25;
+    sOff.classList.toggle('tall', tall);
+    sOff.style.width = tall ? `${Math.round(scr.clientHeight * ratio * 1.35)}px` : '';
+    sOff.style.backgroundImage = `url("${src}")`; sOff.classList.add('on'); sOn.classList.remove('on');
   }, 350);
   const yb = $('#years');
   $$('#years button').forEach(b=>{ const on = !!it.date && b.dataset.y===it.date.slice(0,4); b.classList.toggle('on', on);
@@ -593,12 +610,9 @@ for (const st of strips){
 }
 $('#filter').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; $$('#filter button').forEach(x=>x.classList.toggle('on',x===b)); reel.offset=0; rebuild(); reel2.offset=reel.loopW/2; });
 $('#search').addEventListener('input',e=>{ query=e.target.value; reel.offset=0; rebuild(); reel2.offset=reel.loopW/2; });
-$('#showUndated').addEventListener('change',e=>{ showUndated=e.target.checked; rebuild(); });
-$('#speed').addEventListener('input',e=>{ reel.base=+e.target.value; });
 $('#years').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=view.findIndex(v=>v.date&&v.date.startsWith(b.dataset.y)); if(i>=0){ reel.seek=i*reel.W; reel.vel=0; } });
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>', PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
-const setPlay=()=>$('#playBtn').innerHTML = reel.paused?PLAY:PAUSE; setPlay();
-$('#playBtn').onclick=()=>{ reel.paused=!reel.paused; setPlay(); };
+const setPlay=()=>{}; // boşluk tuşu hâlâ durdurur
 addEventListener('keydown',e=>{
   if (e.key==='Escape') return $$('.modal.show').forEach(m=>m.classList.remove('show'));
   if (/INPUT|TEXTAREA/.test(document.activeElement.tagName) || $('.modal.show')) return;
@@ -738,17 +752,16 @@ $('#stSync').onclick=async()=>{
 
 /* ---------- Efektler: aç/kapat + yavaş cihazda kendiliğinden kapat ---------- */
 function setLite(on, user){
-  document.body.classList.toggle('lite', on); $('#fxBtn').classList.toggle('off', on);
+  document.body.classList.toggle('lite', on);
   if (user){ ls.set('sr_lite', on ? '1' : '0'); toast(on ? 'Efektler kapatıldı' : 'Efektler açıldı'); }
 }
-$('#fxBtn').onclick = () => setLite(!document.body.classList.contains('lite'), true);
 if (ls.get('sr_lite') === '1') setLite(true);
 (()=>{ if (ls.get('sr_lite')) return; // kullanıcı bir kez seçtiyse ona dokunma
   let n = 0, t0 = 0;
   const probe = t => { if (document.hidden){ t0 = 0; n = 0; return requestAnimationFrame(probe); }
     if (!t0) t0 = t; n++;
     if (t - t0 < 3000) return requestAnimationFrame(probe);
-    if (n / ((t - t0)/1000) < 30){ setLite(true); toast('Akış takılıyordu, ağır efektler kapatıldı (E ile açabilirsin)'); } };
+    if (n / ((t - t0)/1000) < 30){ setLite(true); toast('Akış takılıyordu, ağır efektler kapatıldı'); } };
   setTimeout(() => requestAnimationFrame(probe), 2500); })();
 
 /* ---------- Gren dokusu ---------- */
