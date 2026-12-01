@@ -146,6 +146,35 @@ a{color:inherit}
 .r-det .w-box{transform:translateY(20px) scale(.97)}
 .r-det.show .w-box{transform:none}
 
+/* ================= 5. ANI KÜRESİ ================= */
+#d-orb{background:radial-gradient(circle at 50% 50%,#121522 0%,#06070c 70%);overflow:hidden;user-select:none;cursor:grab}
+#d-orb.drag{cursor:grabbing}
+.o-scene{position:absolute;inset:0;perspective:500px;perspective-origin:50% 50%}
+.o-world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.o-t{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
+.o-t .in{width:100%;height:100%;border-radius:5px;overflow:hidden;background:#151823;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 0 24px rgba(120,150,255,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.o-t .in img,.o-t .in .ph{width:100%;height:100%;object-fit:cover;display:block}
+.o-t .in .ph{font-size:8px;padding:4px}
+.o-t:hover{opacity:1!important}
+.o-t:hover .in{transform:scale(1.35);box-shadow:0 0 0 2px #fff,0 0 40px rgba(255,220,160,.45)}
+.o-light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 300px at var(--x,50%) var(--y,50%),rgba(255,236,205,.07),transparent 70%),
+  radial-gradient(85% 85% at 50% 50%,transparent 45%,rgba(3,4,8,.85))}
+.o-dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.o-dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(210,225,255,.6);animation:oDust linear infinite}
+@keyframes oDust{0%{transform:translateY(20px);opacity:0}30%,70%{opacity:.8}100%{transform:translateY(-60px);opacity:0}}
+.o-year{position:absolute;left:4vw;top:70px;z-index:1;text-shadow:0 0 30px #000;font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,13vw,190px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.14);pointer-events:none}
+.o-count{position:absolute;right:3vw;top:70px;padding:12px 16px;border-radius:10px;background:rgba(6,7,12,.72);text-align:right;font-size:11px;letter-spacing:.26em;color:#5d6475;text-transform:uppercase;line-height:2;pointer-events:none}
+.o-count b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;letter-spacing:.04em;color:#c9cfdd}
+.o-info{position:absolute;left:0;right:0;bottom:52px;text-align:center;pointer-events:none;text-shadow:0 2px 16px #000}
+.o-info.swap > *{animation:mUp .45s cubic-bezier(.2,.8,.2,1) both}
+.o-info h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(24px,3vw,42px);line-height:1.1}
+.o-info p{margin-top:8px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#9aa3b8}
+.o-info p b{color:#ffc24a;font-weight:500;letter-spacing:3px}
+.o-det{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .4s;cursor:default}
+.o-det.show{opacity:1;pointer-events:auto}
+.o-det .w-box{transform:translateY(20px) scale(.97)}
+.o-det.show .w-box{transform:none}
+
 @media (max-width:760px){
   #switch{font-size:11px}#switch button{padding:7px 9px}#switch a{display:none}
   .c-card{width:180px;height:270px;margin:-135px 0 0 -90px}
@@ -162,6 +191,7 @@ a{color:inherit}
   <button data-d="cover">Kapak akışı</button>
   <button data-d="wall">Afiş duvarı</button>
   <button data-d="ring">Döner galeri</button>
+  <button data-d="orb">Anı küresi</button>
   <a href="./">← Asıl site</a>
 </nav>
 <div id="loading">YÜKLENİYOR…</div>
@@ -205,6 +235,17 @@ a{color:inherit}
   <div class="r-info" id="rInfo"></div>
   <div class="r-help">Sürükle / tekerlek — çevir<br>Boşluk — dur / devam<br>Afişe tıkla — ayrıntı</div>
   <div class="r-det" id="rDet"><div class="w-box" id="rBox"></div></div>
+</section>
+
+<!-- 5. Anı küresi -->
+<section class="demo" id="d-orb">
+  <div class="o-scene" id="oScene"><div class="o-world" id="oWorld"></div></div>
+  <div class="o-dust" id="oDust"></div>
+  <div class="o-light"></div>
+  <div class="o-year" id="oYear"></div>
+  <div class="o-count"><b id="oCount"></b>Sürükle — etrafına bak<br>Tekerlek — yaklaş / uzaklaş<br>Bir anıya tıkla — içine gir</div>
+  <div class="o-info" id="oInfo"></div>
+  <div class="o-det" id="oDet"><div class="w-box" id="oBox"></div></div>
 </section>
 
 <script>
@@ -500,8 +541,116 @@ const Ring = (() => {
   };
 })();
 
+/* ================= 5. ANI KÜRESİ ================= */
+const Orb = (() => {
+  const root = $('#d-orb'), scene = $('#oScene'), world = $('#oWorld');
+  const RAD = Math.PI / 180;
+  let built = false, tiles = [], yaw = 0, pitch = 0, vy = 0, vp = 0, P = 500, Pt = 500, R = 900, raf = 0, last = 0, drag = null, fly = null, hov = null, shown = null, paused = false;
+  function build(){
+    // Enlem halkaları: her halkada, o enlemin çevresine sığdığı kadar kutu
+    const W = 62, H = 93, G = 24; R = 900;
+    const latStep = (H + G) / R / RAD, rows = [];
+    for (let lat = 0; lat <= 58; lat += latStep){ rows.push(lat); if (lat) rows.push(-lat); }
+    rows.sort((a, b) => Math.abs(a) - Math.abs(b));
+    let k = 0; const frag = document.createDocumentFragment();
+    for (const lat of rows){
+      const n = Math.floor(2 * Math.PI * R * Math.cos(lat * RAD) / (W + G)), off = (k * 7) % 360;
+      for (let i = 0; i < n; i++){
+        const lon = off + i * 360 / n, it = desc[k % desc.length]; k++;
+        const el = document.createElement('div'); el.className = 'o-t';
+        el.style.cssText = `width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px;transform:rotateY(${lon.toFixed(2)}deg) rotateX(${lat.toFixed(2)}deg) translateZ(${-R}px);opacity:${(.55 + ((k * 37) % 45) / 100).toFixed(2)}`;
+        el.innerHTML = `<div class="in">${img(it)}</div>`; el.dataset.id = it.id;
+        const ca = Math.cos(lat * RAD);
+        tiles.push({ el, lat, lon, x: -ca * Math.sin(lon * RAD), y: Math.sin(lat * RAD), z: -ca * Math.cos(lon * RAD), vis: true });
+        frag.appendChild(el);
+      }
+    }
+    world.appendChild(frag);
+    $('#oCount').textContent = `${tiles.length} anı`;
+    $('#oDust').innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="left:${(i * 53) % 100}%;top:${(i * 31) % 100}%;animation-duration:${7 + i % 6}s;animation-delay:-${(i * 1.7) % 10}s"></i>`).join('');
+
+    root.addEventListener('wheel', e => { e.preventDefault(); Pt = clamp(Pt - e.deltaY * .9, 380, 1500); }, { passive:false });
+    root.addEventListener('pointerdown', e => {
+      if (e.target.closest('#switch,.o-det')) return;
+      drag = { x:e.clientX, y:e.clientY, lx:e.clientX, ly:e.clientY, t:performance.now(), moved:0, tile:e.target.closest('.o-t') }; fly = null; vy = vp = 0; root.classList.add('drag');
+    });
+    addEventListener('pointermove', e => {
+      root.style.setProperty('--x', e.clientX + 'px'); root.style.setProperty('--y', e.clientY + 'px');
+      if (!drag) return;
+      const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly, now = performance.now(), dt = Math.max(.008, (now - drag.t) / 1000);
+      drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y));
+      const k = 70 / P;                                             // yakınlaşınca daha hassas
+      yaw += dx * k * .1; pitch = clamp(pitch - dy * k * .1, -45, 45);
+      vy = dx * k * .1 / dt * .4; vp = -dy * k * .1 / dt * .4;
+      drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now;
+    });
+    addEventListener('pointerup', () => {
+      if (!drag) return; const d = drag; drag = null; root.classList.remove('drag');
+      if (d.moved < 6 && d.tile && active === 'orb'){ vy = vp = 0; const t = tiles.find(t => t.el === d.tile); if (t) flyTo(t); }
+    });
+    world.addEventListener('mouseover', e => { const t = e.target.closest('.o-t'); hov = t ? items.find(i => i.id === t.dataset.id) : null; });
+    world.addEventListener('mouseout', e => { if (!e.relatedTarget?.closest?.('.o-t')) hov = null; });
+    $('#oDet').addEventListener('click', () => { $('#oDet').classList.remove('show'); Pt = 500; });
+    built = true;
+  }
+  function flyTo(t){
+    let ty = -t.lon; ty += 360 * Math.round((yaw - ty) / 360);       // en kısa yoldan dön
+    fly = { yaw: ty, pitch: clamp(-t.lat, -45, 45), t };
+    Pt = 1300;
+  }
+  function info(it){
+    if (it === shown) return; shown = it;
+    const el = $('#oInfo');
+    el.innerHTML = it ? `<h2>${esc(it.title)}</h2><p>${it.type==='film'?'Film':'Oyun'} · ${esc(metaLine(it))}${it.rating ? ` · <b>${'★'.repeat(it.rating)}</b>` : ''}</p>` : '';
+    el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+    if (it) $('#oYear').textContent = it.date.slice(0, 4);
+  }
+  function detail(it){
+    const facts = [[it.type==='film'?'İzlendi':'Son oynama', fmtDate(it.date)]];
+    if (it.type==='game') facts.push(['Süre', `${(it.playtime||0).toLocaleString('tr')} saat`]); else if (it.extra) facts.push(['Yapım', it.extra]);
+    facts.push(['Puan', it.rating ? stars(it.rating) : '—']);
+    $('#oBox').innerHTML = `<div class="pv">${img(it)}</div><div><small>${it.type==='film'?'Film':'Oyun'}</small><h2>${esc(it.title)}</h2>
+      <div class="meta">${facts.map(([a,b])=>`<div><span>${esc(a)}</span>${esc(b)}</div>`).join('')}</div>
+      <p>${esc(it.note || (it.type==='game' ? 'Kütüphanende bekleyen bir hikâye.' : 'Henüz bir not yazılmamış.'))}</p><div class="close">Kapatmak için bir yere tıkla</div></div>`;
+    $('#oDet').classList.add('show');
+  }
+  function frame(t){
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    const open = $('#oDet').classList.contains('show');
+    if (fly){
+      const k = Math.min(1, dt * 3.2); yaw += (fly.yaw - yaw) * k; pitch += (fly.pitch - pitch) * k;
+      if (Math.abs(fly.yaw - yaw) < .15 && Math.abs(fly.pitch - pitch) < .15 && Math.abs(Pt - P) < 20){ const f = fly; fly = null; detail(items.find(i => i.id === f.t.el.dataset.id)); }
+    } else if (!drag){
+      yaw += (vy + (paused || open || hov ? 0 : 2.2)) * dt; pitch = clamp(pitch + vp * dt, -45, 45);
+      vy *= Math.pow(.12, dt); vp *= Math.pow(.12, dt);
+      if (!open) pitch += (0 - pitch) * dt * .08;                    // yavaşça ufka dön
+    }
+    P += (Pt - P) * Math.min(1, dt * 3.5);
+    scene.style.perspective = P.toFixed(1) + 'px';
+    world.style.transform = `translateZ(${P.toFixed(1)}px) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`;
+    // arkada kalan kutuları gizle (görüşün dışındakiler çizilmesin)
+    const cy = Math.cos(yaw * RAD), sy = Math.sin(yaw * RAD), cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD);
+    for (const o of tiles){
+      const z1 = -o.x * sy + o.z * cy, z2 = o.y * sp + z1 * cp, v = z2 < -.25;
+      if (v !== o.vis){ o.vis = v; o.el.style.visibility = v ? '' : 'hidden'; }
+    }
+    info(hov || (fly ? items.find(i => i.id === fly.t.el.dataset.id) : null));
+    raf = requestAnimationFrame(frame);
+  }
+  return {
+    start(){ if (!built) build(); last = performance.now(); raf = requestAnimationFrame(frame); },
+    stop(){ cancelAnimationFrame(raf); },
+    key(e){
+      if (e.key === ' '){ e.preventDefault(); paused = !paused; }
+      if (e.key === 'Escape'){ $('#oDet').classList.remove('show'); Pt = 500; }
+      if (e.key === 'ArrowRight') vy -= 25; if (e.key === 'ArrowLeft') vy += 25;
+      if (e.key === 'ArrowUp') vp += 25; if (e.key === 'ArrowDown') vp -= 25;
+    }
+  };
+})();
+
 /* ---------- Stil seçici ---------- */
-const DEMOS = { modern: Modern, cover: Cover, wall: Wall, ring: Ring };
+const DEMOS = { modern: Modern, cover: Cover, wall: Wall, ring: Ring, orb: Orb };
 let active = null;
 function open(name){
   if (!DEMOS[name]) name = 'modern';
@@ -514,7 +663,7 @@ function open(name){
 }
 $('#switch').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.d); });
 addEventListener('keydown', e => {
-  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'ring' }[e.key]; if (n) return open(n);
+  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'ring', '5':'orb' }[e.key]; if (n) return open(n);
   if (active) DEMOS[active].key(e);
 });
 
