@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 :root{
+  --s2:.6;
   --bg:#07070a; --ink:#f3ede2; --dim:#a39b8c; --faint:#5d574d;
   --amber:#e8a33d; --amber2:#ffcf7a; --red:#d9483b; --film:#121214; --film2:#1c1c20;
   --cell:190px; --frameW:150px; --frameH:225px;
@@ -25,9 +26,6 @@ input,textarea,select{font:inherit;color:inherit}
 #bg .layer.on{opacity:1}
 #bg .layer{will-change:opacity}
 @keyframes drift{from{transform:scale(1.15) translate(0,0)}to{transform:scale(1.3) translate(-2%,1.5%)}}
-#ghost{position:fixed;left:0;right:0;top:16%;height:120px;z-index:1;opacity:.09;pointer-events:none;overflow:hidden;contain:strict}
-#ghost .gtrack{display:flex;gap:14px;height:100%;will-change:transform}
-#ghost .gtrack div{flex:0 0 80px;height:100%;background-size:cover;background-position:center;border-radius:2px}
 #leak{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.55;will-change:opacity,transform;
   background:radial-gradient(40% 55% at 0% 30%,rgba(255,120,40,.22),transparent 70%),radial-gradient(35% 45% at 100% 80%,rgba(255,60,30,.14),transparent 70%);
   animation:leak 14s ease-in-out infinite alternate}
@@ -66,17 +64,23 @@ footer.bar{bottom:0;height:72px;background:linear-gradient(rgba(0,0,0,.92),#000)
 .btn svg{width:15px;height:15px}
 
 /* ---------- Şimdi gösteriliyor ---------- */
-#now{position:fixed;left:0;right:0;top:calc(84px + 3vh);z-index:10;text-align:center;pointer-events:none;padding:0 20px}
+#now{position:fixed;left:0;right:0;top:calc(84px + 4vh + (var(--frameH) + 56px) * var(--s2));z-index:10;text-align:center;pointer-events:none;padding:0 20px}
 #now .kicker{font-size:11px;letter-spacing:.5em;color:var(--amber);text-transform:uppercase;display:flex;justify-content:center;gap:14px;align-items:center}
 #now .kicker::before,#now .kicker::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
-#now h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7.4vw,104px);letter-spacing:.04em;line-height:.95;margin-top:10px;text-shadow:0 6px 40px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,min(6.6vw,8.5vh),96px);letter-spacing:.04em;line-height:.95;margin-top:10px;text-shadow:0 6px 40px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #now .meta{margin-top:10px;font-family:var(--serif);font-style:italic;color:var(--dim);font-size:17px}
 #now .swap{animation:swap .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ---------- Rulo ---------- */
 #stage{position:fixed;left:0;right:0;bottom:calc(72px + 4vh);z-index:12;perspective:1400px;user-select:none;cursor:grab}
-#stage.drag{cursor:grabbing}
+#stage.drag,#stage2.drag{cursor:grabbing}
+/* Üst şerit: alttakinin küçültülmüş, ters yöne akan kopyası */
+#stage2{position:fixed;top:calc(84px + 2vh);left:50%;width:calc(100vw / var(--s2));transform:translateX(-50%) scale(var(--s2));transform-origin:50% 0;
+  z-index:11;perspective:1400px;user-select:none;cursor:grab;opacity:.9}
+#reel2{transform:rotateX(-9deg)}
+#track2{position:relative;height:calc(var(--frameH) + 56px)}
+#stage2 .ruler,#stage2 .tag{display:none}
 #reel{transform:rotateX(9deg)}
 #track{position:relative;height:calc(var(--frameH) + 102px)}
 .cell{position:absolute;left:0;top:0;width:var(--cell);will-change:transform}
@@ -211,16 +215,18 @@ body.authed .guest{display:none!important}
 .who{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:13px;margin-top:6px}
 .who img{width:34px;height:34px;border-radius:50%}
 .frame .shade{position:absolute;inset:0;background:#0c0804;opacity:.58;pointer-events:none;will-change:opacity}
-body.lite #grain,body.lite #leak,body.lite #ghost,body.lite #flicker,body.lite .scratch,body.lite #beam{display:none}
+body.lite #grain,body.lite #leak,body.lite #flicker,body.lite .scratch,body.lite #beam{display:none}
 body.lite #bg .layer{transition:none}
 #fxBtn.off{opacity:.45}
+@media (max-height:820px){:root{--s2:.48}}
+@media (max-height:820px) and (min-width:701px){:root{--cell:160px;--frameW:127px;--frameH:190px}}
+@media (max-height:660px){#stage2{display:none}#now{top:calc(84px + 3vh)}}
 @media (prefers-reduced-motion:reduce){#grain,#flicker,.scratch,#leak{animation:none}}
 </style>
 </head>
 <body>
 
 <div id="bg"><div class="layer"></div><div class="layer"></div></div>
-<div id="ghost"><div class="gtrack"></div></div>
 <div id="leak"></div><div id="beam"></div>
 
 <header class="bar">
@@ -239,6 +245,8 @@ body.lite #bg .layer{transition:none}
   <button class="btn admin" id="steamBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span>Steam</span></button>
   <button class="btn primary admin" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><span>Ekle</span></button>
 </header>
+
+<div id="stage2"><div id="reel2"><div id="track2"></div></div></div>
 
 <section id="now"><div class="kicker" id="nowKick">Şimdi gösteriliyor</div><h1 id="nowTitle">&nbsp;</h1><div class="meta" id="nowMeta">&nbsp;</div></section>
 
@@ -413,7 +421,8 @@ async function load(){
   }
   rebuild();
   // en yeni kayıttan birkaç kare öncesinden başla, akış en yeniye doğru gelsin
-  const lastDated = view.map(v=>!!v.date).lastIndexOf(true); if (lastDated > 0) reel.offset = Math.max(0, lastDated - 6) * reel.W; }
+  const lastDated = view.map(v=>!!v.date).lastIndexOf(true); if (lastDated > 0) reel.offset = Math.max(0, lastDated - 6) * reel.W;
+  reel2.offset = reel.offset + reel.loopW/2; }
 
 /* ---------- Giriş ---------- */
 async function checkLogin(){
@@ -457,8 +466,12 @@ window.imgFail = img => {
 };
 
 /* ---------- Ruloyu kur ---------- */
-const reel = { offset:0, speed:0, vel:0, base:45, paused:false, hover:false, drag:null, seek:null, W:190, n:0, loopW:1, live:new Map(), ghostW:0 };
-const TRACK = $('#track'), GHOST = $('.gtrack');
+const reel = { offset:0, speed:0, vel:0, base:45, paused:false, hover:false, drag:null, seek:null, W:190, n:0, loopW:1, live:new Map(),
+  track:$('#track'), stage:$('#stage'), dir:1, rate:1, scale:1, main:true };
+// Üst şerit: ters yöne, biraz daha yavaş
+const reel2 = { offset:0, speed:0, vel:0, hover:false, drag:null, seek:null, live:new Map(),
+  track:$('#track2'), stage:$('#stage2'), dir:-1, rate:.7, scale:.6, main:false };
+const strips = [reel, reel2];
 function rebuild(){
   const q = query.trim().toLocaleLowerCase('tr');
   view = items.filter(i => (filter==='all'||i.type===filter) && (showUndated || i.date) && (!q || i.title.toLocaleLowerCase('tr').includes(q)))
@@ -468,7 +481,7 @@ function rebuild(){
   $('#sHours').textContent = Math.round(games.reduce((a,g)=>a+(g.playtime||0),0)).toLocaleString('tr');
   $('#empty').classList.toggle('show', !view.length);
   $('#now').style.visibility = view.length ? '' : 'hidden';
-  $('#stage').style.visibility = view.length ? '' : 'hidden';
+  $('#stage').style.visibility = $('#stage2').style.visibility = view.length ? '' : 'hidden';
   if (!items.length) { $('#empty h2').textContent='Makara Boş'; $('#empty p').textContent='İzlediğin ilk filmi ekle ya da Steam kütüphaneni bağla.'; }
   else if (!view.length) { $('#empty h2').textContent='Sahne Yok'; $('#empty p').textContent='Bu filtreye uyan kare bulunamadı.'; }
 
@@ -476,16 +489,14 @@ function rebuild(){
   reel.n = view.length;
   reel.W = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell')) || 190;
   reel.loopW = Math.max(1, reel.n * reel.W);
-  TRACK.textContent = ''; reel.live.clear();
+  reel2.scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s2')) || .6;
+  reel2.off = getComputedStyle(reel2.stage).display === 'none';
+  for (const st of strips){ st.track.textContent = ''; st.live.clear(); }
   lastCenter = null;
 
   // yıllar
   const years = [...new Set(view.filter(i=>i.date).map(i=>i.date.slice(0,4)))];
   $('#years').innerHTML = years.map(y=>`<button data-y="${y}">${y}</button>`).join('');
-  // hayalet rulo
-  const pool = items.filter(i=>posterSrcs(i).length).slice(0,24);
-  GHOST.innerHTML = (pool.map(i=>`<div style="background-image:url('${esc(posterSrcs(i)[0])}')"></div>`).join('')).repeat(pool.length?3:0);
-  reel.ghostW = pool.length * 94; // 80px kare + 14px boşluk
 }
 
 // Tek bir kare (k: sonsuz şeritteki mutlak sıra)
@@ -499,47 +510,49 @@ function cellHTML(it, idx){
     <div class="edge">KODAK ${String(idx+1).padStart(3,'0')}</div><div class="holes b">${'<i></i>'.repeat(5)}</div></div>
     <div class="ruler">${mark}</div>`;
 }
-function makeCell(k){
+function makeCell(k, st){
   const idx = ((k % reel.n) + reel.n) % reel.n;
   const el = document.createElement('div'); el.className = 'cell'; el.innerHTML = cellHTML(view[idx], idx);
-  TRACK.appendChild(el);
+  st.track.appendChild(el);
   return { el, frame: el.querySelector('.frame'), shade: el.querySelector('.shade'), id: view[idx].id, z: -1 };
 }
 
 /* ---------- Animasyon döngüsü ---------- */
-let lastT = performance.now(), lastCenter = null, ghostX = 0, bgTimer;
-function tick(t){
-  const dt = Math.min(.05,(t-lastT)/1000); lastT = t;
-  if (reel.n && !document.hidden){
-    const target = reel.paused || reel.drag ? 0 : reel.hover ? reel.base*.12 : reel.base;
-    reel.speed += (target - reel.speed) * Math.min(1, dt*2.2);
-    const L = reel.loopW, W = reel.W;
-    if (reel.seek !== null){
-      let d = ((reel.seek - reel.offset) % L + L) % L; if (d > L/2) d -= L; // en kısa yoldan git
-      reel.offset += d * Math.min(1, dt*4);
-      if (Math.abs(d) < .5) reel.seek = null;
-    } else if (!reel.drag) {
-      reel.offset += reel.speed*dt + reel.vel*dt;
-    }
-    reel.vel *= Math.pow(.04, dt);
-
-    const vw = innerWidth, half = vw/2;
-    const k0 = Math.floor((reel.offset - half)/W) - 1, k1 = Math.ceil((reel.offset + half)/W) + 1;
-    for (const [k, c] of reel.live) if (k < k0 || k > k1){ c.el.remove(); reel.live.delete(k); }
-    for (let k = k0; k <= k1; k++){
-      let c = reel.live.get(k); if (!c){ c = makeCell(k); reel.live.set(k, c); }
-      const x = k*W - reel.offset;                       // merkeze göre konum
-      const a = Math.min(1, Math.abs(x) / half);          // 0 merkez .. 1 kenar
-      const p = Math.pow(1-a, 3);
-      c.el.style.transform = `translate3d(${(x + half - W/2).toFixed(1)}px,0,0)`;
-      c.frame.style.transform = `translate3d(0,${(-14*p).toFixed(1)}px,0) scale(${(1 + .16*p).toFixed(3)})`;
-      c.shade.style.opacity = (.58 * (1 - Math.pow(1-a, 1.6))).toFixed(3);
-      const z = Math.round((1-a)*10); if (z !== c.z){ c.z = z; c.el.style.zIndex = z; }
-    }
-    const kc = Math.round(reel.offset / W), cc = reel.live.get(kc);
+let lastT = performance.now(), lastCenter = null, bgTimer;
+function stepStrip(st, dt){
+  const target = reel.paused || st.drag ? 0 : (st.hover ? reel.base*.12 : reel.base) * st.dir * st.rate;
+  st.speed += (target - st.speed) * Math.min(1, dt*2.2);
+  const L = reel.loopW, W = reel.W;
+  if (st.seek !== null){
+    let d = ((st.seek - st.offset) % L + L) % L; if (d > L/2) d -= L; // en kısa yoldan git
+    st.offset += d * Math.min(1, dt*4);
+    if (Math.abs(d) < .5) st.seek = null;
+  } else if (!st.drag) {
+    st.offset += st.speed*dt + st.vel*dt;
+  }
+  st.vel *= Math.pow(.04, dt);
+  if (st.off) return;                                       // küçük ekranda gizli
+  const half = innerWidth / 2 / st.scale;                   // şeridin kendi (ölçeksiz) yarı genişliği
+  const k0 = Math.floor((st.offset - half)/W) - 1, k1 = Math.ceil((st.offset + half)/W) + 1;
+  for (const [k, c] of st.live) if (k < k0 || k > k1){ c.el.remove(); st.live.delete(k); }
+  for (let k = k0; k <= k1; k++){
+    let c = st.live.get(k); if (!c){ c = makeCell(k, st); st.live.set(k, c); }
+    const x = k*W - st.offset;                         // merkeze göre konum
+    const a = Math.min(1, Math.abs(x) / half);          // 0 merkez .. 1 kenar
+    const p = Math.pow(1-a, 3);
+    c.el.style.transform = `translate3d(${(x + half - W/2).toFixed(1)}px,0,0)`;
+    c.frame.style.transform = `translate3d(0,${(-14*p*st.dir).toFixed(1)}px,0) scale(${(1 + .16*p).toFixed(3)})`;
+    c.shade.style.opacity = (.58 * (1 - Math.pow(1-a, 1.6))).toFixed(3);
+    const z = Math.round((1-a)*10); if (z !== c.z){ c.z = z; c.el.style.zIndex = z; }
+  }
+  if (st.main){
+    const kc = Math.round(st.offset / W), cc = st.live.get(kc);
     if (cc && cc.id !== lastCenter){ lastCenter = cc.id; showNow(lastCenter); }
   }
-  if (reel.ghostW){ ghostX = (ghostX + dt*(reel.speed*.25 + 6)) % reel.ghostW; GHOST.style.transform = `translate3d(${(ghostX - reel.ghostW).toFixed(1)}px,0,0)`; }
+}
+function tick(t){
+  const dt = Math.min(.05,(t-lastT)/1000); lastT = t;
+  if (reel.n && !document.hidden) for (const st of strips) stepStrip(st, dt);
   requestAnimationFrame(tick);
 }
 
@@ -566,18 +579,20 @@ function showNow(id){
 }
 
 /* ---------- Etkileşim ---------- */
-const stage = $('#stage');
-stage.addEventListener('mouseenter',()=>reel.hover=true);
-stage.addEventListener('mouseleave',()=>reel.hover=false);
-stage.addEventListener('wheel',e=>{ e.preventDefault(); reel.seek=null; reel.vel += (Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*6; },{passive:false});
-stage.addEventListener('pointerdown',e=>{ reel.drag={x:e.clientX,o:reel.offset,t:performance.now(),moved:0,lx:e.clientX}; reel.seek=null; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
-stage.addEventListener('pointermove',e=>{ if(!reel.drag) return; const dx=e.clientX-reel.drag.x; reel.drag.moved=Math.max(reel.drag.moved,Math.abs(dx)); const now=performance.now(); reel.vel = -(e.clientX-reel.drag.lx)/Math.max(.008,(now-reel.drag.t)/1000)*.6; reel.drag.lx=e.clientX; reel.drag.t=now; reel.offset = reel.drag.o - dx; });
-stage.addEventListener('pointerup',e=>{
-  const d = reel.drag; reel.drag=null; stage.classList.remove('drag');
-  if (d && d.moved < 6){ reel.vel=0; const f = document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList?.contains('frame')); if (f) openDetail(f.dataset.id); }
-});
-$('#filter').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; $$('#filter button').forEach(x=>x.classList.toggle('on',x===b)); reel.offset=0; rebuild(); });
-$('#search').addEventListener('input',e=>{ query=e.target.value; reel.offset=0; rebuild(); });
+for (const st of strips){
+  const el = st.stage;
+  el.addEventListener('mouseenter',()=>st.hover=true);
+  el.addEventListener('mouseleave',()=>st.hover=false);
+  el.addEventListener('wheel',e=>{ e.preventDefault(); st.seek=null; st.vel += (Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*6/st.scale; },{passive:false});
+  el.addEventListener('pointerdown',e=>{ st.drag={x:e.clientX,o:st.offset,t:performance.now(),moved:0,lx:e.clientX}; st.seek=null; el.classList.add('drag'); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove',e=>{ if(!st.drag) return; const dx=(e.clientX-st.drag.x)/st.scale; st.drag.moved=Math.max(st.drag.moved,Math.abs(e.clientX-st.drag.x)); const now=performance.now(); st.vel = -(e.clientX-st.drag.lx)/st.scale/Math.max(.008,(now-st.drag.t)/1000)*.6; st.drag.lx=e.clientX; st.drag.t=now; st.offset = st.drag.o - dx; });
+  el.addEventListener('pointerup',e=>{
+    const d = st.drag; st.drag=null; el.classList.remove('drag');
+    if (d && d.moved < 6){ st.vel=0; const f = document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList?.contains('frame')); if (f) openDetail(f.dataset.id); }
+  });
+}
+$('#filter').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; $$('#filter button').forEach(x=>x.classList.toggle('on',x===b)); reel.offset=0; rebuild(); reel2.offset=reel.loopW/2; });
+$('#search').addEventListener('input',e=>{ query=e.target.value; reel.offset=0; rebuild(); reel2.offset=reel.loopW/2; });
 $('#showUndated').addEventListener('change',e=>{ showUndated=e.target.checked; rebuild(); });
 $('#speed').addEventListener('input',e=>{ reel.base=+e.target.value; });
 $('#years').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=view.findIndex(v=>v.date&&v.date.startsWith(b.dataset.y)); if(i>=0){ reel.seek=i*reel.W; reel.vel=0; } });
@@ -733,7 +748,7 @@ if (ls.get('sr_lite') === '1') setLite(true);
   const probe = t => { if (document.hidden){ t0 = 0; n = 0; return requestAnimationFrame(probe); }
     if (!t0) t0 = t; n++;
     if (t - t0 < 3000) return requestAnimationFrame(probe);
-    if (n / ((t - t0)/1000) < 40){ setLite(true); toast('Akış takılıyordu, ağır efektler kapatıldı (E ile açabilirsin)'); } };
+    if (n / ((t - t0)/1000) < 30){ setLite(true); toast('Akış takılıyordu, ağır efektler kapatıldı (E ile açabilirsin)'); } };
   setTimeout(() => requestAnimationFrame(probe), 2500); })();
 
 /* ---------- Gren dokusu ---------- */
