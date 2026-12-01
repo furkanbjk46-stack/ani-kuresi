@@ -118,44 +118,41 @@ a{color:inherit}
 .w-box p{margin-top:20px;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;line-height:1.5;color:#d8d8d8;max-width:40ch}
 .w-box .close{margin-top:26px;font-size:12px;letter-spacing:.24em;color:#9a9a9a;text-transform:uppercase}
 
-/* ================= 4. AKORDEON ================= */
-#d-acc{background:#0b0b0c;overflow:hidden}
-.a-row{position:absolute;left:24px;right:24px;top:72px;bottom:64px;display:flex;gap:10px}
-.a-s{flex:1 1 0;min-width:0;position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:#18181a;
-  transition:flex-grow .75s cubic-bezier(.2,.8,.2,1),opacity .6s,margin .75s cubic-bezier(.2,.8,.2,1)}
-.a-s.on{flex-grow:7;cursor:default}
-.a-s.in,.a-s.out{flex-grow:0;opacity:0;margin-right:-10px}
-.a-s .p,.a-s .w{position:absolute;inset:0;transition:opacity .7s,transform 6s ease-out}
-.a-s .p img,.a-s .p .ph{width:100%;height:100%;object-fit:cover;display:block}
-.a-s .w{background-size:cover;background-position:center 30%;opacity:0;transform:scale(1.08)}
-.a-s.on .w{opacity:1;transform:scale(1)}
-.a-s.on.ready .p{opacity:0}
-.a-s::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.15) 45%,rgba(0,0,0,.05));transition:background .6s}
-.a-s:not(.on):hover::after{background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%)}
-.a-s.on::after{background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.2) 50%,transparent),linear-gradient(90deg,rgba(0,0,0,.55),transparent 60%)}
-.a-v{position:absolute;left:50%;bottom:22px;z-index:2;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:14px;font-weight:600;letter-spacing:.04em;
-  white-space:nowrap;max-height:70%;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
-.a-y{position:absolute;left:50%;top:16px;z-index:2;transform:translateX(-50%);font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.7);transition:opacity .3s}
-.a-s.on .a-v,.a-s.on .a-y{opacity:0}
-.a-i{position:absolute;left:clamp(22px,3vw,48px);bottom:clamp(22px,4vh,48px);right:30%;z-index:2;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s;pointer-events:none}
-.a-s.on .a-i{opacity:1;transform:none;transition:opacity .6s .35s,transform .6s .35s cubic-bezier(.2,.8,.2,1)}
-.a-i small{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#ff6b3d;font-weight:700}
-.a-i h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(44px,6vw,96px);line-height:.9;margin:10px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
-.a-i .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:#ddd}
-.a-i .meta .star{color:#ffc24a;letter-spacing:2px}
-.a-i .meta .pill{border:1px solid rgba(255,255,255,.38);padding:1px 8px;border-radius:4px;font-size:12px}
-.a-i p{margin-top:14px;font-size:15px;line-height:1.55;color:#c4c4c4;max-width:46ch}
-.a-bar{position:absolute;left:24px;right:24px;bottom:22px;display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.22em;color:#77777d;text-transform:uppercase}
-.a-bar .tr{flex:1;height:2px;background:rgba(255,255,255,.12);border-radius:2px;position:relative}
-.a-bar .tr i{position:absolute;top:-2px;height:6px;border-radius:3px;background:#fff;transition:left .5s,width .5s}
+/* ================= 4. DÖNER GALERİ ================= */
+#d-ring{background:radial-gradient(120% 80% at 50% 35%,#1a1d26 0%,#07080b 62%);overflow:hidden;user-select:none;cursor:grab}
+#d-ring.drag{cursor:grabbing}
+.r-bg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(60px) saturate(1.4) brightness(.32);opacity:0;transition:opacity 1.2s}
+.r-bg.on{opacity:1}
+.r-floor{position:absolute;left:0;right:0;top:62%;bottom:0;background:linear-gradient(rgba(5,6,9,0),#05060a 75%);pointer-events:none}
+.r-scene{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 38%}
+.r-cyl{position:absolute;left:50%;top:47%;transform-style:preserve-3d;will-change:transform}
+.r-t{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
+.r-t .in{width:100%;height:100%;border-radius:4px;overflow:hidden;background:#141519;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.r-t .in img,.r-t .in .ph{width:100%;height:100%;object-fit:cover;display:block}
+.r-t:hover .in{transform:translateZ(40px) scale(1.08);box-shadow:0 0 0 2px #fff,0 24px 50px rgba(0,0,0,.7)}
+.r-t.low .in{-webkit-box-reflect:below 6px linear-gradient(transparent 62%,rgba(255,255,255,.2))}
+.r-light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 340px at var(--x,50%) var(--y,45%),rgba(255,240,215,.08),transparent 70%),
+  radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.65))}
+.r-year{position:absolute;left:4vw;top:70px;font-family:'Bebas Neue',sans-serif;font-size:clamp(90px,15vw,220px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);pointer-events:none}
+.r-info{position:absolute;left:0;right:0;bottom:56px;text-align:center;pointer-events:none}
+.r-info.swap > *{animation:mUp .5s cubic-bezier(.2,.8,.2,1) both}
+.r-info.swap > :nth-child(2){animation-delay:.06s}
+.r-info h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(26px,3.2vw,46px);line-height:1.1}
+.r-info p{margin-top:8px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#9aa0ad}
+.r-info p b{color:#ffc24a;font-weight:500;letter-spacing:3px}
+.r-help{position:absolute;right:4vw;top:76px;text-align:right;font-size:11px;letter-spacing:.26em;color:#5d6270;text-transform:uppercase;line-height:2;pointer-events:none}
+.r-det{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s;cursor:default}
+.r-det.show{opacity:1;pointer-events:auto}
+.r-det .w-box{transform:translateY(20px) scale(.97)}
+.r-det.show .w-box{transform:none}
 
 @media (max-width:760px){
   #switch{font-size:11px}#switch button{padding:7px 9px}#switch a{display:none}
   .c-card{width:180px;height:270px;margin:-135px 0 0 -90px}
   .w-box{grid-template-columns:1fr}.w-box .pv{width:160px;height:240px}
-  .a-row{left:10px;right:10px;gap:6px}.a-s.on{flex-grow:9}.a-i{right:20px}.a-i p{display:none}
+  .r-help{display:none}
 }
-@media (prefers-reduced-motion:reduce){.a-s,.a-s .w,.a-s .p{transition:none}}
+@media (prefers-reduced-motion:reduce){.r-bg{transition:none}}
 </style>
 </head>
 <body>
@@ -164,7 +161,7 @@ a{color:inherit}
   <button data-d="modern">Modern</button>
   <button data-d="cover">Kapak akışı</button>
   <button data-d="wall">Afiş duvarı</button>
-  <button data-d="acc">Akordeon</button>
+  <button data-d="ring">Döner galeri</button>
   <a href="./">← Asıl site</a>
 </nav>
 <div id="loading">YÜKLENİYOR…</div>
@@ -198,10 +195,16 @@ a{color:inherit}
   <div class="w-det" id="wDet"><div class="w-box" id="wBox"></div></div>
 </section>
 
-<!-- 4. Akordeon -->
-<section class="demo" id="d-acc">
-  <div class="a-row" id="aRow"></div>
-  <div class="a-bar"><span id="aFrom"></span><div class="tr"><i id="aPos"></i></div><span id="aTo"></span><span id="aHelp">Tekerlek / ← → ile gez</span></div>
+<!-- 4. Döner galeri -->
+<section class="demo" id="d-ring">
+  <div class="r-bg"></div><div class="r-bg"></div>
+  <div class="r-year" id="rYear"></div>
+  <div class="r-floor"></div>
+  <div class="r-scene"><div class="r-cyl" id="rCyl"></div></div>
+  <div class="r-light"></div>
+  <div class="r-info" id="rInfo"></div>
+  <div class="r-help">Sürükle / tekerlek — çevir<br>Boşluk — dur / devam<br>Afişe tıkla — ayrıntı</div>
+  <div class="r-det" id="rDet"><div class="w-box" id="rBox"></div></div>
 </section>
 
 <script>
@@ -403,82 +406,102 @@ const Wall = (() => {
   };
 })();
 
-/* ================= 4. AKORDEON ================= */
-const Acc = (() => {
-  const row = $('#aRow');
-  let built = false, s = 0, g = 0, N = 9, els = [], timer = null, hold = 0, wheelAcc = 0, hoverT = null;
-  const len = () => desc.length;
-  function strip(k){
-    const it = desc[k], el = document.createElement('div'); el.className = 'a-s'; el.dataset.k = k;
-    const bits = [];
-    if (it.rating) bits.push(`<span class="star">${'★'.repeat(it.rating)}</span>`);
-    bits.push(`<span>${esc(fmtDate(it.date))}</span>`);
-    if (it.type==='game' && it.playtime) bits.push(`<span>${it.playtime.toLocaleString('tr')} saat</span>`);
-    if (it.extra) bits.push(`<span class="pill">${esc(it.extra)}</span>`);
-    const note = it.note || (it.type==='game' ? `Steam kütüphanenden. Toplam ${(it.playtime||0).toLocaleString('tr')} saat oynadın.` : '');
-    el.innerHTML = `<div class="p">${img(it)}</div><div class="w"></div><div class="a-y">${it.date.slice(0,4)}</div><div class="a-v">${esc(it.title)}</div>
-      <div class="a-i"><small>${it.type==='film'?'Film':'Oyun'}</small><h2>${esc(it.title)}</h2><div class="meta">${bits.join('')}</div>${note ? `<p>${esc(note)}</p>` : ''}</div>`;
-    return el;
-  }
-  function render(){
-    N = clamp(Math.round(innerWidth / 125), 5, 12);
-    s = clamp(g - Math.floor(N / 3), 0, Math.max(0, len() - N));
-    row.textContent = ''; els = [];
-    for (let k = s; k < Math.min(len(), s + N); k++){ const el = strip(k); row.appendChild(el); els.push(el); }
-    activate();
-  }
-  async function activate(){
-    for (const el of els) el.classList.toggle('on', +el.dataset.k === g);
-    const el = els.find(e => +e.dataset.k === g); if (!el) return;
-    const p = $('#aPos'); p.style.left = (s / len() * 100) + '%'; p.style.width = Math.max(.6, N / len() * 100) + '%';
-    if (el.dataset.w) return;
-    el.dataset.w = 1; const src = await firstOk(wideSrcs(desc[g]));
-    if (src){ el.querySelector('.w').style.backgroundImage = `url("${src}")`; el.classList.add('ready'); }
-  }
-  function slide(dir){                                   // pencereyi bir şerit kaydır
-    if (dir > 0){
-      if (s + N >= len()) return;
-      const nu = strip(s + N); nu.classList.add('in'); row.appendChild(nu); els.push(nu);
-      const old = els.shift(); old.classList.add('out'); setTimeout(() => old.remove(), 800);
-      s++;
-    } else {
-      if (s <= 0) return;
-      const nu = strip(s - 1); nu.classList.add('in'); row.insertBefore(nu, els[0]); els.unshift(nu);
-      const old = els.pop(); old.classList.add('out'); setTimeout(() => old.remove(), 800);
-      s--;
+/* ================= 4. DÖNER GALERİ ================= */
+const Ring = (() => {
+  const root = $('#d-ring'), cyl = $('#rCyl');
+  const N = 30, ROWS = 3;                                 // silindirde 30 sütun × 3 sıra
+  let built = false, size = '', slots = [], pos = 0, vel = 0, raf = 0, last = 0, paused = false, drag = null, hoverIt = null, shown = null, bgT = null, R = 700, step = 360 / N;
+  const at = i => desc[((i % desc.length) + desc.length) % desc.length];
+  const itemOf = (v, r) => at(v * ROWS + r);
+  function layout(){
+    const H = Math.round(clamp((innerHeight - 250) / 3.4, 110, 210)), W = Math.round(H * 2 / 3), G = Math.round(H * .08);
+    R = Math.round((W + G) * N / (2 * Math.PI));
+    cyl.textContent = ''; slots = [];
+    for (let j = 0; j < N; j++){
+      const col = { j, v: null, tiles: [] };
+      for (let r = 0; r < ROWS; r++){
+        const t = document.createElement('div'); t.className = 'r-t' + (r === ROWS - 1 ? ' low' : '');
+        t.style.cssText = `width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px;transform:rotateY(${j * step}deg) translateZ(${R}px) translateY(${(r - (ROWS - 1) / 2) * (H + G)}px)`;
+        t.innerHTML = '<div class="in"></div>'; cyl.appendChild(t); col.tiles.push(t);
+      }
+      slots.push(col);
     }
-    void row.offsetWidth; requestAnimationFrame(() => els.forEach(e => e.classList.remove('in')));
+    size = innerWidth + 'x' + innerHeight;
   }
-  function move(d){
-    const ng = clamp(g + d, 0, len() - 1); if (ng === g) return; g = ng;
-    if (g - s > N - 3) slide(+1); else if (g - s < 2) slide(-1);
-    activate();
+  function fill(col, v){
+    col.v = v;
+    col.tiles.forEach((t, r) => { const it = itemOf(v, r); t.dataset.id = it.id; t.firstChild.innerHTML = img(it); });
+  }
+  function info(it){
+    if (!it || it === shown) return; shown = it;
+    const el = $('#rInfo');
+    el.innerHTML = `<h2>${esc(it.title)}</h2><p>${it.type==='film'?'Film':'Oyun'} · ${esc(metaLine(it))}${it.rating ? ` · <b>${'★'.repeat(it.rating)}</b>` : ''}</p>`;
+    el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+    $('#rYear').textContent = it.date.slice(0, 4);
+    clearTimeout(bgT); bgT = setTimeout(async () => {
+      const src = await firstOk(posterSrcs(it)); if (shown !== it || !src) return;
+      const [a, b] = $$('.r-bg'); const on = a.classList.contains('on') ? a : b, off = on === a ? b : a;
+      off.style.backgroundImage = `url("${src}")`; off.classList.add('on'); on.classList.remove('on');
+    }, 300);
+  }
+  function detail(it){
+    const facts = [[it.type==='film'?'İzlendi':'Son oynama', fmtDate(it.date)]];
+    if (it.type==='game') facts.push(['Süre', `${(it.playtime||0).toLocaleString('tr')} saat`]); else if (it.extra) facts.push(['Yapım', it.extra]);
+    facts.push(['Puan', it.rating ? stars(it.rating) : '—']);
+    $('#rBox').innerHTML = `<div class="pv">${img(it)}</div><div><small>${it.type==='film'?'Film':'Oyun'}</small><h2>${esc(it.title)}</h2>
+      <div class="meta">${facts.map(([a,b])=>`<div><span>${esc(a)}</span>${esc(b)}</div>`).join('')}</div>
+      <p>${esc(it.note || (it.type==='game' ? 'Kütüphanende bekleyen bir hikâye.' : 'Henüz bir not yazılmamış.'))}</p><div class="close">Kapatmak için bir yere tıkla</div></div>`;
+    $('#rDet').classList.add('show');
   }
   function build(){
-    $('#aFrom').textContent = desc[0].date.slice(0,4); $('#aTo').textContent = desc[len()-1].date.slice(0,4);
-    $('#d-acc').addEventListener('wheel', e => {
-      e.preventDefault(); hold = Date.now() + 15000;
-      wheelAcc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      while (Math.abs(wheelAcc) >= 90){ move(Math.sign(wheelAcc)); wheelAcc -= Math.sign(wheelAcc) * 90; }
-    }, { passive:false });
-    row.addEventListener('mouseover', e => {
-      const el = e.target.closest('.a-s'); if (!el || el.classList.contains('out')) return;
-      clearTimeout(hoverT); hoverT = setTimeout(() => { hold = Date.now() + 15000; g = +el.dataset.k; activate(); }, 140);
+    root.addEventListener('mousemove', e => { root.style.setProperty('--x', e.clientX + 'px'); root.style.setProperty('--y', e.clientY + 'px'); });
+    root.addEventListener('wheel', e => { e.preventDefault(); vel += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * .012; }, { passive:false });
+    root.addEventListener('pointerdown', e => {
+      if (e.target.closest('#switch,.r-det')) return;
+      drag = { x:e.clientX, p:pos, moved:0, lx:e.clientX, t:performance.now(), tile:e.target.closest('.r-t') }; vel = 0; root.classList.add('drag');
     });
-    row.addEventListener('mouseleave', () => clearTimeout(hoverT));
-    addEventListener('resize', () => { if (built && $('#d-acc').classList.contains('on')) render(); });
+    addEventListener('pointermove', e => {
+      if (!drag) return; const dx = e.clientX - drag.x; drag.moved = Math.max(drag.moved, Math.abs(dx));
+      const now = performance.now(); vel = -(e.clientX - drag.lx) / 90 / Math.max(.008, (now - drag.t) / 1000) * .5; drag.lx = e.clientX; drag.t = now;
+      pos = drag.p - dx / 90;
+    });
+    addEventListener('pointerup', () => {
+      if (!drag) return; const d = drag; drag = null; root.classList.remove('drag');
+      if (d.moved < 6){ vel = 0; if (d.tile && active === 'ring') detail(items.find(i => i.id === d.tile.dataset.id)); }
+    });
+    cyl.addEventListener('mouseover', e => { const t = e.target.closest('.r-t'); hoverIt = t ? items.find(i => i.id === t.dataset.id) : null; });
+    cyl.addEventListener('mouseleave', () => hoverIt = null);
+    $('#rDet').addEventListener('click', () => $('#rDet').classList.remove('show'));
     built = true;
   }
+  function frame(t){
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    const open = $('#rDet').classList.contains('show');
+    if (!drag){
+      const base = paused || open ? 0 : hoverIt ? .08 : .45;          // sütun / saniye
+      pos += (base + vel) * dt; vel *= Math.pow(.2, dt);
+    }
+    cyl.style.transform = `translateZ(${-R}px) rotateX(-6deg) rotateY(${(-pos * step).toFixed(3)}deg)`;
+    for (const col of slots){
+      const v = col.j + N * Math.round((pos - col.j) / N);           // bu yuvanın şu an temsil ettiği sanal sütun
+      if (v !== col.v) fill(col, v);                                 // arkadayken yeni kayıtlarla dolar
+    }
+    info(hoverIt || itemOf(Math.round(pos), 1));
+    raf = requestAnimationFrame(frame);
+  }
   return {
-    start(){ if (!built) build(); render();
-      timer = setInterval(() => { if (Date.now() > hold) move(1); }, 6000); },
-    stop(){ clearInterval(timer); clearTimeout(hoverT); },
-    key(e){ if (e.key==='ArrowRight'){ hold = Date.now() + 15000; move(1); } if (e.key==='ArrowLeft'){ hold = Date.now() + 15000; move(-1); } }
+    start(){ if (!built) build(); if (size !== innerWidth + 'x' + innerHeight) layout(); last = performance.now(); raf = requestAnimationFrame(frame); },
+    stop(){ cancelAnimationFrame(raf); clearTimeout(bgT); },
+    key(e){
+      if (e.key === ' '){ e.preventDefault(); paused = !paused; }
+      if (e.key === 'Escape') $('#rDet').classList.remove('show');
+      if (e.key === 'ArrowRight') vel += 3; if (e.key === 'ArrowLeft') vel -= 3;
+    }
   };
 })();
 
 /* ---------- Stil seçici ---------- */
-const DEMOS = { modern: Modern, cover: Cover, wall: Wall, acc: Acc };
+const DEMOS = { modern: Modern, cover: Cover, wall: Wall, ring: Ring };
 let active = null;
 function open(name){
   if (!DEMOS[name]) name = 'modern';
@@ -491,7 +514,7 @@ function open(name){
 }
 $('#switch').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.d); });
 addEventListener('keydown', e => {
-  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'acc' }[e.key]; if (n) return open(n);
+  const n = { '1':'modern', '2':'cover', '3':'wall', '4':'ring' }[e.key]; if (n) return open(n);
   if (active) DEMOS[active].key(e);
 });
 
