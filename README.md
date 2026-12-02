@@ -1,8 +1,8 @@
-# Sinema Rulosu
+# Anı Küresi
 
-İzlediğim filmler ve oynadığım oyunlar, akan bir film şeridinde zaman tüneli olarak.
+İzlediğim filmler, diziler ve oynadığım oyunlar; içinde gezilen, zamana göre dizilmiş bir anı küresi. Netflix geçmişi `scripts/netflix-import.js` ile aktarılır, afişler her gün TMDB'den (`.github/workflows/tmdb.yml`, sır: `TMDB_KEY`) tamamlanır.
 
-**Site:** https://furkanbjk46-stack.github.io/sinema-rulosu/
+**Site:** https://furkanbjk46-stack.github.io/ani-kuresi/
 
 - Herkes izleyebilir; eklemek/düzenlemek için sağ üstten **Giriş** (GitHub fine-grained token: bu depo, Contents + Actions: Read and write).
 - Veriler `veri.json` dosyasında, yüklenen afişler `yuklemeler/` klasöründe.

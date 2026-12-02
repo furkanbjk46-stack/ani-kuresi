@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sinema Rulosu — Stil Denemeleri</title>
+<title>Anı Küresi — Stil Denemeleri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -323,7 +323,7 @@ const metaLine = it => [fmtDate(it.date), it.type==='game' ? `${(it.playtime||0)
 /* ---------- Veri ---------- */
 const GH = location.hostname.endsWith('.github.io');
 const OWNER = GH ? location.hostname.split('.')[0] : 'furkanbjk46-stack';
-const REPO = GH ? (location.pathname.split('/').filter(Boolean)[0] || '') : 'sinema-rulosu';
+const REPO = GH ? (location.pathname.split('/').filter(Boolean)[0] || '') : 'ani-kuresi';
 const DATA_URL = GH ? `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/veri.json` : 'veri.json';
 let items = [], asc = [], desc = [];
 
