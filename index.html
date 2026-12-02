@@ -45,7 +45,7 @@ input,textarea,select{font:inherit;color:inherit}
 /* ---------- Üst ve alt çubuk ---------- */
 .bar{position:fixed;left:0;right:0;z-index:30;display:flex;align-items:center;gap:18px;padding:0 28px}
 header.bar{top:0;height:84px;background:linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.55) 70%,transparent)}
-footer.bar{bottom:0;height:72px;background:linear-gradient(transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.9))}
+footer.bar{bottom:0;height:80px;background:linear-gradient(transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.9))}
 .logo{font-family:var(--display);font-size:34px;letter-spacing:.12em;line-height:1;display:flex;align-items:center;gap:12px;white-space:nowrap}
 .logo i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);animation:rec 1.6s infinite}
 @keyframes rec{50%{opacity:.25}}
@@ -64,11 +64,25 @@ footer.bar{bottom:0;height:72px;background:linear-gradient(transparent,rgba(0,0,
 .btn.primary{background:var(--amber);color:#140c00;border-color:var(--amber);font-weight:600}
 .btn.primary:hover{background:var(--amber2);color:#140c00}
 .btn svg{width:15px;height:15px}
-.years{display:flex;gap:4px;overflow-x:auto;position:relative;scrollbar-width:none;max-width:70vw}
+/* Yıl şeridi: 35 mm film şeridi — iki kenarda delikler, her yıl bir kare, seçili kare projektör ışığıyla yanar */
+.years{display:flex;overflow-x:auto;position:relative;scrollbar-width:none;max-width:min(80vw,1040px);padding:0 40px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .years::-webkit-scrollbar{display:none}
-.years button{font-family:var(--display);font-size:19px;letter-spacing:.08em;padding:4px 10px;color:var(--faint);border-radius:4px;transition:.25s}
+.years button{--hole:linear-gradient(90deg,transparent 4px,rgba(214,200,178,.32) 4px 11px,transparent 11px);
+  position:relative;flex:none;width:96px;height:62px;font-family:var(--display);font-size:21px;letter-spacing:.1em;color:rgba(220,205,180,.45);
+  background:var(--hole) 0 4px/16px 6px repeat-x,var(--hole) 0 calc(100% - 4px)/16px 6px repeat-x,linear-gradient(#16110c,#0e0b08);
+  box-shadow:inset 0 1px rgba(255,255,255,.05),inset 0 -1px rgba(255,255,255,.05);transition:color .35s,text-shadow .35s}
+/* kare penceresi */
+.years button::before{content:'';position:absolute;left:3px;right:3px;top:14px;bottom:14px;border-radius:2px;z-index:-1;
+  background:linear-gradient(160deg,rgba(255,240,215,.05),rgba(0,0,0,.25));box-shadow:inset 0 0 0 1px rgba(255,235,205,.08),inset 0 0 14px rgba(0,0,0,.6);transition:background .35s,box-shadow .35s}
+.years button{z-index:0;isolation:isolate}
+/* kenar kodu: filmin kenarına basılmış küçük kare numarası */
+.years button::after{content:attr(data-n);position:absolute;right:7px;bottom:-1px;font:600 6px/1 var(--body);letter-spacing:.2em;color:rgba(232,163,61,.35)}
 .years button:hover{color:var(--ink)}
-.years button.on{color:var(--amber2)}
+.years button:hover::before{background:linear-gradient(160deg,rgba(255,240,215,.12),rgba(0,0,0,.15))}
+.years button.on{color:#fff6e6;text-shadow:0 0 14px rgba(255,207,122,.9),0 0 2px #fff}
+.years button.on::before{background:radial-gradient(120% 140% at 50% 50%,rgba(255,214,150,.55),rgba(232,163,61,.22) 55%,rgba(120,70,20,.25));
+  box-shadow:inset 0 0 0 1px rgba(255,207,122,.7),0 0 26px rgba(255,190,110,.45)}
 .hint a.tmdb{color:inherit;text-decoration:none;opacity:.8}.hint a.tmdb:hover{color:var(--amber2)}
 .hint{font-size:10px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;white-space:nowrap;text-align:right;line-height:1.7}
 
@@ -592,7 +606,7 @@ function rebuild(){
   if (!items.length) { $('#empty h2').textContent='Küre Boş'; $('#empty p').textContent='İzlediğin ilk filmi ekle ya da Steam kütüphaneni bağla.'; }
   else if (!view.length) { $('#empty h2').textContent='Anı Yok'; $('#empty p').textContent='Bu filtreye uyan kayıt bulunamadı.'; }
   const years = [...new Set(view.map(i=>i.date.slice(0,4)))].sort();
-  $('#years').innerHTML = years.map(y=>`<button data-y="${y}">${y}</button>`).join('');
+  $('#years').innerHTML = years.map((y,i)=>`<button data-y="${y}" data-n="${String(i+1).padStart(2,'0')}A">${y}</button>`).join('');
   Sphere.build(view);
 }
 
