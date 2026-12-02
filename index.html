@@ -67,6 +67,7 @@ footer.bar{bottom:0;height:72px;background:linear-gradient(transparent,rgba(0,0,
 .years button{font-family:var(--display);font-size:19px;letter-spacing:.08em;padding:4px 10px;color:var(--faint);border-radius:4px;transition:.25s}
 .years button:hover{color:var(--ink)}
 .years button.on{color:var(--amber2)}
+.hint a.tmdb{color:inherit;text-decoration:none;opacity:.8}.hint a.tmdb:hover{color:var(--amber2)}
 .hint{font-size:10px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;white-space:nowrap;text-align:right;line-height:1.7}
 
 /* ---------- Boş durum ---------- */
@@ -194,7 +195,7 @@ body.authed .guest{display:none!important}
   <div class="spacer"></div>
   <div class="years" id="years"></div>
   <div class="spacer"></div>
-  <div class="hint">Sürükle — etrafına bak · Tekerlek — yaklaş<br>Bir anıya tıkla — aç</div>
+  <div class="hint"><a class="tmdb" href="https://www.themoviedb.org/" target="_blank" rel="noopener" title="Bu site TMDB API'sini kullanır ama TMDB tarafından onaylanmamıştır">Afişler: TMDB</a><br>Sürükle — etrafına bak · Tekerlek — yaklaş<br>Bir anıya tıkla — aç</div>
 </footer>
 
 <!-- Ekle / düzenle -->
@@ -642,7 +643,7 @@ form.addEventListener('submit',async e=>{
   try {
     await mutate(list => {
       const it = list.find(i=>i.id===id);
-      if (it){ if (it.source==='steam'||it.source==='netflix'){ if (v.date!==it.date) it.dateLocked=true; if (v.title!==it.title) it.titleLocked=true; } Object.assign(it, v); }
+      if (it){ if (it.source==='steam'||it.source==='netflix'){ if (v.date!==it.date) it.dateLocked=true; if (v.title!==it.title) it.titleLocked=true; } if (v.title!==it.title || !v.image) delete it.tmdbMiss; Object.assign(it, v); }
       else list.push({ id, source:'manual', ...v });
     }, `${wasEdit?'Düzenlendi':'Eklendi'}: ${v.title}`);
     close(form);

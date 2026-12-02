@@ -1,0 +1,35 @@
+name: TMDB afişleri
+
+on:
+  schedule:
+    - cron: '30 4 * * *'  # her gün 07:30 (Türkiye saati), Steam eşitlemesinden sonra
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veri-yaz
+  cancel-in-progress: false
+
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Eksik afişleri bul
+        run: node scripts/tmdb-posters.js
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "tmdb-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veri.json
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git commit -m "TMDB afişleri"
+          git pull --rebase origin main
+          git push
