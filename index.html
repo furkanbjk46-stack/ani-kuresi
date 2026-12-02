@@ -452,7 +452,8 @@ const Sphere = (() => {
     world.textContent = ''; tiles = []; hov = null;
     const n = list.length; if (!n) return;
     const W = 62, H = 93, G = 24;
-    R = Math.max(900, 900 * Math.sqrt(n / 800));                  // kayıt çoğaldıkça küre büyür
+    // Küre, kayıtlar ufkun ±58° bandını dolduracak büyüklükte kurulur: az kayıtta küçülüp etrafını sarar, çoğaldıkça büyür
+    R = Math.max(380, Math.sqrt(n * (W + G) * (H + G) / (4 * Math.PI * .85)));
     const latStep = (H + G) / R / RAD, rows = [];
     for (let lat = 0; lat <= 78; lat += latStep){ rows.push(lat); if (lat) rows.push(-lat); }
     rows.sort((a, b) => Math.abs(a) - Math.abs(b) || a - b);
