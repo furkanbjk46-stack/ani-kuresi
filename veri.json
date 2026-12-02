@@ -13395,6 +13395,18 @@
    "extra": "2018",
    "episodes": 2,
    "tmdbId": "tv/76604"
+  },
+  {
+   "id": "0b28733d-5f5a-4f84-8fc4-ec2c81883bc3",
+   "source": "manual",
+   "type": "series",
+   "title": "Blade Runner 2099: Bıçak Sırtı",
+   "date": "2026-12-02",
+   "extra": "2026",
+   "image": "",
+   "note": "",
+   "rating": 0,
+   "episodes": 8
   }
  ]
 }
