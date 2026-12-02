@@ -162,15 +162,16 @@ body.authed .guest{display:none!important}
 <section id="info"></section>
 
 <header class="bar">
-  <div class="logo"><i></i><div>SİNEMA RULOSU<small>FİLM &amp; OYUN ARŞİVİ</small></div></div>
+  <div class="logo"><i></i><div>SİNEMA RULOSU<small>FİLM, DİZİ &amp; OYUN ARŞİVİ</small></div></div>
   <div class="stats">
     <div class="stat"><b id="sFilm">0</b><span>Film</span></div>
+    <div class="stat"><b id="sSeries">0</b><span>Dizi</span></div>
     <div class="stat"><b id="sGame">0</b><span>Oyun</span></div>
     <div class="stat"><b id="sHours">0</b><span>Saat oyun</span></div>
   </div>
   <div class="spacer"></div>
   <div class="pills" id="filter">
-    <button data-f="all" class="on">Tümü</button><button data-f="film">Filmler</button><button data-f="game">Oyunlar</button>
+    <button data-f="all" class="on">Tümü</button><button data-f="film">Filmler</button><button data-f="series">Diziler</button><button data-f="game">Oyunlar</button>
   </div>
   <input class="search" id="search" placeholder="Ara…">
   <button class="btn" id="loginBtn" title="Giriş"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="guest">Giriş</span></button>
@@ -201,7 +202,7 @@ body.authed .guest{display:none!important}
   <button type="button" class="x" data-close>×</button>
   <h3 id="editTitle">Anı ekle</h3>
   <p class="sub">Tarih, anının küredeki yerini belirler: yeniler göz hizasında, eskiler yukarıda ve aşağıda.</p>
-  <div class="seg" id="typeSeg"><button type="button" data-t="film" class="on">🎬 Film</button><button type="button" data-t="game">🎮 Oyun</button></div>
+  <div class="seg" id="typeSeg"><button type="button" data-t="film" class="on">🎬 Film</button><button type="button" data-t="series">📺 Dizi</button><button type="button" data-t="game">🎮 Oyun</button></div>
   <label class="f">Ad</label><input class="in" name="title" required placeholder="ör. Yıldızlararası">
   <div class="two">
     <div><label class="f" id="dateLbl">İzlediğim tarih</label><input class="in" type="date" name="date"></div>
@@ -368,6 +369,7 @@ function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('sho
 function firstOk(srcs){ // ilk açılabilen resmi bulur
   return new Promise(res=>{ let i=0; const next=()=>{ if(i>=srcs.length) return res(null); const im=new Image(); const s=srcs[i++]; im.onload=()=>res(s); im.onerror=next; im.src=s; }; next(); });
 }
+const KIND = { film:'Film', series:'Dizi', game:'Oyun' }, SRC = { steam:'Steam', netflix:'Netflix' };
 const phHTML = t => `<div class="ph" style="background:linear-gradient(160deg,hsl(${hue(t)} 45% 28%),hsl(${(hue(t)+40)%360} 50% 10%))">${esc(t)}</div>`;
 function imgHTML(it){
   const s = posterSrcs(it);
@@ -485,9 +487,10 @@ const Sphere = (() => {
     if (!it){ el.innerHTML = ''; return; }
     const bits = [fmtDate(it.date)];
     if (it.type==='game' && it.playtime) bits.push(`${it.playtime.toLocaleString('tr')} saat`);
-    if (it.type==='film' && it.extra) bits.push(it.extra);
+    if (it.type==='series' && it.episodes) bits.push(`${it.episodes} bölüm`);
+    if (it.type!=='game' && it.extra) bits.push(it.extra);
     if (it.rating) bits.push('★'.repeat(it.rating));
-    el.innerHTML = `<div class="kick">${it.type==='film' ? 'Film' : 'Oyun'}</div><h1>${esc(it.title)}</h1><div class="meta">${esc(bits.join('  ·  '))}</div>`;
+    el.innerHTML = `<div class="kick">${KIND[it.type]||'Film'}</div><h1>${esc(it.title)}</h1><div class="meta">${esc(bits.join('  ·  '))}</div>`;
     el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
     const y = it.date ? it.date.slice(0, 4) : '';
     $('#bigYear').textContent = y;
@@ -563,6 +566,7 @@ function rebuild(){
   view = items.filter(i => (filter==='all'||i.type===filter) && i.date && (!q || i.title.toLocaleLowerCase('tr').includes(q)))
               .sort((a,b)=> a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title,'tr'));
   const films = items.filter(i=>i.type==='film').length, games = items.filter(i=>i.type==='game');
+  $('#sSeries').textContent = items.filter(i=>i.type==='series').length;
   $('#sFilm').textContent = films; $('#sGame').textContent = games.length;
   $('#sHours').textContent = Math.round(games.reduce((a,g)=>a+(g.playtime||0),0)).toLocaleString('tr');
   $('#empty').classList.toggle('show', !view.length);
@@ -598,9 +602,9 @@ $('#steamBtn').onclick=openSteam;
 let editing=null, eType='film', eRating=0;
 const form=$('#editForm');
 function setType(t){ eType=t; $$('#typeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  $('#dateLbl').textContent = t==='film'?'İzlediğim tarih':'Oynadığım tarih';
-  $('#extraLbl').textContent = t==='film'?'Yapım yılı':'Platform';
-  form.extra.placeholder = t==='film'?'ör. 2014':'ör. PS5, PC'; }
+  $('#dateLbl').textContent = t!=='game'?'İzlediğim tarih':'Oynadığım tarih';
+  $('#extraLbl').textContent = t!=='game'?'Yapım yılı':'Platform';
+  form.extra.placeholder = t!=='game'?'ör. 2014':'ör. PS5, PC'; }
 function setStars(n){ eRating=n; $('#stars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" class="${i<=n?'on':''}">★</button>`).join(''); }
 $('#stars').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setStars(+b.dataset.s===eRating?0:+b.dataset.s); });
 $('#typeSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setType(b.dataset.t); });
@@ -638,7 +642,7 @@ form.addEventListener('submit',async e=>{
   try {
     await mutate(list => {
       const it = list.find(i=>i.id===id);
-      if (it){ if (it.source==='steam'){ if (v.date!==it.date) it.dateLocked=true; if (v.title!==it.title) it.titleLocked=true; } Object.assign(it, v); }
+      if (it){ if (it.source==='steam'||it.source==='netflix'){ if (v.date!==it.date) it.dateLocked=true; if (v.title!==it.title) it.titleLocked=true; } Object.assign(it, v); }
       else list.push({ id, source:'manual', ...v });
     }, `${wasEdit?'Düzenlendi':'Eklendi'}: ${v.title}`);
     close(form);
@@ -652,14 +656,16 @@ form.addEventListener('submit',async e=>{
 let current=null;
 async function openDetail(id){
   const it=items.find(i=>i.id===id); if(!it) return; current=it;
-  $('#dKick').textContent = (it.type==='film'?'Film':'Oyun') + (it.source==='steam'?' · Steam':'');
+  $('#dKick').textContent = (KIND[it.type]||'Film') + (SRC[it.source] ? ' · ' + SRC[it.source] : '');
   $('#dTitle').textContent = it.title;
-  const facts = [[it.type==='film'?'İzlendi':'Son oynama', fmtDate(it.date)]];
+  const facts = [[it.type==='game'?'Son oynama':it.type==='series'?'Son izleme':'İzlendi', fmtDate(it.date)]];
+  if (it.firstDate && it.firstDate!==it.date) facts.push(['İlk izleme', fmtDate(it.firstDate)]);
+  if (it.type==='series' && it.episodes) facts.push(['İzlenen bölüm', it.episodes]);
   if (it.type==='game' && it.playtime!=null) facts.push(['Oynama süresi', `${(it.playtime||0).toLocaleString('tr')} sa`]);
-  if (it.extra) facts.push([it.type==='film'?'Yapım yılı':'Platform', it.extra]);
+  if (it.extra) facts.push([it.type!=='game'?'Yapım yılı':'Platform', it.extra]);
   facts.push(['Puan', it.rating ? '★'.repeat(it.rating)+'☆'.repeat(5-it.rating) : '—']);
   $('#dFacts').innerHTML = facts.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
-  $('#dNote').textContent = it.note || (it.type==='film' ? 'Henüz not yok. Düzenle’ye basıp bu film hakkında bir şey yaz.' : 'Henüz not yok.');
+  $('#dNote').textContent = it.note || (it.type!=='game' ? `Henüz not yok. Düzenle’ye basıp bu ${it.type==='series'?'dizi':'film'} hakkında bir şey yaz.` : 'Henüz not yok.');
   $('#dBg').style.backgroundImage=''; $('#dPoster').style.backgroundImage='';
   open('detail');
   const [h,p] = await Promise.all([firstOk(heroSrcs(it)), firstOk(posterSrcs(it))]);
