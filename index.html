@@ -35,7 +35,7 @@ input,textarea,select{font:inherit;color:inherit}
 #space.drag .t{pointer-events:none}
 #light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 85% at 50% 50%,transparent 45%,rgba(3,4,8,.85))}
 #bigYear{position:fixed;left:3vw;top:100px;z-index:5;font-family:var(--display);font-size:clamp(80px,12vw,180px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);pointer-events:none;text-shadow:0 0 30px #000;transition:opacity .4s}
-#info{position:fixed;left:0;right:0;bottom:104px;z-index:5;text-align:center;pointer-events:none;text-shadow:0 2px 16px #000;padding:0 20px}
+#info{position:fixed;left:0;right:0;bottom:80px;z-index:5;text-align:center;pointer-events:none;text-shadow:0 2px 16px #000;padding:0 20px}
 #info.swap > *{animation:swap .45s cubic-bezier(.2,.8,.2,1) both}
 #info .kick{font-size:11px;letter-spacing:.45em;color:var(--amber);text-transform:uppercase}
 #info h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.4vw,60px);letter-spacing:.04em;line-height:1;margin-top:8px}
@@ -45,7 +45,7 @@ input,textarea,select{font:inherit;color:inherit}
 /* ---------- Üst ve alt çubuk ---------- */
 .bar{position:fixed;left:0;right:0;z-index:30;display:flex;align-items:center;gap:18px;padding:0 28px}
 header.bar{top:0;height:84px;background:linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.55) 70%,transparent)}
-footer.bar{bottom:0;height:80px;background:linear-gradient(transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.9))}
+footer.bar{bottom:0;height:64px;background:linear-gradient(transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.9))}
 .logo{font-family:var(--display);font-size:34px;letter-spacing:.12em;line-height:1;display:flex;align-items:center;gap:12px;white-space:nowrap}
 .logo i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);animation:rec 1.6s infinite}
 @keyframes rec{50%{opacity:.25}}
@@ -64,25 +64,6 @@ footer.bar{bottom:0;height:80px;background:linear-gradient(transparent,rgba(0,0,
 .btn.primary{background:var(--amber);color:#140c00;border-color:var(--amber);font-weight:600}
 .btn.primary:hover{background:var(--amber2);color:#140c00}
 .btn svg{width:15px;height:15px}
-/* Yıl şeridi: 35 mm film şeridi — iki kenarda delikler, her yıl bir kare, seçili kare projektör ışığıyla yanar */
-.years{display:flex;overflow-x:auto;position:relative;scrollbar-width:none;max-width:min(80vw,1040px);padding:0 40px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
-.years::-webkit-scrollbar{display:none}
-.years button{--hole:linear-gradient(90deg,transparent 4px,rgba(214,200,178,.32) 4px 11px,transparent 11px);
-  position:relative;flex:none;width:96px;height:62px;font-family:var(--display);font-size:21px;letter-spacing:.1em;color:rgba(220,205,180,.45);
-  background:var(--hole) 0 4px/16px 6px repeat-x,var(--hole) 0 calc(100% - 4px)/16px 6px repeat-x,linear-gradient(#16110c,#0e0b08);
-  box-shadow:inset 0 1px rgba(255,255,255,.05),inset 0 -1px rgba(255,255,255,.05);transition:color .35s,text-shadow .35s}
-/* kare penceresi */
-.years button::before{content:'';position:absolute;left:3px;right:3px;top:14px;bottom:14px;border-radius:2px;z-index:-1;
-  background:linear-gradient(160deg,rgba(255,240,215,.05),rgba(0,0,0,.25));box-shadow:inset 0 0 0 1px rgba(255,235,205,.08),inset 0 0 14px rgba(0,0,0,.6);transition:background .35s,box-shadow .35s}
-.years button{z-index:0;isolation:isolate}
-/* kenar kodu: filmin kenarına basılmış küçük kare numarası */
-.years button::after{content:attr(data-n);position:absolute;right:7px;bottom:-1px;font:600 6px/1 var(--body);letter-spacing:.2em;color:rgba(232,163,61,.35)}
-.years button:hover{color:var(--ink)}
-.years button:hover::before{background:linear-gradient(160deg,rgba(255,240,215,.12),rgba(0,0,0,.15))}
-.years button.on{color:#fff6e6;text-shadow:0 0 14px rgba(255,207,122,.9),0 0 2px #fff}
-.years button.on::before{background:radial-gradient(120% 140% at 50% 50%,rgba(255,214,150,.55),rgba(232,163,61,.22) 55%,rgba(120,70,20,.25));
-  box-shadow:inset 0 0 0 1px rgba(255,207,122,.7),0 0 26px rgba(255,190,110,.45)}
 .hint a.tmdb{color:inherit;text-decoration:none;opacity:.8}.hint a.tmdb:hover{color:var(--amber2)}
 .hint{font-size:10px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;white-space:nowrap;text-align:right;line-height:1.7}
 
@@ -157,7 +138,6 @@ ol.steps b{color:var(--ink);font-weight:500}
   .logo{font-size:24px}.logo small{display:none}
   .search{display:none}
   footer.bar{padding:0 16px;gap:10px}
-  .years{max-width:90vw}
   .btn span{display:none}
   #bigYear{top:130px}
   .dbody{grid-template-columns:1fr;padding:6px 20px 24px}
@@ -211,8 +191,6 @@ body.authed .guest{display:none!important}
 </div>
 
 <footer class="bar">
-  <div class="spacer"></div>
-  <div class="years" id="years"></div>
   <div class="spacer"></div>
   <div class="hint"><a class="tmdb" href="https://www.themoviedb.org/" target="_blank" rel="noopener" title="Bu site TMDB API'sini kullanır ama TMDB tarafından onaylanmamıştır">Afişler: TMDB</a><br>Sürükle — etrafına bak · Tekerlek — yaklaş<br>Bir anıya tıkla — aç</div>
 </footer>
@@ -518,9 +496,6 @@ const Sphere = (() => {
     el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
     const y = it.date ? it.date.slice(0, 4) : '';
     $('#bigYear').textContent = y;
-    const yb = $('#years');
-    $$('#years button').forEach(b => { const on = b.dataset.y === y; b.classList.toggle('on', on);
-      if (on) yb.scrollTo({ left: b.offsetLeft - yb.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); });
   }
   root.addEventListener('wheel', e => { e.preventDefault(); Pt = clamp(Pt - e.deltaY * .9, 380, 1500); }, { passive:false });
   root.addEventListener('pointerdown', e => {
@@ -587,7 +562,6 @@ const Sphere = (() => {
   return {
     build,
     flyToId(id, openIt){ const t = tiles.find(t => t.it.id === id); if (t) flyTo(t, openIt); },
-    flyToYear(y){ const t = tiles.find(t => t.it.date && t.it.date.startsWith(y)); if (t) flyTo(t, false); },
     togglePause(){ paused = !paused; },
     nudge(dy, dp){ vy += dy; vp += dp; }
   };
@@ -605,15 +579,12 @@ function rebuild(){
   $('#empty').classList.toggle('show', !view.length);
   if (!items.length) { $('#empty h2').textContent='Küre Boş'; $('#empty p').textContent='İzlediğin ilk filmi ekle ya da Steam kütüphaneni bağla.'; }
   else if (!view.length) { $('#empty h2').textContent='Anı Yok'; $('#empty p').textContent='Bu filtreye uyan kayıt bulunamadı.'; }
-  const years = [...new Set(view.map(i=>i.date.slice(0,4)))].sort();
-  $('#years').innerHTML = years.map((y,i)=>`<button data-y="${y}" data-n="${String(i+1).padStart(2,'0')}A">${y}</button>`).join('');
   Sphere.build(view);
 }
 
 /* ---------- Etkileşim ---------- */
 $('#filter').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; $$('#filter button').forEach(x=>x.classList.toggle('on',x===b)); rebuild(); });
 $('#search').addEventListener('input',e=>{ query=e.target.value; clearTimeout(rebuild.t); rebuild.t=setTimeout(rebuild,180); });
-$('#years').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) Sphere.flyToYear(b.dataset.y); });
 addEventListener('keydown',e=>{
   if (e.key==='Escape') return $$('.modal.show').forEach(m=>m.classList.remove('show'));
   if (/INPUT|TEXTAREA/.test(document.activeElement.tagName) || $('.modal.show')) return;
