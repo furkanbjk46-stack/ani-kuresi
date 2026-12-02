@@ -3295,14 +3295,14 @@
    "type": "film",
    "source": "netflix",
    "nfTitle": "Erdal İle Ece 2",
-   "title": "Erdal İle Ece 2",
+   "title": "Erdal ile Ece",
    "date": "2024-12-16",
    "firstDate": "2024-12-16",
    "rating": 0,
    "note": "",
-   "image": "",
+   "image": "https://raw.githubusercontent.com/furkanbjk46-stack/sinema-rulosu/main/yuklemeler/6cafea69-d4e7-47de-9ea8-c279ad4e4b76.jpg",
    "extra": "",
-   "tmdbMiss": true
+   "titleLocked": true
   },
   {
    "id": "805ed8d7-0d8e-4948-9302-c3150c8cd779",
