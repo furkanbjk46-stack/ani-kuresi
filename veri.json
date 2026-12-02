@@ -6903,20 +6903,6 @@
    "tmdbId": "tv/304024"
   },
   {
-   "id": "4ebdac2d-5c3f-48f1-9702-137cdc06036e",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "26 Yıl",
-   "title": "26 Yıl",
-   "date": "2022-04-13",
-   "firstDate": "2022-04-13",
-   "rating": 0,
-   "note": "",
-   "image": "",
-   "extra": "",
-   "tmdbMiss": true
-  },
-  {
    "id": "f157bc8d-23f9-4eee-82e6-470db76b3c1f",
    "type": "series",
    "source": "netflix",
