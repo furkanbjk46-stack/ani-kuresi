@@ -70,7 +70,7 @@ for (const [k, g] of groups) {
   if (old) {
     if (!old.dateLocked) old.date = g.date;
     old.firstDate = g.firstDate;
-    if (g.type === 'series') old.episodes = g.episodes; else if (g.episodes > 1) old.views = g.episodes;
+    if (g.type === 'series') { if (!old.epLocked) old.episodes = g.episodes; } else if (g.episodes > 1) old.views = g.episodes;
     updated++;
   } else {
     const it = { id: crypto.randomUUID(), type: g.type, source: 'netflix', nfTitle: g.title, title: g.title, date: g.date, firstDate: g.firstDate,

@@ -30,8 +30,10 @@ input,textarea,select{font:inherit;color:inherit}
 .t .tin .ph{display:flex;align-items:flex-end;padding:4px;font-size:8px;font-weight:600;line-height:1.1}
 .t:hover{opacity:1!important}
 .t:hover .tin,.t.sel .tin{transform:scale(1.35);box-shadow:0 0 0 2px #fff,0 0 40px rgba(255,220,160,.45)}
-#light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 300px at var(--x,50%) var(--y,50%),rgba(255,236,205,.07),transparent 70%),
-  radial-gradient(85% 85% at 50% 50%,transparent 45%,rgba(3,4,8,.85))}
+#glow{position:absolute;left:0;top:0;width:600px;height:600px;margin:-300px 0 0 -300px;pointer-events:none;will-change:transform;transform:translate(50vw,50vh);
+  background:radial-gradient(circle,rgba(255,236,205,.07),transparent 50%)}
+#space.drag .t{pointer-events:none}
+#light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 85% at 50% 50%,transparent 45%,rgba(3,4,8,.85))}
 #bigYear{position:fixed;left:3vw;top:100px;z-index:5;font-family:var(--display);font-size:clamp(80px,12vw,180px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);pointer-events:none;text-shadow:0 0 30px #000;transition:opacity .4s}
 #info{position:fixed;left:0;right:0;bottom:104px;z-index:5;text-align:center;pointer-events:none;text-shadow:0 2px 16px #000;padding:0 20px}
 #info.swap > *{animation:swap .45s cubic-bezier(.2,.8,.2,1) both}
@@ -87,6 +89,9 @@ footer.bar{bottom:0;height:72px;background:linear-gradient(transparent,rgba(0,0,
 .sheet .sub{color:var(--dim);font-size:13px;margin-bottom:22px;line-height:1.55}
 .x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--dim);font-size:20px}
 .x:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+#dupWarn{display:none;margin-top:8px;padding:9px 12px;border-radius:8px;font-size:13px;line-height:1.45;color:#ffd49a;background:rgba(232,163,61,.1);border:1px solid rgba(232,163,61,.35)}
+#dupWarn.show{display:block}
+#dupWarn button{color:var(--amber2);text-decoration:underline;font-size:13px;margin-left:4px}
 label.f{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:16px 0 7px}
 .in{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px 13px;font-size:14px;outline:none;transition:.2s}
 .in:focus{border-color:var(--amber);background:rgba(255,255,255,.06)}
@@ -157,7 +162,7 @@ body.authed .guest{display:none!important}
 <div id="space">
   <canvas id="sky"></canvas>
   <div id="scene"><div id="world"></div></div>
-  <div id="light"></div>
+  <div id="glow"></div><div id="light"></div>
 </div>
 <div id="bigYear"></div>
 <section id="info"></section>
@@ -205,10 +210,12 @@ body.authed .guest{display:none!important}
   <p class="sub">Tarih, anının küredeki yerini belirler: yeniler göz hizasında, eskiler yukarıda ve aşağıda.</p>
   <div class="seg" id="typeSeg"><button type="button" data-t="film" class="on">🎬 Film</button><button type="button" data-t="series">📺 Dizi</button><button type="button" data-t="game">🎮 Oyun</button></div>
   <label class="f">Ad</label><input class="in" name="title" required placeholder="ör. Yıldızlararası">
+  <div id="dupWarn"></div>
   <div class="two">
     <div><label class="f" id="dateLbl">İzlediğim tarih</label><input class="in" type="date" name="date"></div>
     <div><label class="f" id="extraLbl">Yapım yılı</label><input class="in" name="extra" placeholder="ör. 2014"></div>
   </div>
+  <div id="epRow" hidden><label class="f">İzlenen bölüm</label><input class="in" type="number" min="0" step="1" name="episodes" placeholder="ör. 8"></div>
   <label class="f">Afiş</label>
   <div class="drop">
     <div class="pv" id="pv">Afiş yok</div>
@@ -447,9 +454,10 @@ const makeSky = canvas => {
 /* ---------- Anı küresi ---------- */
 // Sen kürenin tam ortasındasın; her kutu bir film ya da oyun. En yeniler göz hizasında, eskiler yukarıda ve aşağıda.
 const Sphere = (() => {
-  const root = $('#space'), scene = $('#scene'), world = $('#world'), RAD = Math.PI / 180;
+  const root = $('#space'), glow = $('#glow'), scene = $('#scene'), world = $('#world'), RAD = Math.PI / 180;
   const sky = makeSky($('#sky'));
-  let tiles = [], yaw = 0, pitch = 0, vy = 0, vp = 0, P = 500, Pt = 500, R = 900, last = performance.now(), drag = null, fly = null, hov = null, shown = undefined, paused = false, opened = false;
+  let tiles = [], spin = 2.2, mx = -1, my = -1, hovTimer = 0, yaw = 0, pitch = 0, vy = 0, vp = 0, P = 500, Pt = 500, R = 900, last = performance.now(), drag = null, fly = null, hov = null, shown = undefined, paused = false, opened = false;
+  const SX = -1, SY = 1;                                          // sürükleme yönü (imleçle birlikte)
   const modalOpen = () => !!$('.modal.show');
   function build(list){
     world.textContent = ''; tiles = []; hov = null;
@@ -501,24 +509,28 @@ const Sphere = (() => {
   }
   root.addEventListener('wheel', e => { e.preventDefault(); Pt = clamp(Pt - e.deltaY * .9, 380, 1500); }, { passive:false });
   root.addEventListener('pointerdown', e => {
-    drag = { x:e.clientX, y:e.clientY, lx:e.clientX, ly:e.clientY, t:performance.now(), moved:0, tile:e.target.closest('.t') }; fly = null; vy = vp = 0; root.classList.add('drag');
+    drag = { x:e.clientX, y:e.clientY, lx:e.clientX, ly:e.clientY, t:performance.now(), moved:0, tile:e.target.closest('.t') }; fly = null; vy = vp = 0; hov = null; root.classList.add('drag');
   });
   addEventListener('pointermove', e => {
-    root.style.setProperty('--x', e.clientX + 'px'); root.style.setProperty('--y', e.clientY + 'px');
+    mx = e.clientX; my = e.clientY;                               // ışık bir sonraki karede taşınır (tüm kartların stili yeniden hesaplanmasın)
     if (!drag) return;
     const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly, now = performance.now(), dt = Math.max(.008, (now - drag.t) / 1000);
     drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y));
-    const k = 70 / P;                                             // yakınlaşınca daha hassas
-    yaw += dx * k * .1; pitch = clamp(pitch - dy * k * .1, -70, 70);
-    vy = dx * k * .1 / dt * .4; vp = -dy * k * .1 / dt * .4;
+    // tuttuğun nokta imlecin altında kalır: piksel başına dönüş açısı = 1/P radyan
+    const k = 57.3 / P;
+    yaw += SX * dx * k; pitch = clamp(pitch + SY * dy * k, -70, 70);
+    // bırakınca savrulma: son hareketin hızı, yumuşatılarak
+    vy = clamp(vy * .5 + (SX * dx * k / dt) * .5, -150, 150); vp = clamp(vp * .5 + (SY * dy * k / dt) * .5, -150, 150);
     drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now;
   });
   addEventListener('pointerup', () => {
     if (!drag) return; const d = drag; drag = null; root.classList.remove('drag');
+    if (performance.now() - d.t > 90) vy = vp = 0;                // durup bıraktıysan savrulmasın
     if (d.moved < 6 && d.tile){ vy = vp = 0; const t = tiles.find(t => t.el === d.tile); if (t) flyTo(t, true); }
   });
-  world.addEventListener('mouseover', e => { const t = e.target.closest('.t'); hov = t ? tiles.find(x => x.el === t) : null; });
-  world.addEventListener('mouseout', e => { if (!e.relatedTarget?.closest?.('.t')) hov = null; });
+  // kartlar arasındaki boşluğa geçince bilgi hemen silinmesin (gidip gelme olmasın)
+  world.addEventListener('mouseover', e => { const t = e.target.closest('.t'); if (!t || drag) return; clearTimeout(hovTimer); hov = tiles.find(x => x.el === t) || null; });
+  world.addEventListener('mouseout', e => { if (e.relatedTarget?.closest?.('.t')) return; clearTimeout(hovTimer); hovTimer = setTimeout(() => hov = null, 350); });
 
   function frame(t){
     const dt = Math.min(.05, (t - last) / 1000); last = t;
@@ -531,12 +543,15 @@ const Sphere = (() => {
         if (f.open){ opened = true; openDetail(f.t.it.id); } else setTimeout(() => { if (!fly && !opened){ Pt = 500; f.t.el.classList.remove('sel'); } }, 1600);
       }
     } else if (!drag){
-      yaw += (vy + (paused || mo || hov ? 0 : 2.2)) * dt; pitch = clamp(pitch + vp * dt, -70, 70);
-      vy *= Math.pow(.12, dt); vp *= Math.pow(.12, dt);
+      // kendiliğinden dönüş kart üstünde birden durmaz, yumuşakça yavaşlar
+      spin += ((paused || mo || hov ? 0 : 2.2) - spin) * Math.min(1, dt * 2.5);
+      yaw += (vy + spin) * dt; pitch = clamp(pitch + vp * dt, -70, 70);
+      vy *= Math.pow(.06, dt); vp *= Math.pow(.06, dt);
       if (!mo) pitch += (0 - pitch) * dt * .08;                   // yavaşça ufka dön
     }
     P += (Pt - P) * Math.min(1, dt * 3.5);
     if (!document.hidden){
+      if (mx >= 0) glow.style.transform = `translate(${mx}px,${my}px)`;
       scene.style.perspective = P.toFixed(1) + 'px';
       world.style.transform = `translateZ(${P.toFixed(1)}px) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`;
       sky.draw(yaw, pitch, P);
@@ -605,7 +620,8 @@ const form=$('#editForm');
 function setType(t){ eType=t; $$('#typeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $('#dateLbl').textContent = t!=='game'?'İzlediğim tarih':'Oynadığım tarih';
   $('#extraLbl').textContent = t!=='game'?'Yapım yılı':'Platform';
-  form.extra.placeholder = t!=='game'?'ör. 2014':'ör. PS5, PC'; }
+  form.extra.placeholder = t!=='game'?'ör. 2014':'ör. PS5, PC';
+  $('#epRow').hidden = t!=='series'; }
 function setStars(n){ eRating=n; $('#stars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" class="${i<=n?'on':''}">★</button>`).join(''); }
 $('#stars').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setStars(+b.dataset.s===eRating?0:+b.dataset.s); });
 $('#typeSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setType(b.dataset.t); });
@@ -626,25 +642,42 @@ $('#file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const m
     form.image.value = RAW + 'yuklemeler/' + name; preview(); msg.textContent='';
   } catch(err){ msg.className='msg err'; msg.textContent = err.message; }
   e.target.value=''; };
+// Aynı ad (büyük/küçük harf, Türkçe karakter ve noktalama farkı gözetmeden) aynı türde varsa uyar
+const normT = s => (s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const findDup = (title, type, exceptId) => { const n = normT(title); if (!n) return null;
+  return items.find(i => i.id!==exceptId && (i.type==='game')===(type==='game') && normT(i.title)===n) || null; };
+let dupIt = null;
+function checkDup(){
+  dupIt = findDup(form.title.value, eType, editing?.id);
+  const w = $('#dupWarn'); w.classList.toggle('show', !!dupIt);
+  if (dupIt) w.innerHTML = `⚠ <b>${esc(dupIt.title)}</b> zaten arşivde (${KIND[dupIt.type]||'Film'}${dupIt.date?' · '+esc(fmtDate(dupIt.date)):''}). Tekrar izlediysen yenisini eklemek yerine onu güncelle.<button type="button" id="dupOpen">Onu aç</button>`;
+}
+form.title.addEventListener('input', checkDup);
+$('#typeSeg').addEventListener('click', () => setTimeout(checkDup));
+$('#dupWarn').addEventListener('click', e => { if (e.target.id==='dupOpen' && dupIt) openEdit(dupIt); });
 function openEdit(it=null){
   editing=it; form.reset(); $('#editMsg').textContent='';
   $('#editTitle').textContent = it?'Anıyı düzenle':'Anı ekle';
   setType(it?.type||'film'); setStars(it?.rating||0);
   form.title.value=it?.title||''; form.date.value=it?.date||(it?'':new Date().toISOString().slice(0,10));
-  form.extra.value=it?.extra||''; form.image.value=it?.image||''; form.note.value=it?.note||'';
-  preview(); $$('.modal.show').forEach(m=>m.classList.remove('show')); open('edit'); setTimeout(()=>form.title.focus(),50);
+  form.extra.value=it?.extra||''; form.image.value=it?.image||''; form.note.value=it?.note||''; form.episodes.value=it?.episodes||'';
+  preview(); checkDup(); $$('.modal.show').forEach(m=>m.classList.remove('show')); open('edit'); setTimeout(()=>form.title.focus(),50);
 }
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const v = { type:eType, title:form.title.value.trim(), date:form.date.value||null, extra:form.extra.value.trim(), image:form.image.value.trim(), note:form.note.value.trim(), rating:eRating };
   if (!v.title) return;
+  if (eType==='series' && form.episodes.value!=='') v.episodes = Math.max(0, Math.round(+form.episodes.value)); else if (eType==='series') v.episodes = 0;
+  checkDup();
+  if (dupIt){ const msg=$('#editMsg'); msg.className='msg err'; msg.textContent='Bu kayıt zaten var, ikinci kez eklenmedi.'; form.title.focus(); return; }
   const id = editing?.id || crypto.randomUUID(), wasEdit = !!editing;
   const msg=$('#editMsg'), btn=form.querySelector('.btn.primary'); msg.className='msg'; msg.textContent='Kaydediliyor…'; btn.disabled=true;
   try {
     await mutate(list => {
       const it = list.find(i=>i.id===id);
-      if (it){ if (it.source==='steam'||it.source==='netflix'){ if (v.date!==it.date) it.dateLocked=true; if (v.title!==it.title) it.titleLocked=true; } if (v.title!==it.title || !v.image) delete it.tmdbMiss; Object.assign(it, v); }
-      else list.push({ id, source:'manual', ...v });
+      if (it){ if (it.source==='steam'||it.source==='netflix'){ if (v.date!==it.date) it.dateLocked=true; if (v.title!==it.title) it.titleLocked=true; if (v.episodes!=null && v.episodes!==(it.episodes||0)) it.epLocked=true; } if (v.title!==it.title || !v.image) delete it.tmdbMiss; Object.assign(it, v); }
+      else { if (list.some(i => (i.type==='game')===(v.type==='game') && normT(i.title)===normT(v.title))) throw new Error('Bu kayıt zaten var, ikinci kez eklenmedi.');
+        list.push({ id, source:'manual', ...v }); }
     }, `${wasEdit?'Düzenlendi':'Eklendi'}: ${v.title}`);
     close(form);
     setTimeout(() => Sphere.flyToId(id, false), 300);
