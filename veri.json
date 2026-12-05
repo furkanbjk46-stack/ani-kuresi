@@ -3924,21 +3924,6 @@
    "tmdbId": "movie/605116"
   },
   {
-   "id": "3b44ea6c-dfde-4877-a7c1-07d9215dfed6",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Ölümcül Deney",
-   "title": "Ölümcül Deney",
-   "date": "2024-05-09",
-   "firstDate": "2020-04-11",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/iE3k4Ka5GREL4IpvZKkTdjY7wA6.jpg",
-   "extra": "2002",
-   "episodes": 3,
-   "tmdbId": "movie/1576"
-  },
-  {
    "id": "7b018a83-0a99-42ba-b9f4-9e371ea6e9eb",
    "type": "film",
    "source": "netflix",
