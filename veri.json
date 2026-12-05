@@ -13472,9 +13472,10 @@
    "title": "Jumanji: Yeni Seviye",
    "date": "2020-01-23",
    "extra": "2019",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/uslyV3FkKdQHMxpdnvq1bL4YfYV.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/512200"
   }
  ]
 }
