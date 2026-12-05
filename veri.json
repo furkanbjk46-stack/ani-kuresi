@@ -13568,9 +13568,10 @@
    "title": "Ölümcül Deney: Dehşet Adası",
    "date": "2026-12-05",
    "extra": "2023",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/iE3k4Ka5GREL4IpvZKkTdjY7wA6.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1576"
   }
  ]
 }
