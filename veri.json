@@ -13620,6 +13620,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/550988"
+  },
+  {
+   "id": "3d2d39df-c560-406f-999d-2ab7ae45c33b",
+   "source": "manual",
+   "type": "film",
+   "title": "Shang-Chi ve 10 Halka Efsanesi",
+   "date": "2022-07-05",
+   "extra": "2021",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
