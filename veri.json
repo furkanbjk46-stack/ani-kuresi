@@ -13572,6 +13572,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/1576"
+  },
+  {
+   "id": "666a4dbb-16e4-4dac-ac51-359362f4a165",
+   "source": "manual",
+   "type": "film",
+   "title": "Resident Evil: Vendetta",
+   "date": "2021-06-19",
+   "extra": "2017",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
