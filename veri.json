@@ -13692,6 +13692,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/49524"
+  },
+  {
+   "id": "db7e3c72-dbfc-4b73-b3f4-33a7c6c72f27",
+   "source": "manual",
+   "type": "film",
+   "title": "Black Adam",
+   "date": "2026-12-05",
+   "extra": "2022",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
