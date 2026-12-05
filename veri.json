@@ -13556,9 +13556,10 @@
    "title": "Süper Mario: Galaksi",
    "date": "2026-06-11",
    "extra": "2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/hoA55UeOCYnO2EkX93EFa2e6g1i.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1226863"
   }
  ]
 }
