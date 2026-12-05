@@ -13548,6 +13548,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/15512"
+  },
+  {
+   "id": "6e3b8edb-32ff-4e28-bd37-13e8a3dd5a46",
+   "source": "manual",
+   "type": "film",
+   "title": "Süper Mario: Galaksi",
+   "date": "2026-06-11",
+   "extra": "2026",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
