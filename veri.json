@@ -13488,6 +13488,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/6795"
+  },
+  {
+   "id": "6d6d2fdf-99ea-4158-8d41-3cab59b01bfb",
+   "source": "manual",
+   "type": "film",
+   "title": "Moana",
+   "date": "2017-06-08",
+   "extra": "2016",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
