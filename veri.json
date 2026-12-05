@@ -13712,9 +13712,10 @@
    "title": "Karanlıklar Ülkesi Uyanış",
    "date": "2022-06-22",
    "extra": "2012",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/n0fUC8uaBebeVyy4ThrB8gIHqGs.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/52520"
   }
  ]
 }
