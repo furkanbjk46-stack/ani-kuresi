@@ -13700,9 +13700,10 @@
    "title": "Black Adam",
    "date": "2026-12-05",
    "extra": "2022",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/fxNHljkTmUBHnUtcWsU6fJ8pnsJ.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/436270"
   }
  ]
 }
