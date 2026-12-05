@@ -13464,6 +13464,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/353486"
+  },
+  {
+   "id": "59504f28-996a-4ac4-b46b-ee6da0f2e24d",
+   "source": "manual",
+   "type": "film",
+   "title": "Jumanji: Yeni Seviye",
+   "date": "2020-01-23",
+   "extra": "2019",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
