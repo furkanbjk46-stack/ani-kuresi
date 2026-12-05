@@ -13724,9 +13724,10 @@
    "title": "Karanlıklar Ülkesi Lycanların Yükselişi",
    "date": "2021-05-05",
    "extra": "2009",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/emkq4n1OleR27OOFRqOLcyB9Gp9.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/12437"
   }
  ]
 }
