@@ -13632,6 +13632,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/566525"
+  },
+  {
+   "id": "b19029de-5be6-4516-a182-279139cbec32",
+   "source": "manual",
+   "type": "film",
+   "title": "Eternals",
+   "date": "2024-10-08",
+   "extra": "2021",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
