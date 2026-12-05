@@ -13628,9 +13628,10 @@
    "title": "Shang-Chi ve 10 Halka Efsanesi",
    "date": "2022-07-05",
    "extra": "2021",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/nuFRut0rHI7L2NqC3RyYu6Tj8Od.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/566525"
   }
  ]
 }
