@@ -13796,10 +13796,11 @@
    "title": "Drakula",
    "date": "2026-12-05",
    "extra": "2025",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/hCKkybW6EfSZoOW3xia9ZsQwaUd.jpg",
    "note": "",
    "rating": 0,
-   "firstDate": "2026-09-06"
+   "firstDate": "2026-09-06",
+   "tmdbId": "movie/1246049"
   },
   {
    "id": "cb043f5e-690a-46d2-be8d-02d7d6416a73",
@@ -13808,9 +13809,10 @@
    "title": "Vurguncular",
    "date": "2026-11-22",
    "extra": "2016",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/xDSKdJ2cmh9tDX5B3w0dQ3RYqVo.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/308266"
   },
   {
    "id": "81ea8040-59f0-41ea-9aae-e2bf6bd46a3f",
@@ -13818,10 +13820,11 @@
    "type": "film",
    "title": "Bugonia",
    "date": "2026-11-21",
-   "extra": "",
-   "image": "",
+   "extra": "2025",
+   "image": "https://image.tmdb.org/t/p/w500/wXrQTbF8yDvRs6asPCy2WpQ2rA4.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/701387"
   },
   {
    "id": "46061c69-f59c-4411-bc43-d1a5c8ffed5b",
@@ -13829,11 +13832,12 @@
    "type": "series",
    "title": "Shining Vale",
    "date": "2026-11-13",
-   "extra": "",
-   "image": "",
+   "extra": "2022",
+   "image": "https://image.tmdb.org/t/p/w500/hp2W5D5rahuFsZbm4gkgUhpHLLr.jpg",
    "note": "",
    "rating": 0,
-   "episodes": 3
+   "episodes": 3,
+   "tmdbId": "tv/136745"
   },
   {
    "id": "3fa4938b-11bd-47b0-924f-d54fd0409f07",
@@ -13841,11 +13845,12 @@
    "type": "series",
    "title": "Cyberpunk: Edgerunners",
    "date": "2026-11-07",
-   "extra": "",
-   "image": "",
+   "extra": "2022",
+   "image": "https://image.tmdb.org/t/p/w500/v3JuB15WybKmxDeT1hWdK3j6eSJ.jpg",
    "note": "",
    "rating": 0,
-   "episodes": 1
+   "episodes": 1,
+   "tmdbId": "tv/105248"
   },
   {
    "id": "2bc8c481-bf32-45fa-817d-4aa35a9205b5",
@@ -13856,7 +13861,8 @@
    "extra": "",
    "image": "",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbMiss": true
   },
   {
    "id": "1aba0884-f185-45eb-ada8-71ff79b9d1e1",
@@ -13865,9 +13871,10 @@
    "title": "Kaptan Marvel",
    "date": "2026-11-01",
    "extra": "2019",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/xJIXTrFHsK6PzlkbqOVMk9JfN7i.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/299537"
   },
   {
    "id": "d28cb206-8490-4f91-b61f-bf8368b9554e",
@@ -13875,11 +13882,12 @@
    "type": "series",
    "title": "The Mentalist",
    "date": "2026-10-31",
-   "extra": "",
-   "image": "",
+   "extra": "2008",
+   "image": "https://image.tmdb.org/t/p/w500/k0kMdO52LpC5JWgd0uWEH7gqcCe.jpg",
    "note": "",
    "rating": 0,
-   "episodes": 2
+   "episodes": 2,
+   "tmdbId": "tv/5920"
   },
   {
    "id": "197276b0-8e12-4c80-b0bf-5b7b28e7e320",
@@ -13888,10 +13896,11 @@
    "title": "Örümcek-Adam: Yepyeni Bir Gün",
    "date": "2026-10-29",
    "extra": "2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/9r8kzuHQ4m9vvoyJO3fVH5nj8yC.jpg",
    "note": "",
    "rating": 0,
-   "firstDate": "2026-09-06"
+   "firstDate": "2026-09-06",
+   "tmdbId": "movie/969681"
   },
   {
    "id": "214033c2-cbee-42e0-946f-64ec5a7d6f06",
@@ -13899,12 +13908,13 @@
    "type": "series",
    "title": "Konuşanlar",
    "date": "2026-10-29",
-   "extra": "",
-   "image": "",
+   "extra": "2020",
+   "image": "https://image.tmdb.org/t/p/w500/gTJZ9d49dLI2m1vv1Ufi3Cx7rMt.jpg",
    "note": "",
    "rating": 0,
    "firstDate": "2026-10-08",
-   "episodes": 4
+   "episodes": 4,
+   "tmdbId": "tv/115641"
   },
   {
    "id": "48c5a045-529c-4398-96ce-2e6b1b7e05df",
@@ -13913,9 +13923,10 @@
    "title": "Büyücüler Kulübü: Miras",
    "date": "2026-10-29",
    "extra": "2020",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/akJptACXCvZPpBCzOm8Mri5l4aD.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/590995"
   },
   {
    "id": "87620b89-6e75-4947-ac05-dd02ad23a203",
@@ -13923,10 +13934,11 @@
    "type": "film",
    "title": "Uğultulu Tepeler",
    "date": "2026-10-29",
-   "extra": "",
-   "image": "",
+   "extra": "2026",
+   "image": "https://image.tmdb.org/t/p/w500/tBtungYBSGJZylDnXU6xyqySrex.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1316092"
   },
   {
    "id": "9b34a7ab-5c53-4718-8153-d948c7c7c2f7",
@@ -13934,12 +13946,13 @@
    "type": "series",
    "title": "Normal People",
    "date": "2026-10-25",
-   "extra": "",
-   "image": "",
+   "extra": "2020",
+   "image": "https://image.tmdb.org/t/p/w500/tbKSsFd4ImzUgbYolttkq4pmOPQ.jpg",
    "note": "",
    "rating": 0,
    "firstDate": "2026-10-24",
-   "episodes": 11
+   "episodes": 11,
+   "tmdbId": "tv/89905"
   },
   {
    "id": "e5ee5382-8cd8-40f8-90d2-939f294d5beb",
@@ -13948,9 +13961,10 @@
    "title": "Vamps",
    "date": "2026-10-18",
    "extra": "2012",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/43nUqYJMyqS9HbgD9XoKDvaz6AC.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/73935"
   },
   {
    "id": "3c523686-5d0d-4ecd-ab50-86f4cebfd7b9",
@@ -13958,11 +13972,12 @@
    "type": "series",
    "title": "The Worst of Evil",
    "date": "2026-10-17",
-   "extra": "",
-   "image": "",
+   "extra": "2023",
+   "image": "https://image.tmdb.org/t/p/w500/tiafvHRKUUdY3aPBbdxZbjhkZvd.jpg",
    "note": "",
    "rating": 0,
-   "episodes": 2
+   "episodes": 2,
+   "tmdbId": "tv/210704"
   },
   {
    "id": "dc9a1e62-8bbc-4d84-840d-bccc3cd4aa99",
@@ -13970,10 +13985,11 @@
    "type": "film",
    "title": "Midnight",
    "date": "2026-10-16",
-   "extra": "",
-   "image": "",
+   "extra": "1939",
+   "image": "https://image.tmdb.org/t/p/w500/tT7nhCDJ3ngJjATlJVehKMijwSG.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/31993"
   },
   {
    "id": "175782bf-3d8a-4679-9f91-608ea18d87fd",
@@ -13982,9 +13998,10 @@
    "title": "Babil M.S.",
    "date": "2026-10-16",
    "extra": "2008",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/bQqb3T0FIHOvgozzX9aygmWUbLZ.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/9381"
   },
   {
    "id": "b13bbfa5-589b-4786-bca7-48000c465f1e",
@@ -13993,10 +14010,11 @@
    "title": "Aşk Hipotezi",
    "date": "2026-09-30",
    "extra": "2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/oQTT50Kl65WdOatg5Zz2aXoXAPd.jpg",
    "note": "",
    "rating": 0,
-   "firstDate": "2026-09-27"
+   "firstDate": "2026-09-27",
+   "tmdbId": "movie/1032863"
   },
   {
    "id": "420fcbe4-974a-4583-a382-75d13b667386",
@@ -14004,11 +14022,12 @@
    "type": "series",
    "title": "Off Campus",
    "date": "2026-09-30",
-   "extra": "",
-   "image": "",
+   "extra": "2026",
+   "image": "https://image.tmdb.org/t/p/w500/tcPc5ZMBO4y2BtCJMe3o2nwZb2B.jpg",
    "note": "",
    "rating": 0,
-   "episodes": 1
+   "episodes": 1,
+   "tmdbId": "tv/273240"
   },
   {
    "id": "ddd11e90-2689-4725-8bb5-6c7fec6050fc",
@@ -14017,9 +14036,10 @@
    "title": "Protector",
    "date": "2026-09-27",
    "extra": "2025",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/icOZpnGuH9YrEaW3wrw5GJaXGih.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1383731"
   },
   {
    "id": "b3e8473a-29db-41bc-a1c3-9f4d44efb60b",
@@ -14028,9 +14048,10 @@
    "title": "Minyonlar ve Canavarlar",
    "date": "2026-09-21",
    "extra": "2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/hNXw1I4GmLCbSdbnduoR7SVY8Jv.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1315772"
   },
   {
    "id": "e1663737-ecec-40a4-8eac-148164dab160",
@@ -14039,9 +14060,10 @@
    "title": "Elevation",
    "date": "2026-09-09",
    "extra": "2024",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/3ABhnV3kAl8TILHJpSwAq6kdIbg.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1035048"
   },
   {
    "id": "550bc9c8-d569-4ce3-9d27-0c9b97c4dc1b",
@@ -14049,11 +14071,12 @@
    "type": "series",
    "title": "Silo",
    "date": "2026-09-09",
-   "extra": "",
-   "image": "",
+   "extra": "2023",
+   "image": "https://image.tmdb.org/t/p/w500/r2QXomqKjkKHVtYGGtkf2l2Y7go.jpg",
    "note": "",
    "rating": 0,
-   "episodes": 1
+   "episodes": 1,
+   "tmdbId": "tv/125988"
   },
   {
    "id": "75ed3997-6e95-46a0-a3b5-3e2324ba3442",
@@ -14061,10 +14084,11 @@
    "type": "film",
    "title": "Where Hope Grows",
    "date": "2026-09-09",
-   "extra": "",
-   "image": "",
+   "extra": "2014",
+   "image": "https://image.tmdb.org/t/p/w500/gQmOsU2hA0PrGvxGjzty1S2OO3H.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/243352"
   }
  ]
 }
