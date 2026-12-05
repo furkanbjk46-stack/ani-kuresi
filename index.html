@@ -91,6 +91,15 @@ label.f{display:block;font-size:10px;letter-spacing:.22em;text-transform:upperca
 .in{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px 13px;font-size:14px;outline:none;transition:.2s}
 .in:focus{border-color:var(--amber);background:rgba(255,255,255,.06)}
 textarea.in{min-height:80px;resize:vertical}
+.bulkLink{display:block;margin:-12px 0 18px;font-size:12px;color:var(--amber2);text-decoration:underline;text-underline-offset:3px}
+#bkText{min-height:180px;font-size:13px;line-height:1.6;font-family:ui-monospace,Consolas,monospace}
+#bkList{margin-top:12px;max-height:220px;overflow:auto;border:1px solid rgba(255,255,255,.08);border-radius:8px;font-size:12.5px}
+#bkList:empty{display:none}
+#bkList div{display:flex;gap:10px;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
+#bkList div:last-child{border-bottom:0}
+#bkList b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bkList span{color:var(--dim);white-space:nowrap}
+#bkList .dup{opacity:.45}#bkList .dup span{color:#ffb36b}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .seg{display:flex;gap:8px}
 .seg button{flex:1;padding:11px;border-radius:8px;border:1px solid rgba(255,255,255,.1);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
@@ -200,6 +209,7 @@ body.authed .guest{display:none!important}
   <button type="button" class="x" data-close>×</button>
   <h3 id="editTitle">Anı ekle</h3>
   <p class="sub">Tarih, anının küredeki yerini belirler: yeniler göz hizasında, eskiler yukarıda ve aşağıda.</p>
+  <a href="#" class="bulkLink" id="toBulk">Çok sayıda mı ekleyeceksin? Toplu ekle →</a>
   <div class="seg" id="typeSeg"><button type="button" data-t="film" class="on">🎬 Film</button><button type="button" data-t="series">📺 Dizi</button><button type="button" data-t="game">🎮 Oyun</button></div>
   <label class="f">Ad</label><input class="in" name="title" required placeholder="ör. Yıldızlararası">
   <div id="dupWarn"></div>
@@ -222,6 +232,21 @@ body.authed .guest{display:none!important}
   <label class="f">Not</label><textarea class="in" name="note" placeholder="Aklında kalan sahne, kiminle izlediğin…"></textarea>
   <div class="msg" id="editMsg"></div>
   <div class="actions"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn primary">Kaydet</button></div>
+</form></div>
+
+<!-- Toplu ekle -->
+<div class="modal" id="bulk"><form class="sheet" id="bulkForm" autocomplete="off">
+  <button type="button" class="x" data-close>×</button>
+  <h3>Toplu ekle</h3>
+  <p class="sub">Her satıra bir tane yaz. İstersen virgülden sonra ne zaman izlediğini ekle: yıl (<b>2019</b>), ay (<b>2019-05</b>) ya da gün (<b>12.05.2019</b>). Tarih yazmadıkların aşağıdaki tarihe konur. Afişler ve yapım yılları TMDB'den kendiliğinden gelir; arşivde zaten olanlar atlanır.</p>
+  <div class="seg" id="bkType"><button type="button" data-t="film" class="on">🎬 Film</button><button type="button" data-t="series">📺 Dizi</button></div>
+  <label class="f">Liste</label>
+  <textarea class="in" id="bkText" placeholder="Yıldızlararası, 2019&#10;Başlangıç, 2018-07&#10;Esaretin Bedeli&#10;Matrix, 03.04.2015"></textarea>
+  <label class="f">Tarih yazılmayanlar için</label>
+  <input class="in" type="date" id="bkDate">
+  <div id="bkList"></div>
+  <div class="msg" id="bkMsg"></div>
+  <div class="actions"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn primary" id="bkGo">Ekle</button></div>
 </form></div>
 
 <!-- Steam -->
@@ -646,6 +671,7 @@ $('#dupWarn').addEventListener('click', e => { if (e.target.id==='dupOpen' && du
 function openEdit(it=null){
   editing=it; form.reset(); $('#editMsg').textContent='';
   $('#editTitle').textContent = it?'Anıyı düzenle':'Anı ekle';
+  $('#toBulk').hidden = !!it;
   setType(it?.type||'film'); setStars(it?.rating||0);
   form.title.value=it?.title||''; form.date.value=it?.date||(it?'':new Date().toISOString().slice(0,10));
   form.extra.value=it?.extra||''; form.image.value=it?.image||''; form.note.value=it?.note||''; form.episodes.value=it?.episodes||'';
@@ -673,6 +699,64 @@ form.addEventListener('submit',async e=>{
     if (v.type!=='game' && !v.image) fetchPoster(id);
   } catch(err){ msg.className='msg err'; msg.textContent=err.message; }
   btn.disabled=false;
+});
+
+// Toplu ekle
+let bType='film';
+const pad2 = n => String(n).padStart(2,'0');
+// "Ad, 2019" · "Ad, 2019-05" · "Ad, 12.05.2019" · "Ad, 2019-05-12" · "Ad" (tarih yoksa varsayılan)
+function parseBulk(){
+  const def = $('#bkDate').value || null, seen = new Set();
+  return $('#bkText').value.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+    let title = line, date = def, m;
+    const cut = line.match(/^(.*?)\s*[,;|\t]\s*([\d.\/-]+)\s*$/);
+    if (cut){
+      const d = cut[2];
+      if ((m = d.match(/^(\d{4})$/))) date = `${m[1]}-07-01`;
+      else if ((m = d.match(/^(\d{4})-(\d{1,2})$/))) date = `${m[1]}-${pad2(m[2])}-15`;
+      else if ((m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) date = `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+      else if ((m = d.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})$/))) date = `${m[3]}-${pad2(m[2])}-${pad2(m[1])}`;
+      if (date !== def || /^\d/.test(d)) title = cut[1];
+    }
+    const n = normT(title), dup = findDup(title, bType) || (seen.has(n) ? { title } : null); seen.add(n);
+    return { title, date, dup };
+  }).filter(r => r.title);
+}
+function renderBulk(){
+  const rows = parseBulk(), add = rows.filter(r => !r.dup);
+  $('#bkList').innerHTML = rows.map(r => `<div class="${r.dup?'dup':''}"><b>${esc(r.title)}</b><span>${r.dup ? 'zaten var, atlanacak' : r.date ? esc(fmtDate(r.date)) : 'tarihsiz — kürede görünmez'}</span></div>`).join('');
+  $('#bkGo').textContent = add.length ? `${add.length} kaydı ekle` : 'Ekle';
+  $('#bkGo').disabled = !add.length;
+}
+$('#bkText').addEventListener('input', renderBulk);
+$('#bkDate').addEventListener('input', renderBulk);
+$('#bkType').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; bType = b.dataset.t;
+  $$('#bkType button').forEach(x => x.classList.toggle('on', x === b)); renderBulk(); });
+function openBulk(){
+  $$('.modal.show').forEach(m => m.classList.remove('show'));
+  $('#bkMsg').textContent = ''; $('#bkMsg').className = 'msg';
+  if (!$('#bkDate').value) $('#bkDate').value = new Date().toISOString().slice(0,10);
+  renderBulk(); open('bulk'); setTimeout(() => $('#bkText').focus(), 50);
+}
+$('#toBulk').addEventListener('click', e => { e.preventDefault(); openBulk(); });
+$('#bulkForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const rows = parseBulk().filter(r => !r.dup); if (!rows.length) return;
+  const msg = $('#bkMsg'), btn = $('#bkGo'); msg.className = 'msg'; msg.textContent = 'Kaydediliyor…'; btn.disabled = true;
+  const recs = rows.map(r => ({ id: crypto.randomUUID(), source: 'manual', type: bType, title: r.title, date: r.date, extra: '', image: '', note: '', rating: 0 }));
+  try {
+    let added = 0;
+    await mutate(list => { added = 0;
+      for (const v of recs){
+        if (list.some(i => (i.type==='game')===(v.type==='game') && normT(i.title)===normT(v.title))) continue;
+        list.push({ ...v }); added++;
+      }
+    }, `Toplu eklendi: ${recs.length} kayıt`);
+    close(btn); $('#bkText').value = ''; renderBulk();
+    toast(`${added} kayıt küreye eklendi ✨`);
+    fetchPoster(recs.map(r => r.id));
+  } catch(err){ msg.className = 'msg err'; msg.textContent = err.message; }
+  btn.disabled = false;
 });
 
 // Detay
@@ -742,7 +826,8 @@ $('#stSync').onclick=async()=>{
 
 // Afişsiz eklenen film/dizinin afişini TMDB'den hemen çek (GitHub Actions'taki TMDB işini tetikler, sonucu bekler)
 const TWF = '/actions/workflows/tmdb.yml';
-async function fetchPoster(id){
+async function fetchPoster(ids){
+  ids = [].concat(ids);
   try {
     const last = async () => { const r = await gh(`${TWF}/runs?per_page=1`); return r.ok ? (await r.json()).workflow_runs?.[0] : null; };
     const before = (await last())?.id;
@@ -753,10 +838,11 @@ async function fetchPoster(id){
       await new Promise(res => setTimeout(res, 8000));
       const run = await last();
       if (run && run.id !== before && run.status === 'completed'){
-        const fresh = (await fetchRemote()).items, it = fresh.find(x => x.id === id);
+        const fresh = (await fetchRemote()).items, got = ids.filter(id => fresh.find(x => x.id === id)?.image);
         items = fresh; rebuild();
-        toast(it?.image ? 'Afiş eklendi 🎬' : 'Afiş bulunamadı, Düzenle’den kendin ekleyebilirsin');
-        if (it?.image) setTimeout(() => Sphere.flyToId(id, false), 300);
+        if (ids.length === 1) toast(got.length ? 'Afiş eklendi 🎬' : 'Afiş bulunamadı, Düzenle’den kendin ekleyebilirsin');
+        else toast(`${got.length}/${ids.length} afiş eklendi 🎬`);
+        if (got.length) setTimeout(() => Sphere.flyToId(got[0], false), 300);
         return;
       }
     }
