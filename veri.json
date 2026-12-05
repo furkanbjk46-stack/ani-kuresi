@@ -13592,9 +13592,10 @@
    "title": "Dracula: A Love Tale",
    "date": "2026-06-18",
    "extra": "2025",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/hCKkybW6EfSZoOW3xia9ZsQwaUd.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1246049"
   }
  ]
 }
