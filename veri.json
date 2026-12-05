@@ -13676,9 +13676,10 @@
    "title": "Sihirbazın Çırağı",
    "date": "2022-10-21",
    "extra": "2010",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/kzg290c0G1MwRL5n3MWGizwNcSg.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/27022"
   }
  ]
 }
