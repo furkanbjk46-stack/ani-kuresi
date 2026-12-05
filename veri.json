@@ -13460,9 +13460,10 @@
    "title": "Jumanji: Vahşi Orman",
    "date": "2021-05-21",
    "extra": "2017",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/hDmrv2Ac65QNHxFu8ZcePwlDgc0.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/353486"
   }
  ]
 }
