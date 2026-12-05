@@ -13604,9 +13604,10 @@
    "title": "Son Cadı Avcısı",
    "date": "2024-07-09",
    "extra": "2015",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/ao0FIhz1ne3CzPza3Zn5NL4zAc2.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/274854"
   }
  ]
 }
