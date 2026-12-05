@@ -13584,6 +13584,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/400136"
+  },
+  {
+   "id": "00e9deda-ec6f-4774-8c3c-40c50ecd81e5",
+   "source": "manual",
+   "type": "film",
+   "title": "Dracula: A Love Tale",
+   "date": "2026-06-18",
+   "extra": "2025",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
