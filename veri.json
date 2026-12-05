@@ -13544,9 +13544,10 @@
    "title": "Canavarlar Yaratıklara Karşı",
    "date": "2024-07-05",
    "extra": "2009",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/cvDzqJHBV4oM5WE6Vbdc7SwtB71.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/15512"
   }
  ]
 }
