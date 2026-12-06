@@ -14096,10 +14096,11 @@
    "type": "film",
    "title": "Rüyalar Evreni",
    "date": "2026-04-15",
-   "extra": "",
-   "image": "",
+   "extra": "2026",
+   "image": "https://image.tmdb.org/t/p/w500/dKT6A7yQWxvRhZwX5uudHofvpja.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1359005"
   },
   {
    "id": "3721ee93-4894-4f10-bd5d-61b36ee77f93",
@@ -14110,7 +14111,8 @@
    "extra": "",
    "image": "",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbMiss": true
   },
   {
    "id": "e23686d6-eef9-49d4-9bcd-b5538be3fa5d",
@@ -14118,10 +14120,11 @@
    "type": "film",
    "title": "Gençlik Pınarı",
    "date": "2026-03-15",
-   "extra": "",
-   "image": "",
+   "extra": "2025",
+   "image": "https://image.tmdb.org/t/p/w500/ivB5u5Me4vlmBbePiCo60YR0wPg.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1098006"
   },
   {
    "id": "23258c40-c46a-4042-8a4d-fd3365b41945",
@@ -14129,10 +14132,11 @@
    "type": "film",
    "title": "Hayalet Dayı",
    "date": "2018-03-15",
-   "extra": "",
-   "image": "",
+   "extra": "2015",
+   "image": "https://image.tmdb.org/t/p/w500/uQZqKrFwmsGQ4KLo6QRX5paoWgG.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/364394"
   },
   {
    "id": "0daac2b7-19d8-4353-a4ee-df853bbb6b71",
@@ -14140,10 +14144,11 @@
    "type": "film",
    "title": "Avatar Ateş Ve Kül",
    "date": "2025-09-15",
-   "extra": "",
-   "image": "",
+   "extra": "2025",
+   "image": "https://image.tmdb.org/t/p/w500/8kknNk7PbOcDUXynUZYZ7EHnKAA.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/83533"
   },
   {
    "id": "516b11d5-4cbc-46c9-8280-d0f9dc4da58c",
@@ -14151,10 +14156,11 @@
    "type": "film",
    "title": "Kayıp Dünya",
    "date": "2026-02-15",
-   "extra": "",
-   "image": "",
+   "extra": "2025",
+   "image": "https://image.tmdb.org/t/p/w500/19MISRxGiaCKZHUuGL0dbWbJrab.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/324544"
   },
   {
    "id": "8546c0db-f8ee-4ab8-a136-1f48b0635927",
@@ -14162,10 +14168,11 @@
    "type": "film",
    "title": "Kahramanlar Takımı",
    "date": "2018-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2013",
+   "image": "https://image.tmdb.org/t/p/w500/sWeDlrWPETZpvf04j0Wt0r3I0QJ.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/168676"
   },
   {
    "id": "adbc05ea-6703-44d5-aac8-45c60cf67148",
@@ -14176,7 +14183,8 @@
    "extra": "",
    "image": "",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbMiss": true
   },
   {
    "id": "fc3eba2b-35e8-4092-87ca-086d524bd46c",
@@ -14184,10 +14192,11 @@
    "type": "film",
    "title": "Otel Transilvanya 2",
    "date": "2018-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2015",
+   "image": "https://image.tmdb.org/t/p/w500/osdUQB47lU3XVL0u93zlIYnDV0Y.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/159824"
   },
   {
    "id": "0bf30fbb-a990-4cbd-a2d8-79cae740fdbe",
@@ -14195,10 +14204,11 @@
    "type": "film",
    "title": "Arrival",
    "date": "2019-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2016",
+   "image": "https://image.tmdb.org/t/p/w500/gZbIAIOwkjapfhBGOzPMCdjdih3.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/329865"
   },
   {
    "id": "723c71ff-8216-4052-a5d8-7e64065e4af1",
@@ -14206,10 +14216,11 @@
    "type": "film",
    "title": "İkizler Projesi",
    "date": "2023-07-15",
-   "extra": "",
-   "image": "",
+   "extra": "2019",
+   "image": "https://image.tmdb.org/t/p/w500/nfPbopjP2KiZhISjrBByxOKorTi.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/453405"
   },
   {
    "id": "1bc47ee4-68b7-43ba-b5a5-a19ba3b5f45d",
@@ -14217,10 +14228,11 @@
    "type": "film",
    "title": "Bulut Atlası",
    "date": "2015-09-15",
-   "extra": "",
-   "image": "",
+   "extra": "2012",
+   "image": "https://image.tmdb.org/t/p/w500/qhiKAANO3BfVgDdOybhalmo0hp1.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/83542"
   },
   {
    "id": "37b002d2-81ba-4f7e-a80f-f0db43646470",
@@ -14228,10 +14240,11 @@
    "type": "film",
    "title": "Uzay Oyunları",
    "date": "2019-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2013",
+   "image": "https://image.tmdb.org/t/p/w500/tylT7Pat6L26vsu102Fmrp811js.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/80274"
   },
   {
    "id": "f87adebf-cc16-4a58-b0d0-55a4da837527",
@@ -14239,10 +14252,11 @@
    "type": "film",
    "title": "Automata",
    "date": "2018-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2014",
+   "image": "https://image.tmdb.org/t/p/w500/h7SEtIWOfLsuCWhQgflev7ppRPq.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/262543"
   },
   {
    "id": "2a09a2a2-edc3-4eae-96f9-657173450578",
@@ -14250,10 +14264,11 @@
    "type": "film",
    "title": "Ex Machina",
    "date": "2017-08-15",
-   "extra": "",
-   "image": "",
+   "extra": "2015",
+   "image": "https://image.tmdb.org/t/p/w500/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/264660"
   },
   {
    "id": "0a0e53b4-1e01-46ef-bcc1-3e66adc9482b",
@@ -14261,10 +14276,11 @@
    "type": "film",
    "title": "World War Z",
    "date": "2019-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2013",
+   "image": "https://image.tmdb.org/t/p/w500/zfrtFsgX9xkgQuQBoBu92wP89VB.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/72190"
   },
   {
    "id": "7406c552-f32f-4324-9b11-0d83c53613ea",
@@ -14272,10 +14288,11 @@
    "type": "film",
    "title": "Labirent Ölümcül Kaçış",
    "date": "2017-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2014",
+   "image": "https://image.tmdb.org/t/p/w500/guxVSOrqCkETy5fsLZGnedWSOr2.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/198663"
   },
   {
    "id": "18b31cee-4f22-4034-aa82-27c3426a11fb",
@@ -14283,10 +14300,11 @@
    "type": "film",
    "title": "Labirent Alev Deneyleri",
    "date": "2017-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2015",
+   "image": "https://image.tmdb.org/t/p/w500/geLKuS4slfD70sZhvdoZLpEmKrl.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/294254"
   },
   {
    "id": "ea0ada3d-3c39-459b-8e9d-823e0aa87a27",
@@ -14294,10 +14312,11 @@
    "type": "film",
    "title": "Labirent Son İsyan",
    "date": "2019-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2018",
+   "image": "https://image.tmdb.org/t/p/w500/u28LZSmfZVL4CBatbFk9Wfpj959.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/336843"
   },
   {
    "id": "ffdb36a0-ba99-44aa-b4ad-71c23efd546b",
@@ -14305,10 +14324,11 @@
    "type": "film",
    "title": "Ben Robot",
    "date": "2015-07-15",
-   "extra": "",
-   "image": "",
+   "extra": "2004",
+   "image": "https://image.tmdb.org/t/p/w500/vJtiODarGlSbMAjMPM5dAsWDsYW.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/2048"
   },
   {
    "id": "cc91e0f7-397c-4cae-a3ea-2baca9686f16",
@@ -14316,10 +14336,11 @@
    "type": "film",
    "title": "Life",
    "date": "2018-09-15",
-   "extra": "",
-   "image": "",
+   "extra": "2017",
+   "image": "https://image.tmdb.org/t/p/w500/4lODrsyMdkqmxHh9o5g1xTfpFzX.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/395992"
   },
   {
    "id": "80cb3105-3631-425f-9e28-cfff7cd179af",
@@ -14330,7 +14351,8 @@
    "extra": "",
    "image": "",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbMiss": true
   },
   {
    "id": "c2bdebb5-2947-4996-840f-4180741f3668",
@@ -14338,10 +14360,11 @@
    "type": "film",
    "title": "Dont Look Up",
    "date": "2022-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2021",
+   "image": "https://image.tmdb.org/t/p/w500/j42pUYxgO0zg414d3PG3ug6OcJG.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/646380"
   },
   {
    "id": "e063fd5b-2c40-40b7-8054-446ea8207a99",
@@ -14349,10 +14372,11 @@
    "type": "film",
    "title": "Zamana Karşı",
    "date": "2019-02-15",
-   "extra": "",
-   "image": "",
+   "extra": "2011",
+   "image": "https://image.tmdb.org/t/p/w500/o7GxBv3bJRGJFmCK0WYGfWikZPw.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/49530"
   },
   {
    "id": "04a5343a-8802-4c4f-b235-154e21636ba3",
@@ -14360,10 +14384,11 @@
    "type": "film",
    "title": "Yarının Dünyası",
    "date": "2019-03-15",
-   "extra": "",
-   "image": "",
+   "extra": "2015",
+   "image": "https://image.tmdb.org/t/p/w500/h1e3e72iGkAD0wGLwTYCftrP7rs.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/158852"
   },
   {
    "id": "7658b796-19a5-433d-ae73-bf2169738976",
@@ -14371,10 +14396,11 @@
    "type": "film",
    "title": "Ben Efsaneyim",
    "date": "2016-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2007",
+   "image": "https://image.tmdb.org/t/p/w500/6aN0R1fmC4H5CeWWOm6WikyNgMP.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/6479"
   },
   {
    "id": "56d25a9f-0012-4a1f-9a23-49ba3d36b0fe",
@@ -14382,10 +14408,11 @@
    "type": "film",
    "title": "Resident Evil Raccoon Şehri",
    "date": "2024-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2021",
+   "image": "https://image.tmdb.org/t/p/w500/qSzvsqocllBxjcgFY725zfr5dSU.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/460458"
   },
   {
    "id": "82ee63a3-f6c2-4dc0-863e-0f0f33b3f4c4",
@@ -14393,10 +14420,11 @@
    "type": "film",
    "title": "Pokemon Dedektif Pikachu",
    "date": "2020-08-15",
-   "extra": "",
-   "image": "",
+   "extra": "2019",
+   "image": "https://image.tmdb.org/t/p/w500/yJRuGTuTIB4jf2NLOK5PcIkAgu2.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/447404"
   },
   {
    "id": "86eb8208-0e6b-423f-8bfd-a0cf099f48ac",
@@ -14404,10 +14432,11 @@
    "type": "film",
    "title": "Prometheus",
    "date": "2016-08-15",
-   "extra": "",
-   "image": "",
+   "extra": "2012",
+   "image": "https://image.tmdb.org/t/p/w500/4IZIY5Nx72P9nqEVLEh46xZCEwy.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/70981"
   },
   {
    "id": "941e2add-2993-4ea3-a4dc-d016a330b182",
@@ -14415,10 +14444,11 @@
    "type": "film",
    "title": "Yeşil Fener",
    "date": "2015-07-15",
-   "extra": "",
-   "image": "",
+   "extra": "2011",
+   "image": "https://image.tmdb.org/t/p/w500/qfkAPdspjXPSyjq5HZw5rewZo18.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/44912"
   },
   {
    "id": "6939bbb3-f5c8-4d87-92a7-712b34f59480",
@@ -14426,10 +14456,11 @@
    "type": "film",
    "title": "G.I Joe Kobranın Yükselişi",
    "date": "2016-07-15",
-   "extra": "",
-   "image": "",
+   "extra": "2009",
+   "image": "https://image.tmdb.org/t/p/w500/u2b8JszfCbPnvUJSzaKkUQ6y1hn.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/14869"
   },
   {
    "id": "adde0a54-524d-4433-a2a3-37e4ca6408ab",
@@ -14437,10 +14468,11 @@
    "type": "film",
    "title": "G.I Joe Misilleme",
    "date": "2016-07-15",
-   "extra": "",
-   "image": "",
+   "extra": "2013",
+   "image": "https://image.tmdb.org/t/p/w500/xHRjYgPAetq4vuiW4ZEClJfYIqe.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/72559"
   },
   {
    "id": "51878702-72df-4b03-a0e0-1614b71f88fa",
@@ -14448,10 +14480,11 @@
    "type": "film",
    "title": "John Carter İki Dünya Arasında",
    "date": "2015-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2012",
+   "image": "https://image.tmdb.org/t/p/w500/cQnW68MIq6ZU1Yz03FhCOVHm9YL.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/49529"
   },
   {
    "id": "882a5669-7ec7-4a03-972c-98c6c54b0c1b",
@@ -14459,10 +14492,11 @@
    "type": "film",
    "title": "The 5th Wave",
    "date": "2017-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2016",
+   "image": "https://image.tmdb.org/t/p/w500/2XutFmfxnDqRsbNz3nDlVRkYkei.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/299687"
   },
   {
    "id": "2ecb05d5-5506-44c4-8e1d-028b065afc8e",
@@ -14473,7 +14507,8 @@
    "extra": "",
    "image": "",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbMiss": true
   },
   {
    "id": "9660ba32-aca1-48ac-8542-f2f8263110ee",
@@ -14481,10 +14516,11 @@
    "type": "film",
    "title": "Galaksinin Koruyucuları",
    "date": "2016-02-15",
-   "extra": "",
-   "image": "",
+   "extra": "2014",
+   "image": "https://image.tmdb.org/t/p/w500/g9NAhhkM3nSstFRVHWgnnDdavv5.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/118340"
   },
   {
    "id": "18f3920f-ec41-4450-912c-4e76042a9292",
@@ -14492,10 +14528,11 @@
    "type": "film",
    "title": "Galaksinin Koruyucuları 2",
    "date": "2017-12-15",
-   "extra": "",
-   "image": "",
+   "extra": "2017",
+   "image": "https://image.tmdb.org/t/p/w500/gDQXXrL6aBqIQ38GivPVWgjZXv7.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/283995"
   },
   {
    "id": "b2fa97f9-d5a7-4be1-b30c-a9afe5c31126",
@@ -14503,10 +14540,11 @@
    "type": "film",
    "title": "Evrenler Savaşı",
    "date": "2025-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2022",
+   "image": "https://image.tmdb.org/t/p/w500/ggbPzZd6dHdXcgegmX76zDWJcB6.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/601796"
   },
   {
    "id": "2769776b-70cd-435e-b8d2-a48a34e8c76d",
@@ -14514,10 +14552,11 @@
    "type": "film",
    "title": "Evrenler Savaşı 2",
    "date": "2025-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2024",
+   "image": "https://image.tmdb.org/t/p/w500/epEn2mSjSAKQspivRufrqlnC1lq.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/626412"
   },
   {
    "id": "7449fe20-8236-44a4-a797-e63391e4f996",
@@ -14525,10 +14564,11 @@
    "type": "film",
    "title": "Tron Efsanesi",
    "date": "2012-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2010",
+   "image": "https://image.tmdb.org/t/p/w500/2LF71gCWgs9sstT0G6bauu3m06c.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/20526"
   },
   {
    "id": "d4ded062-ccab-43f5-b06a-8883371558a0",
@@ -14536,10 +14576,11 @@
    "type": "film",
    "title": "Tron Ares",
    "date": "2025-12-15",
-   "extra": "",
-   "image": "",
+   "extra": "2025",
+   "image": "https://image.tmdb.org/t/p/w500/5eqqaCjWPTcstit7mXluhSjECj1.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/533533"
   },
   {
    "id": "f05942be-4c29-46f8-9e75-a8cf3309accf",
@@ -14550,7 +14591,8 @@
    "extra": "",
    "image": "",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbMiss": true
   },
   {
    "id": "47c3cedb-9182-4bff-a1f4-e304e207cad3",
@@ -14558,10 +14600,11 @@
    "type": "film",
    "title": "Başlangıç",
    "date": "2013-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2010",
+   "image": "https://image.tmdb.org/t/p/w500/xn0Kcg4e6p0mLxVS3nAWhNmW2Ni.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/27205"
   },
   {
    "id": "39cd1199-8200-4a1b-ab95-c91c5f3c35fc",
@@ -14569,10 +14612,11 @@
    "type": "film",
    "title": "Yarının Sınırında",
    "date": "2016-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2014",
+   "image": "https://image.tmdb.org/t/p/w500/iDazppeUB9ju9RySOJMKUq7HlLK.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/137113"
   },
   {
    "id": "59643c34-ebc4-44ae-974a-86f2599e4036",
@@ -14580,10 +14624,11 @@
    "type": "film",
    "title": "Elysium Yeni Cennet",
    "date": "2016-06-15",
-   "extra": "",
-   "image": "",
+   "extra": "2013",
+   "image": "https://image.tmdb.org/t/p/w500/rr2R8Z4P24yfc9ljBdyuSWDqsad.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/68724"
   },
   {
    "id": "be0768a9-438e-43d8-a46c-083e8769c378",
@@ -14591,10 +14636,11 @@
    "type": "film",
    "title": "Jüpiter Yükseliyor",
    "date": "2016-03-15",
-   "extra": "",
-   "image": "",
+   "extra": "2015",
+   "image": "https://image.tmdb.org/t/p/w500/az5J5IhsX7Fxnqd03kekKbiPMdv.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/76757"
   },
   {
    "id": "2cce3d44-5b7c-448b-a10d-8c74d7d1988b",
@@ -14602,10 +14648,11 @@
    "type": "film",
    "title": "Evrim",
    "date": "2015-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2001",
+   "image": "https://image.tmdb.org/t/p/w500/dwIrP544LxJtXToLpzkEa08pIMm.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/9397"
   },
   {
    "id": "a565ff11-1e4c-4585-ace9-009e5a1fa4ef",
@@ -14613,10 +14660,11 @@
    "type": "film",
    "title": "Oblivion",
    "date": "2016-07-15",
-   "extra": "",
-   "image": "",
+   "extra": "2013",
+   "image": "https://image.tmdb.org/t/p/w500/eO3r38fwnhb58M1YgcjQBd3VNcp.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/75612"
   },
   {
    "id": "b45a43f5-5366-4e29-a14c-7fb85fe95aac",
@@ -14624,10 +14672,11 @@
    "type": "film",
    "title": "Ben Dört Numara",
    "date": "2013-01-15",
-   "extra": "",
-   "image": "",
+   "extra": "2011",
+   "image": "https://image.tmdb.org/t/p/w500/j2yT0HW1B4u8LyB4JkcQAA4ltJY.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/46529"
   },
   {
    "id": "c6538645-58fe-4ed2-abe6-17f01666da6e",
@@ -14635,10 +14684,11 @@
    "type": "film",
    "title": "No One Will Save You",
    "date": "2026-07-15",
-   "extra": "",
-   "image": "",
+   "extra": "2023",
+   "image": "https://image.tmdb.org/t/p/w500/ehGIDAMaYy6Eg0o8ga0oqflDjqW.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/820609"
   },
   {
    "id": "eaa278a2-30f1-4040-9a1a-b7e770dd6afa",
@@ -14646,10 +14696,11 @@
    "type": "film",
    "title": "Merhamet Yok",
    "date": "2026-05-15",
-   "extra": "",
-   "image": "",
+   "extra": "2026",
+   "image": "https://image.tmdb.org/t/p/w500/iWuSPdmKRj6qJWhNGewkbw3zPu7.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1236153"
   }
  ]
 }
