@@ -6,8 +6,8 @@
    "source": "steam",
    "appid": 730,
    "title": "Counter-Strike 2",
-   "date": "2026-10-18",
-   "playtime": 903,
+   "date": "2026-12-05",
+   "playtime": 903.1,
    "rating": 0,
    "note": "",
    "image": ""
@@ -1446,8 +1446,8 @@
    "source": "steam",
    "appid": 2183900,
    "title": "Warhammer 40,000: Space Marine 2",
-   "date": "2026-12-02",
-   "playtime": 1.9,
+   "date": "2026-12-05",
+   "playtime": 3.2,
    "rating": 0,
    "note": "",
    "image": ""
@@ -1556,8 +1556,8 @@
    "source": "steam",
    "appid": 5335510,
    "title": "Moon Sweepers",
-   "date": "2026-11-22",
-   "playtime": 23.8,
+   "date": "2026-12-05",
+   "playtime": 23.9,
    "rating": 0,
    "note": "",
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/f222a852-099f-4dbd-857d-433d4f835cef.jpg",
@@ -14701,6 +14701,18 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/1236153"
+  },
+  {
+   "id": "ea9965ac-d193-4cb1-b4df-0241a8c959ad",
+   "type": "game",
+   "source": "steam",
+   "appid": 4262460,
+   "title": "ROB RUN",
+   "date": "2026-12-06",
+   "playtime": 8.4,
+   "rating": 0,
+   "note": "",
+   "image": ""
   }
  ]
 }
