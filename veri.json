@@ -14726,6 +14726,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/1591961"
+  },
+  {
+   "id": "a312650d-c688-46c4-af25-712689ce1fef",
+   "source": "manual",
+   "type": "film",
+   "title": "Street Fighter",
+   "date": "2026-12-07",
+   "extra": "2026",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
