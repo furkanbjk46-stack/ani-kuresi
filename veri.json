@@ -14734,9 +14734,10 @@
    "title": "Street Fighter",
    "date": "2026-12-07",
    "extra": "2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/p7rhLltWk0wx6cNB0uPl95wPTUG.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1153576"
   }
  ]
 }
