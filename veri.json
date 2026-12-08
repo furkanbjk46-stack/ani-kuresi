@@ -14738,6 +14738,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/1153576"
+  },
+  {
+   "id": "86786d2d-a8e4-4814-8be4-6d5c8e8e963f",
+   "source": "manual",
+   "type": "film",
+   "title": "Isabelle'e Sesli Mesaj",
+   "date": "2026-08-19",
+   "extra": "2026",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
