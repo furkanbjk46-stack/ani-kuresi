@@ -11749,13 +11749,14 @@
    "source": "netflix",
    "nfTitle": "Senden Bana Kalan",
    "title": "Senden Bana Kalan",
-   "date": "2019-10-31",
+   "date": "2017-06-22",
    "firstDate": "2019-10-31",
    "rating": 0,
    "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/rj64yYWDoVZ4XsAB5lpEkBciQ9C.jpg",
-   "extra": "2011",
-   "tmdbId": "movie/65057"
+   "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/bf226b91-80c9-4c96-99e4-072ead5ad020.jpg",
+   "extra": "2015",
+   "tmdbId": "movie/65057",
+   "dateLocked": true
   },
   {
    "id": "6abf18aa-bf05-49ab-a50a-b69f496c9733",
