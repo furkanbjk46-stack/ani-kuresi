@@ -14763,6 +14763,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/1440098"
+  },
+  {
+   "id": "5c0b9e92-2e6f-445c-b8fb-6231a4569e9f",
+   "source": "manual",
+   "type": "film",
+   "title": "Dağ 1",
+   "date": "2012-12-22",
+   "extra": "2012",
+   "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/dbe9d5d4-2eda-4a61-8126-3ad504a86db0.jpg",
+   "note": "",
+   "rating": 0
   }
  ]
 }
