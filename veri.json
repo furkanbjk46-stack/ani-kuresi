@@ -14746,9 +14746,10 @@
    "title": "Isabelle'e Sesli Mesaj",
    "date": "2026-08-19",
    "extra": "2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/pR0RQIy51Fqjy5zBkBILdyZdUID.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/614945"
   }
  ]
 }
