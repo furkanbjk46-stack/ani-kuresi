@@ -14785,6 +14785,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/1400743"
+  },
+  {
+   "id": "3714202c-0006-4cab-b74c-e633eaced0bb",
+   "source": "manual",
+   "type": "film",
+   "title": "Mickey 17",
+   "date": "2026-08-13",
+   "extra": "2025",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
