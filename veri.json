@@ -14793,9 +14793,10 @@
    "title": "Dj Ahmet",
    "date": "2026-12-12",
    "extra": "2025",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/dF0fye2L1e0V3OX5OcNAVr0sM9S.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1400743"
   }
  ]
 }
