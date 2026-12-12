@@ -6,7 +6,7 @@
 <title>Anı Küresi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#000; --ink:#f3ede2; --dim:#a39b8c; --faint:#5d574d;
@@ -158,6 +158,94 @@ body:not(.authed) .admin{display:none!important}
 body.authed .guest{display:none!important}
 .who{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:13px;margin-top:6px}
 .who img{width:34px;height:34px;border-radius:50%}
+
+/* =====================================================================
+   GÖZLEMEVİ TEMASI
+   Küre bir planetaryum kubbesi; her anı gökyüzünde bir yıldız.
+   Lacivert gece, altın varak çizgiler, usturlap, yavaşça parlayan yıldızlar.
+   ===================================================================== */
+:root{
+  --gold:#d9b46a; --gold2:#f3dca4; --ivory:#f4ecd8; --night:#050816;
+  --display:'Cinzel',serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --amber:var(--gold); --amber2:var(--gold2); --ink:var(--ivory); --dim:#a9a28f;
+}
+body{background:var(--night)}
+#space{background:radial-gradient(120% 90% at 50% 40%,#0c1230 0%,#070b1f 45%,#03040c 100%)}
+/* uzak gökada tozu: çok yumuşak lacivert-mor */
+#neb{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:screen;opacity:.5;filter:blur(40px)}
+#neb i{position:absolute;border-radius:50%;animation:nebDrift 90s ease-in-out infinite alternate}
+#neb i:nth-child(1){width:70vmax;height:30vmax;left:-5%;top:25%;transform:rotate(-18deg);background:radial-gradient(closest-side,rgba(120,110,200,.28),transparent)}
+#neb i:nth-child(2){width:55vmax;height:40vmax;right:-10%;top:5%;background:radial-gradient(closest-side,rgba(60,90,170,.25),transparent);animation-delay:-40s}
+#neb i:nth-child(3){width:45vmax;height:35vmax;left:35%;bottom:-15%;background:radial-gradient(closest-side,rgba(217,180,106,.10),transparent);animation-delay:-70s}
+@keyframes nebDrift{to{transform:translate(4vmax,-3vmax) scale(1.1)}}
+#light{background:radial-gradient(85% 85% at 50% 50%,transparent 55%,rgba(3,4,12,.75))}
+#glow{background:radial-gradient(circle,rgba(243,220,164,.07),transparent 50%)}
+
+/* usturlap: ortada yavaşça dönen altın halkalar */
+#astro{position:fixed;left:50%;top:50%;width:min(78vmin,640px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;pointer-events:none;opacity:.2;mix-blend-mode:screen}
+#astro svg{width:100%;height:100%;overflow:visible}
+#astro .r1{animation:rot 240s linear infinite;transform-origin:50% 50%}
+#astro .r2{animation:rot 160s linear infinite reverse;transform-origin:50% 50%}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* parıldayan yıldız tozu ve ara sıra kayan yıldız */
+#motes{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#motes b{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold2);box-shadow:0 0 6px 1px rgba(243,220,164,.8);opacity:0;animation:twk ease-in-out infinite}
+@keyframes twk{50%{opacity:.9}}
+#motes .shoot{position:absolute;width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2));opacity:0;transform:rotate(-24deg)}
+#motes .shoot.go{animation:shoot 1.3s ease-out}
+@keyframes shoot{0%{opacity:0;translate:0 0}15%{opacity:1}100%{opacity:0;translate:-420px 190px}}
+
+/* kartlar: altın varak ince çerçeve, üstüne gelince sıcak ışık */
+.t .tin{border-radius:2px;box-shadow:0 0 0 1px rgba(217,180,106,.22)}
+.t:hover .tin,.t.sel .tin{transform:scale(1.4);box-shadow:0 0 0 1px var(--gold),0 0 0 4px rgba(5,8,22,.9),0 0 0 5px rgba(217,180,106,.45),0 0 40px rgba(243,220,164,.35)}
+
+/* üst bölüm: zarif, ince altın çizgi */
+header.bar{background:linear-gradient(rgba(3,4,12,.9),rgba(3,4,12,.4) 70%,transparent)}
+header.bar::after{content:'';position:absolute;left:8%;right:8%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,106,.55),transparent)}
+.logo{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:.28em;color:var(--gold2)}
+.logo i{width:12px;height:12px;border-radius:0;background:none;box-shadow:none;position:relative}
+.logo i::before{content:'✦';position:absolute;inset:-6px -2px;color:var(--gold);font-size:16px;font-style:normal;text-shadow:0 0 10px rgba(243,220,164,.8);animation:twk2 4s ease-in-out infinite}
+@keyframes twk2{50%{opacity:.45}}
+.logo small{font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:.06em;text-transform:none;color:rgba(244,236,216,.55)}
+.stat b{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--gold2)}
+.stat span{font-family:var(--display);font-size:8.5px;letter-spacing:.3em;color:rgba(244,236,216,.45)}
+.pills{background:rgba(5,8,22,.5);border-color:rgba(217,180,106,.28)}
+.pills button{font-family:var(--display);font-size:10.5px;letter-spacing:.2em;color:rgba(244,236,216,.6)}
+.pills button.on{background:linear-gradient(var(--gold2),var(--gold));color:#1a1305}
+.search,.btn{border-color:rgba(217,180,106,.28);background:rgba(5,8,22,.45)}
+.search{font-family:var(--serif);font-size:15px;font-style:italic}
+.btn{font-family:var(--display);letter-spacing:.2em}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.primary{background:linear-gradient(var(--gold2),var(--gold));border-color:var(--gold);color:#1a1305}
+
+/* büyük yıl: ince serif, üstünde küçük yıldız */
+#bigYear{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:.04em;-webkit-text-stroke:0;color:rgba(243,220,164,.13)}
+
+/* seçilen anı: yıldız haritası etiketi gibi */
+#info{bottom:70px;text-align:center;left:0;right:0;padding:40px 0 18px}
+#info:not(:empty){background:radial-gradient(50% 75% at 50% 60%,rgba(3,4,12,.94),rgba(3,4,12,.7) 55%,transparent)}
+#info .kick{font-family:var(--display);font-size:10px;letter-spacing:.5em;color:var(--gold)}
+#info .kick::before,#info .kick::after{content:'';display:inline-block;width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));vertical-align:middle;margin:0 14px}
+#info .kick::after{background:linear-gradient(90deg,var(--gold),transparent)}
+#info h1{font-family:var(--display);font-weight:500;letter-spacing:.08em;font-size:clamp(26px,3.6vw,50px);color:var(--ivory);text-shadow:0 0 30px rgba(243,220,164,.25)}
+#info .meta{font-family:var(--serif);font-style:italic;font-size:17px;letter-spacing:.03em;color:rgba(244,236,216,.65)}
+
+/* alt bölüm: gök koordinatları */
+footer.bar{background:linear-gradient(transparent,rgba(3,4,12,.85) 45%)}
+#coords{font-family:var(--serif);font-style:italic;font-size:14px;color:rgba(244,236,216,.55);white-space:nowrap}
+#coords b{font-style:normal;font-family:var(--display);font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--gold2)}
+#coords .sep{color:var(--gold);margin:0 10px}
+
+/* pencereler: lacivert kağıt, altın kenar */
+.sheet{background:linear-gradient(#0b1129,#060917);border-color:rgba(217,180,106,.3);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 4px rgba(6,9,23,1),inset 0 0 0 5px rgba(217,180,106,.15)}
+.sheet h3,.hero h2{font-family:var(--display);font-weight:500;letter-spacing:.08em;color:var(--ivory)}
+.hero .kick{font-family:var(--display);color:var(--gold)}
+.facts div span{font-family:var(--display);letter-spacing:.25em}
+.facts div b{font-family:var(--serif);font-weight:500;font-size:20px;color:var(--gold2)}
+label.f{font-family:var(--display);color:rgba(217,180,106,.75)}
+.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.12)}
+.seg button.on{border-color:var(--gold);color:var(--gold2);background:rgba(217,180,106,.1)}
 </style>
 </head>
 <body>
@@ -165,13 +253,16 @@ body.authed .guest{display:none!important}
 <div id="space">
   <canvas id="sky"></canvas>
   <div id="scene"><div id="world"></div></div>
+  <div id="neb"><i></i><i></i><i></i></div>
   <div id="glow"></div><div id="light"></div>
 </div>
+<div id="astro"><svg viewBox="0 0 100 100" fill="none" stroke="#d9b46a"><g class="r1"><circle cx="50" cy="50" r="49" stroke-width=".25"/><circle cx="50" cy="50" r="46" stroke-width=".15"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(0 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(5 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(10 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(15 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(20 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(25 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(30 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(35 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(40 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(45 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(50 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(55 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(60 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(65 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(70 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(75 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(80 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(85 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(90 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(95 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(100 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(105 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(110 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(115 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(120 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(125 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(130 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(135 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(140 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(145 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(150 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(155 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(160 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(165 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(170 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(175 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(180 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(185 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(190 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(195 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(200 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(205 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(210 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(215 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(220 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(225 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(230 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(235 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(240 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(245 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(250 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(255 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(260 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(265 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(270 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(275 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(280 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(285 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(290 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(295 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(300 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(305 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(310 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(315 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(320 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(325 50 50)" stroke-width="0.18"/><line x1="50" y1="1" x2="50" y2="4" transform="rotate(330 50 50)" stroke-width="0.35"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(335 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(340 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(345 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(350 50 50)" stroke-width="0.18"/><line x1="50" y1="2.2" x2="50" y2="4" transform="rotate(355 50 50)" stroke-width="0.18"/></g><g class="r2"><circle cx="50" cy="50" r="40" stroke-width=".2"/><circle cx="50" cy="50" r="34" stroke-width=".15"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(0 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(30 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(60 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(90 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(120 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(150 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(180 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(210 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(240 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(270 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(300 50 50)"/><line x1="50" y1="10" x2="50" y2="16" transform="rotate(330 50 50)"/><text x="50" y="13.2" transform="rotate(15 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♈︎</text><text x="50" y="13.2" transform="rotate(45 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♉︎</text><text x="50" y="13.2" transform="rotate(75 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♊︎</text><text x="50" y="13.2" transform="rotate(105 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♋︎</text><text x="50" y="13.2" transform="rotate(135 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♌︎</text><text x="50" y="13.2" transform="rotate(165 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♍︎</text><text x="50" y="13.2" transform="rotate(195 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♎︎</text><text x="50" y="13.2" transform="rotate(225 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♏︎</text><text x="50" y="13.2" transform="rotate(255 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♐︎</text><text x="50" y="13.2" transform="rotate(285 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♑︎</text><text x="50" y="13.2" transform="rotate(315 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♒︎</text><text x="50" y="13.2" transform="rotate(345 50 50)" text-anchor="middle" font-size="3.2" fill="#d9b46a" stroke="none">♓︎</text></g><circle cx="50" cy="50" r="22" stroke-width=".12" stroke-dasharray=".6 1.4"/><path d="M50 30v40M30 50h40" stroke-width=".1"/></svg></div>
+<div id="motes"></div>
 <div id="bigYear"></div>
 <section id="info"></section>
 
 <header class="bar">
-  <div class="logo"><i></i><div>ANI KÜRESİ<small>İZLEDİĞİM, OYNADIĞIM HER ŞEY</small></div></div>
+  <div class="logo"><i></i><div>ANI KÜRESİ<small>her anı gökyüzünde bir yıldız</small></div></div>
   <div class="stats">
     <div class="stat"><b id="sFilm">0</b><span>Film</span></div>
     <div class="stat"><b id="sSeries">0</b><span>Dizi</span></div>
@@ -200,6 +291,7 @@ body.authed .guest{display:none!important}
 </div>
 
 <footer class="bar">
+  <div id="coords"><b id="cAll">0</b> yıldız<span class="sep">✦</span>sağ açıklık <b id="cRa">00ˢ 00ᵈ</b><span class="sep">✦</span>sapma <b id="cDec">+00° 00′</b></div>
   <div class="spacer"></div>
   <div class="hint"><a class="tmdb" href="https://www.themoviedb.org/" target="_blank" rel="noopener" title="Bu site TMDB API'sini kullanır ama TMDB tarafından onaylanmamıştır">Afişler: TMDB</a><br>Sürükle — etrafına bak · Tekerlek — yaklaş<br>Bir anıya tıkla — aç</div>
 </footer>
@@ -849,6 +941,24 @@ async function fetchPoster(ids){
   } catch {}
 }
 checkLogin().catch(()=>{}).finally(load);
+// ---------- Gözlemevi: parıltılar, kayan yıldız, gök koordinatları ----------
+(() => {
+  const m = $('#motes');
+  for (let i = 0; i < 40; i++){ const b = document.createElement('b');
+    b.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${3+Math.random()*5}s;animation-delay:${-Math.random()*8}s`;
+    m.appendChild(b); }
+  const sh = document.createElement('i'); sh.className = 'shoot'; m.appendChild(sh);
+  const fire = () => { sh.style.left = (40 + Math.random()*55) + '%'; sh.style.top = (5 + Math.random()*35) + '%';
+    sh.classList.remove('go'); void sh.offsetWidth; sh.classList.add('go'); setTimeout(fire, 9000 + Math.random()*14000); };
+  setTimeout(fire, 4000);
+  const w = $('#world'), p2 = n => String(Math.floor(n)).padStart(2, '0');
+  setInterval(() => {
+    const t = w.style.transform, px = t.match(/rotateX\(([-\d.]+)deg\)/), py = t.match(/rotateY\(([-\d.]+)deg\)/);
+    if (py){ const h = ((((-py[1]) % 360) + 360) % 360) / 15; $('#cRa').textContent = `${p2(h)}ˢ ${p2((h % 1) * 60)}ᵈ`; }
+    if (px){ const v = -px[1], a = Math.abs(v); $('#cDec').textContent = `${v >= 0 ? '+' : '−'}${p2(a)}° ${p2((a % 1) * 60)}′`; }
+    $('#cAll').textContent = view.length.toLocaleString('tr');
+  }, 150);
+})();
 </script>
 </body>
 </html>
