@@ -5196,14 +5196,15 @@
    "type": "film",
    "source": "netflix",
    "nfTitle": "Açlık",
-   "title": "Açlık",
+   "title": "Hunger",
    "date": "2023-05-10",
    "firstDate": "2023-05-10",
    "rating": 0,
    "note": "",
    "image": "https://image.tmdb.org/t/p/w500/f6hOiYDDtHlUpZiWrJgTZD4q5EB.jpg",
-   "extra": "1973",
-   "tmdbId": "movie/12101"
+   "extra": "2023",
+   "tmdbId": "movie/12101",
+   "titleLocked": true
   },
   {
    "id": "d7813759-b345-4c1d-af94-b5abccaa0fae",
