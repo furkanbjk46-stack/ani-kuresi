@@ -433,18 +433,6 @@
    "image": ""
   },
   {
-   "id": "10df0ee4-63bf-4a78-a32d-78c377c35006",
-   "type": "game",
-   "source": "steam",
-   "appid": 335240,
-   "title": "Transformice",
-   "date": "2017-09-23",
-   "playtime": 0.6,
-   "rating": 0,
-   "note": "",
-   "image": ""
-  },
-  {
    "id": "92856a64-8f2a-4c2e-a134-0cb35b4c9375",
    "type": "game",
    "source": "steam",
