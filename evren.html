@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anı Küresi — Seyir Köprüsü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --ink:#f3ede2; --dim:#a39b8c; --faint:#5d574d;
+  --amber:#e8a33d; --amber2:#ffcf7a; --red:#d9483b;
+  --display:'Bebas Neue',Impact,sans-serif; --body:'Inter',system-ui,sans-serif; --serif:'Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+
+/* ---------- Anı küresi ---------- */
+#space{position:fixed;inset:0;z-index:0;overflow:hidden;user-select:none;cursor:grab;background:#000}
+#space.drag{cursor:grabbing}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scene{position:absolute;inset:0;perspective:500px;perspective-origin:50% 50%}
+#world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.t{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
+.t .tin{width:100%;height:100%;border-radius:5px;overflow:hidden;background:#151823;box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.t .tin img,.t .tin .ph{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.t .tin .ph{display:flex;align-items:flex-end;padding:4px;font-size:8px;font-weight:600;line-height:1.1}
+.t:hover{opacity:1!important}
+.t:hover .tin,.t.sel .tin{transform:scale(1.35);box-shadow:0 0 0 2px #fff,0 0 40px rgba(255,220,160,.45)}
+#glow{position:absolute;left:0;top:0;width:600px;height:600px;margin:-300px 0 0 -300px;pointer-events:none;will-change:transform;transform:translate(50vw,50vh);
+  background:radial-gradient(circle,rgba(255,236,205,.07),transparent 50%)}
+#space.drag .t{pointer-events:none}
+#light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 85% at 50% 50%,transparent 45%,rgba(3,4,8,.85))}
+#bigYear{position:fixed;left:3vw;top:100px;z-index:5;font-family:var(--display);font-size:clamp(80px,12vw,180px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);pointer-events:none;text-shadow:0 0 30px #000;transition:opacity .4s}
+#info{position:fixed;left:0;right:0;bottom:80px;z-index:5;text-align:center;pointer-events:none;text-shadow:0 2px 16px #000;padding:0 20px}
+#info.swap > *{animation:swap .45s cubic-bezier(.2,.8,.2,1) both}
+#info .kick{font-size:11px;letter-spacing:.45em;color:var(--amber);text-transform:uppercase}
+#info h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.4vw,60px);letter-spacing:.04em;line-height:1;margin-top:8px}
+#info .meta{margin-top:6px;font-family:var(--serif);font-style:italic;color:#d6cdbd;font-size:16px}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}}
+
+/* ---------- Üst ve alt çubuk ---------- */
+.bar{position:fixed;left:0;right:0;z-index:30;display:flex;align-items:center;gap:18px;padding:0 28px}
+header.bar{top:0;height:84px;background:linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.55) 70%,transparent)}
+footer.bar{bottom:0;height:64px;background:linear-gradient(transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.9))}
+.logo{font-family:var(--display);font-size:34px;letter-spacing:.12em;line-height:1;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);animation:rec 1.6s infinite}
+@keyframes rec{50%{opacity:.25}}
+.logo small{font-family:var(--body);font-size:10px;letter-spacing:.3em;color:var(--dim);display:block;margin-top:4px}
+.stats{display:flex;gap:22px;margin-left:12px}
+.stat b{font-family:var(--display);font-size:26px;font-weight:400;color:var(--amber2);display:block;line-height:1}
+.stat span{font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.spacer{flex:1}
+.pills{display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:3px}
+.pills button{padding:7px 16px;border-radius:99px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);transition:.25s}
+.pills button.on{background:var(--ink);color:#000}
+.search{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:8px 16px;width:180px;font-size:13px;outline:none;transition:.3s}
+.search:focus{width:240px;border-color:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.16);transition:.25s;white-space:nowrap;background:rgba(0,0,0,.25)}
+.btn:hover{border-color:var(--amber);color:var(--amber2)}
+.btn.primary{background:var(--amber);color:#140c00;border-color:var(--amber);font-weight:600}
+.btn.primary:hover{background:var(--amber2);color:#140c00}
+.btn svg{width:15px;height:15px}
+.hint a.tmdb{color:inherit;text-decoration:none;opacity:.8}.hint a.tmdb:hover{color:var(--amber2)}
+.hint{font-size:10px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;white-space:nowrap;text-align:right;line-height:1.7}
+
+/* ---------- Boş durum ---------- */
+#empty{position:fixed;inset:84px 0 72px;z-index:13;display:none;place-items:center;text-align:center;padding:20px}
+#empty.show{display:grid}
+#empty h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,8vw,96px);letter-spacing:.06em;line-height:.95}
+#empty p{font-family:var(--serif);font-style:italic;color:var(--dim);font-size:19px;margin:14px 0 28px}
+#empty .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Modallar ---------- */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.6);backdrop-filter:blur(10px)}
+.modal.show{display:flex;animation:fade .35s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:linear-gradient(#141317,#0d0c10);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:28px;position:relative;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(30px) scale(.97);opacity:0}}
+.sheet h3{font-family:var(--display);font-weight:400;font-size:38px;letter-spacing:.06em;margin-bottom:4px}
+.sheet .sub{color:var(--dim);font-size:13px;margin-bottom:22px;line-height:1.55}
+.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--dim);font-size:20px}
+.x:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+#dupWarn{display:none;margin-top:8px;padding:9px 12px;border-radius:8px;font-size:13px;line-height:1.45;color:#ffd49a;background:rgba(232,163,61,.1);border:1px solid rgba(232,163,61,.35)}
+#dupWarn.show{display:block}
+#dupWarn button{color:var(--amber2);text-decoration:underline;font-size:13px;margin-left:4px}
+label.f{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:16px 0 7px}
+.in{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px 13px;font-size:14px;outline:none;transition:.2s}
+.in:focus{border-color:var(--amber);background:rgba(255,255,255,.06)}
+textarea.in{min-height:80px;resize:vertical}
+.bulkLink{display:block;margin:-12px 0 18px;font-size:12px;color:var(--amber2);text-decoration:underline;text-underline-offset:3px}
+#bkText{min-height:180px;font-size:13px;line-height:1.6;font-family:ui-monospace,Consolas,monospace}
+#bkList{margin-top:12px;max-height:220px;overflow:auto;border:1px solid rgba(255,255,255,.08);border-radius:8px;font-size:12.5px}
+#bkList:empty{display:none}
+#bkList div{display:flex;gap:10px;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
+#bkList div:last-child{border-bottom:0}
+#bkList b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bkList span{color:var(--dim);white-space:nowrap}
+#bkList .dup{opacity:.45}#bkList .dup span{color:#ffb36b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:11px;border-radius:8px;border:1px solid rgba(255,255,255,.1);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.seg button.on{border-color:var(--amber);color:var(--amber2);background:rgba(232,163,61,.08)}
+.drop{display:flex;gap:14px;align-items:center}
+.drop .pv{flex:0 0 74px;height:110px;border-radius:6px;background:#1d1c21 center/cover;border:1px dashed rgba(255,255,255,.18);display:grid;place-items:center;font-size:10px;color:var(--faint);text-align:center}
+.drop .opts{flex:1;display:flex;flex-direction:column;gap:8px}
+.stars{display:flex;gap:4px}
+.stars button{font-size:26px;color:#3a3630;transition:.15s;line-height:1}
+.stars button.on{color:var(--amber2);text-shadow:0 0 12px rgba(232,163,61,.6)}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
+.btn.danger:hover{border-color:var(--red);color:#ff8a7e}
+.msg{font-size:13px;margin-top:12px;min-height:18px;color:var(--dim)}
+.msg.err{color:#ff8a7e}.msg.ok{color:#9be38f}
+ol.steps{font-size:13px;color:var(--dim);line-height:1.7;padding-left:18px;margin-bottom:6px}
+ol.steps a{color:var(--amber2)}
+ol.steps b{color:var(--ink);font-weight:500}
+
+/* Detay */
+#detail .sheet{width:min(940px,100%);padding:0;overflow:hidden;background:#09090b}
+.hero{position:relative;height:min(52vh,440px);overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.22) translate(-2%,-2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#09090b),linear-gradient(90deg,rgba(0,0,0,.7),transparent 60%)}
+.hero .inner{position:absolute;left:0;right:0;bottom:0;padding:30px 34px;z-index:2;display:flex;gap:26px;align-items:flex-end}
+.hero .poster{flex:0 0 140px;height:210px;border-radius:6px;background:#222 center/cover;box-shadow:0 20px 50px rgba(0,0,0,.7);animation:rise .8s .1s both cubic-bezier(.2,.8,.2,1)}
+.hero h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,5vw,64px);letter-spacing:.04em;line-height:.95;animation:rise .8s .2s both cubic-bezier(.2,.8,.2,1)}
+.hero .kick{font-size:11px;letter-spacing:.4em;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+.dbody{padding:6px 34px 30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:16px}
+.facts div span{display:block;font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-bottom:4px}
+.facts div b{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.06em}
+.note{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.6;color:#d8d0c2}
+.dact{display:flex;flex-direction:column;gap:8px}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:60;background:#18171b;border:1px solid rgba(232,163,61,.4);padding:12px 20px;border-radius:99px;font-size:13px;opacity:0;transition:.35s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:1220px){
+  .stats,.hint{display:none}
+  .search{width:130px}.search:focus{width:170px}
+}
+@media (max-width:700px){
+  header.bar{height:auto;min-height:84px;flex-wrap:wrap;padding:10px 16px;gap:10px}
+  .logo{font-size:24px}.logo small{display:none}
+  .search{display:none}
+  footer.bar{padding:0 16px;gap:10px}
+  .btn span{display:none}
+  #bigYear{top:130px}
+  .dbody{grid-template-columns:1fr;padding:6px 20px 24px}
+  .hero .inner{padding:20px}
+  .hero .poster{flex-basis:90px;height:135px}
+  .two{grid-template-columns:1fr}
+}
+body:not(.authed) .admin{display:none!important}
+body.authed .guest{display:none!important}
+.who{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:13px;margin-top:6px}
+.who img{width:34px;height:34px;border-radius:50%}
+
+/* =====================================================================
+   SEYİR KÖPRÜSÜ TEMASI
+   Uzak gelecekte, yıldızlara açılmış bir geminin köprüsündesin.
+   Neon ışıklar (Cyberpunk), umutlu uzay (Star Trek), sıradan şeylerin
+   arasına saklanmış büyü ve bir mürettebat.
+   ===================================================================== */
+:root{
+  --cy:#5ef2ff; --mg:#ff4fd8; --li:#b6ff5c; --vi:#9b7bff; --gold:#ffd27a;
+  --hud:'Chakra Petch','Bebas Neue',sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --display:var(--hud); --amber:var(--cy); --amber2:#b9f8ff; --red:var(--mg);
+}
+body{background:#02030a}
+/* uzay: gerçek yıldızların üstüne yavaşça akan neon bulutsu */
+#neb{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:screen;opacity:.55;filter:blur(30px)}
+#neb i{position:absolute;border-radius:50%;animation:nebDrift 60s ease-in-out infinite alternate}
+#neb i:nth-child(1){width:60vmax;height:40vmax;left:0;top:10%;background:radial-gradient(closest-side,rgba(255,79,216,.35),transparent)}
+#neb i:nth-child(2){width:70vmax;height:45vmax;right:-5%;top:35%;background:radial-gradient(closest-side,rgba(94,242,255,.28),transparent);animation-duration:80s;animation-delay:-30s}
+#neb i:nth-child(3){width:50vmax;height:50vmax;left:30%;bottom:-10%;background:radial-gradient(closest-side,rgba(155,123,255,.32),transparent);animation-duration:70s;animation-delay:-50s}
+@keyframes nebDrift{to{transform:translate(6vmax,-4vmax) scale(1.15) rotate(8deg)}}
+/* tarama çizgileri ve kenar kararması: bir ekranın arkasından bakıyorsun */
+#scan{position:fixed;inset:0;z-index:4;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),radial-gradient(90% 90% at 50% 50%,transparent 55%,rgba(2,3,10,.9))}
+#light{background:radial-gradient(85% 85% at 50% 50%,transparent 50%,rgba(2,3,10,.6))}
+#glow{background:radial-gradient(circle,rgba(94,242,255,.08),transparent 50%)}
+
+/* gizli büyü: kürenin önünde yavaşça yükselen altın ve mor kıvılcımlar */
+#motes{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#motes b{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px 2px rgba(255,210,122,.7);opacity:0;animation:mote linear infinite}
+#motes b:nth-child(3n){background:var(--vi);box-shadow:0 0 8px 2px rgba(155,123,255,.8)}
+@keyframes mote{10%{opacity:.9}80%{opacity:.6}to{transform:translate(var(--dx),-105vh);opacity:0}}
+
+/* nişangâh: geminin baktığı yer */
+#reticle{position:fixed;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;z-index:4;pointer-events:none;opacity:.5}
+#reticle svg{width:100%;height:100%;animation:spinR 40s linear infinite}
+@keyframes spinR{to{transform:rotate(360deg)}}
+
+/* kartlar: türüne göre renkli neon kenar */
+.t{--k:var(--cy)}
+.t.k-series{--k:var(--mg)} .t.k-game{--k:var(--li)}
+.t .tin{border-radius:3px;box-shadow:0 0 0 1px color-mix(in srgb,var(--k) 35%,transparent)}
+.t:hover .tin,.t.sel .tin{transform:scale(1.4);box-shadow:0 0 0 1.5px var(--k),0 0 22px color-mix(in srgb,var(--k) 70%,transparent),0 0 60px color-mix(in srgb,var(--k) 35%,transparent)}
+.t .tin::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--k) 55%,transparent) 48%,transparent 52%,transparent);background-size:100% 220%}
+.t .tin{position:relative}
+.t:hover .tin::after,.t.sel .tin::after{opacity:1;animation:sweep 1.6s linear infinite}
+@keyframes sweep{from{background-position:0 120%}to{background-position:0 -120%}}
+
+/* üst panel: geminin göstergeleri */
+header.bar{height:78px;background:linear-gradient(rgba(2,3,10,.92),rgba(2,3,10,.55) 75%,transparent);border-bottom:1px solid rgba(94,242,255,.18)}
+header.bar::after{content:'';position:absolute;left:28px;right:28px;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--cy),transparent 25%,transparent 75%,var(--mg));opacity:.8}
+.logo{font-family:var(--hud);font-weight:700;font-size:26px;letter-spacing:.22em;color:#e9fdff;text-shadow:0 0 12px rgba(94,242,255,.8),0 0 2px #fff;animation:flick 7s infinite}
+.logo i{border-radius:2px;width:10px;height:10px;transform:rotate(45deg);background:var(--mg);box-shadow:0 0 12px var(--mg)}
+.logo small{font-family:var(--mono);font-size:9px;letter-spacing:.28em;color:rgba(94,242,255,.7);text-shadow:none}
+@keyframes flick{0%,96%,100%{opacity:1}96.5%{opacity:.4}97%{opacity:1}97.6%{opacity:.6}}
+.stat b{font-family:var(--mono);font-size:20px;color:var(--cy);text-shadow:0 0 10px rgba(94,242,255,.6)}
+.stat:nth-child(2) b{color:var(--mg);text-shadow:0 0 10px rgba(255,79,216,.6)}
+.stat:nth-child(3) b,.stat:nth-child(4) b{color:var(--li);text-shadow:0 0 10px rgba(182,255,92,.5)}
+.stat span{font-family:var(--mono);font-size:8.5px;letter-spacing:.25em;color:rgba(233,253,255,.45)}
+.pills{border-radius:2px;background:rgba(94,242,255,.04);border-color:rgba(94,242,255,.25);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.pills button{font-family:var(--hud);font-weight:600;border-radius:0;letter-spacing:.18em;font-size:11px;color:rgba(233,253,255,.55)}
+.pills button.on{background:rgba(94,242,255,.16);color:#e9fdff;box-shadow:inset 0 -2px var(--cy)}
+.pills button[data-f=series].on{background:rgba(255,79,216,.16);box-shadow:inset 0 -2px var(--mg)}
+.pills button[data-f=game].on{background:rgba(182,255,92,.14);box-shadow:inset 0 -2px var(--li)}
+.search,.btn{border-radius:2px;font-family:var(--hud);border-color:rgba(94,242,255,.25);background:rgba(2,3,10,.4)}
+.search{font-family:var(--mono);font-size:12px}
+.btn{letter-spacing:.18em;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn:hover{border-color:var(--cy);color:#e9fdff;box-shadow:0 0 16px rgba(94,242,255,.35)}
+.btn.primary{background:var(--cy);border-color:var(--cy);color:#001014;box-shadow:0 0 18px rgba(94,242,255,.5)}
+.btn.primary:hover{background:#b9f8ff;color:#001014}
+
+/* büyük yıl → sektör göstergesi */
+#bigYear{font-family:var(--mono);font-weight:600;font-size:clamp(40px,6vw,86px);letter-spacing:.08em;-webkit-text-stroke:1px rgba(94,242,255,.35);top:104px;text-shadow:0 0 24px rgba(94,242,255,.25)}
+#bigYear::before{content:'SEKTÖR';display:block;font-size:10px;letter-spacing:.5em;-webkit-text-stroke:0;color:rgba(94,242,255,.6);margin-bottom:8px}
+#bigYear:empty::before{content:none}
+
+/* seçilen kayıt: holografik okuma paneli */
+#info{bottom:86px}
+#info:not(:empty){left:50%;right:auto;transform:translateX(-50%);padding:14px 34px 16px;min-width:min(560px,92vw);
+  background:linear-gradient(rgba(2,10,16,.55),rgba(2,10,16,.75));border:1px solid rgba(94,242,255,.3);backdrop-filter:blur(6px);
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%,0 16px)}
+#info .kick{font-family:var(--mono);font-size:10px;letter-spacing:.35em;color:var(--cy)}
+#info .kick::before{content:'◢ KAYIT // '}
+#info h1{font-family:var(--hud);font-weight:700;letter-spacing:.06em;font-size:clamp(26px,3.4vw,46px);text-shadow:0 0 18px rgba(94,242,255,.45)}
+#info .meta{font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.12em;color:rgba(233,253,255,.6)}
+
+/* alt panel: seyir verileri */
+footer.bar{height:58px;border-top:1px solid rgba(94,242,255,.12);background:linear-gradient(transparent,rgba(2,3,10,.85) 40%)}
+#telem{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(94,242,255,.65);white-space:nowrap}
+#telem b{color:#e9fdff;font-weight:400}
+#telem .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--li);box-shadow:0 0 8px var(--li);margin-right:8px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.hint{font-family:var(--mono);font-size:9px;color:rgba(233,253,255,.35)}
+
+/* pencereler: köşeleri kesik, neon çerçeveli paneller */
+.sheet{border-radius:0;background:linear-gradient(rgba(6,14,22,.97),rgba(3,6,12,.98));border:1px solid rgba(94,242,255,.28);
+  clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);box-shadow:0 0 60px rgba(94,242,255,.08)}
+.sheet h3,.hero h2{font-family:var(--hud);font-weight:700;letter-spacing:.08em;text-shadow:0 0 16px rgba(94,242,255,.4)}
+.hero .kick{font-family:var(--mono);color:var(--cy)}
+.facts div span{font-family:var(--mono)}
+.facts div b{font-family:var(--hud);font-weight:600;color:#e9fdff}
+.in{border-radius:2px;border-color:rgba(94,242,255,.2)}
+.in:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(94,242,255,.12)}
+label.f{font-family:var(--mono);color:rgba(94,242,255,.65)}
+.seg button{border-radius:2px;font-family:var(--hud)}
+.seg button.on{border-color:var(--cy);color:#e9fdff;background:rgba(94,242,255,.1)}
+.note{font-family:var(--body)!important}
+</style>
+</head>
+<body>
+
+<div id="space">
+  <canvas id="sky"></canvas>
+  <div id="scene"><div id="world"></div></div>
+  <div id="neb"><i></i><i></i><i></i></div>
+  <div id="glow"></div><div id="light"></div>
+</div>
+<div id="motes"></div>
+<div id="scan"></div>
+<div id="reticle"><svg viewBox="0 0 100 100" fill="none" stroke="#5ef2ff" stroke-width=".6"><circle cx="50" cy="50" r="46" stroke-dasharray="2 5"/><circle cx="50" cy="50" r="30" stroke-opacity=".5"/><path d="M50 0v12M50 88v12M0 50h12M88 50h12" stroke-width="1"/><path d="M50 4a46 46 0 0 1 32 13" stroke="#ff4fd8" stroke-width="1.4"/></svg></div>
+<div id="bigYear"></div>
+<section id="info"></section>
+
+<header class="bar">
+  <div class="logo"><i></i><div>ANI KÜRESİ<small>SEYİR GÜNLÜĞÜ · İZLEDİKLERİM · OYNADIKLARIM</small></div></div>
+  <div class="stats">
+    <div class="stat"><b id="sFilm">0</b><span>Film</span></div>
+    <div class="stat"><b id="sSeries">0</b><span>Dizi</span></div>
+    <div class="stat"><b id="sGame">0</b><span>Oyun</span></div>
+    <div class="stat"><b id="sHours">0</b><span>Saat oyun</span></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="pills" id="filter">
+    <button data-f="all" class="on">Tümü</button><button data-f="film">Filmler</button><button data-f="series">Diziler</button><button data-f="game">Oyunlar</button>
+  </div>
+  <input class="search" id="search" placeholder="Ara…">
+  <button class="btn" id="loginBtn" title="Giriş"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="guest">Giriş</span></button>
+  <button class="btn admin" id="steamBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span>Steam</span></button>
+  <button class="btn primary admin" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><span>Ekle</span></button>
+</header>
+
+<div id="empty">
+  <div>
+    <h2>Küre Boş</h2>
+    <p>İzlediğin ilk filmi ekle ya da Steam kütüphaneni bağla.</p>
+    <div class="row admin">
+      <button class="btn primary" data-open="add">+ Film ekle</button>
+      <button class="btn" data-open="steam">Steam'i bağla</button>
+    </div>
+  </div>
+</div>
+
+<footer class="bar">
+  <div id="telem"><span class="dot"></span>SİNYAL AÇIK · <b id="tAll">0</b> ANI · YÖN <b id="tYaw">000.0°</b> · EĞİM <b id="tPitch">+00.0°</b></div>
+  <div class="spacer"></div>
+  <div class="hint"><a class="tmdb" href="https://www.themoviedb.org/" target="_blank" rel="noopener" title="Bu site TMDB API'sini kullanır ama TMDB tarafından onaylanmamıştır">Afişler: TMDB</a><br>Sürükle — etrafına bak · Tekerlek — yaklaş<br>Bir anıya tıkla — aç</div>
+</footer>
+
+<!-- Ekle / düzenle -->
+<div class="modal" id="edit"><form class="sheet" id="editForm" autocomplete="off">
+  <button type="button" class="x" data-close>×</button>
+  <h3 id="editTitle">Anı ekle</h3>
+  <p class="sub">Tarih, anının küredeki yerini belirler: yeniler göz hizasında, eskiler yukarıda ve aşağıda.</p>
+  <a href="#" class="bulkLink" id="toBulk">Çok sayıda mı ekleyeceksin? Toplu ekle →</a>
+  <div class="seg" id="typeSeg"><button type="button" data-t="film" class="on">🎬 Film</button><button type="button" data-t="series">📺 Dizi</button><button type="button" data-t="game">🎮 Oyun</button></div>
+  <label class="f">Ad</label><input class="in" name="title" required placeholder="ör. Yıldızlararası">
+  <div id="dupWarn"></div>
+  <div class="two">
+    <div><label class="f" id="dateLbl">İzlediğim tarih</label><input class="in" type="date" name="date"></div>
+    <div><label class="f" id="extraLbl">Yapım yılı</label><input class="in" name="extra" placeholder="ör. 2014"></div>
+  </div>
+  <div id="epRow" hidden><label class="f">İzlenen bölüm</label><input class="in" type="number" min="0" step="1" name="episodes" placeholder="ör. 8"></div>
+  <label class="f">Afiş</label>
+  <div class="drop">
+    <div class="pv" id="pv">Afiş yok</div>
+    <div class="opts">
+      <input class="in" name="image" placeholder="Resim bağlantısı yapıştır…">
+      <button type="button" class="btn" id="pickFile" style="justify-content:center">Bilgisayardan seç</button>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+  </div>
+  <label class="f">Puanım</label>
+  <div class="stars" id="stars"></div>
+  <label class="f">Not</label><textarea class="in" name="note" placeholder="Aklında kalan sahne, kiminle izlediğin…"></textarea>
+  <div class="msg" id="editMsg"></div>
+  <div class="actions"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn primary">Kaydet</button></div>
+</form></div>
+
+<!-- Toplu ekle -->
+<div class="modal" id="bulk"><form class="sheet" id="bulkForm" autocomplete="off">
+  <button type="button" class="x" data-close>×</button>
+  <h3>Toplu ekle</h3>
+  <p class="sub">Her satıra bir tane yaz. İstersen virgülden sonra ne zaman izlediğini ekle: yıl (<b>2019</b>), ay (<b>2019-05</b>) ya da gün (<b>12.05.2019</b>). Tarih yazmadıkların aşağıdaki tarihe konur. Afişler ve yapım yılları TMDB'den kendiliğinden gelir; arşivde zaten olanlar atlanır.</p>
+  <div class="seg" id="bkType"><button type="button" data-t="film" class="on">🎬 Film</button><button type="button" data-t="series">📺 Dizi</button></div>
+  <label class="f">Liste</label>
+  <textarea class="in" id="bkText" placeholder="Yıldızlararası, 2019&#10;Başlangıç, 2018-07&#10;Esaretin Bedeli&#10;Matrix, 03.04.2015"></textarea>
+  <label class="f">Tarih yazılmayanlar için</label>
+  <input class="in" type="date" id="bkDate">
+  <div id="bkList"></div>
+  <div class="msg" id="bkMsg"></div>
+  <div class="actions"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn primary" id="bkGo">Ekle</button></div>
+</form></div>
+
+<!-- Steam -->
+<div class="modal" id="steam"><div class="sheet">
+  <button class="x" data-close>×</button>
+  <h3>Steam kütüphanesi</h3>
+  <p class="sub">Oyunların her gün kendiliğinden GitHub tarafından çekilir ve son oynadığın tarihe göre küreye yerleşir. Oynama süreleri güncellenir; verdiğin puan ve notlar korunur.</p>
+  <p class="sub" style="margin-bottom:8px"><b style="color:var(--ink)">Bir kerelik kurulum:</b></p>
+  <ol class="steps">
+    <li><a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener">steamcommunity.com/dev/apikey</a> adresinden bir <b>Web API anahtarı</b> al (alan adı: <b id="stDomain">github.io</b>).</li>
+    <li>Steam'de <b>Profil → Gizlilik Ayarları → Oyun ayrıntıları</b>: <b>Herkese Açık</b>.</li>
+    <li><a id="stSecrets" target="_blank" rel="noopener">GitHub deposu → Secrets</a> sayfasında iki sır ekle: <b>STEAM_KEY</b> (anahtar) ve <b>STEAM_PROFILE</b> (profil linkin ya da kullanıcı adın).</li>
+  </ol>
+  <div class="msg" id="stLast"></div>
+  <div class="msg" id="stMsg"></div>
+  <div class="actions"><button class="btn" data-close>Kapat</button><button class="btn primary" id="stSync">Şimdi çek</button></div>
+</div></div>
+
+<!-- Giriş -->
+<div class="modal" id="login"><form class="sheet" id="loginForm" autocomplete="off">
+  <button type="button" class="x" data-close>×</button>
+  <h3 class="guest">Giriş</h3><h3 class="admin">Hesap</h3>
+  <div class="guest">
+    <p class="sub">Küreyi herkes gezebilir; film eklemek, düzenlemek ve silmek için GitHub anahtarınla giriş yap. Anahtar sadece bu tarayıcıda saklanır.</p>
+    <ol class="steps">
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a> sayfasını aç.</li>
+      <li><b>Repository access</b>: Only select repositories → <b id="lgRepo">ani-kuresi</b>.</li>
+      <li><b>Permissions</b>: <b>Contents</b> → Read and write, <b>Actions</b> → Read and write.</li>
+      <li>Oluşan anahtarı aşağıya yapıştır.</li>
+    </ol>
+    <label class="f" lang="en">GitHub anahtarı</label>
+    <input class="in" id="lgToken" type="password" placeholder="github_pat_…">
+  </div>
+  <div class="admin"><div class="who" id="lgWho"></div></div>
+  <div class="msg" id="lgMsg"></div>
+  <div class="actions">
+    <button type="button" class="btn" data-close>Kapat</button>
+    <button type="button" class="btn danger admin" id="lgOut">Çıkış yap</button>
+    <button class="btn primary guest">Giriş yap</button>
+  </div>
+</form></div>
+
+<!-- Detay -->
+<div class="modal" id="detail"><div class="sheet">
+  <button class="x" data-close style="z-index:3">×</button>
+  <div class="hero"><div class="bgimg" id="dBg"></div>
+    <div class="inner"><div class="poster" id="dPoster"></div><div><div class="kick" id="dKick"></div><h2 id="dTitle"></h2></div></div>
+  </div>
+  <div class="dbody">
+    <div><div class="facts" id="dFacts"></div><div class="note" id="dNote"></div></div>
+    <div class="dact admin"><button class="btn" id="dEdit">Düzenle</button><button class="btn danger" id="dDel">Sil</button></div>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const AYLAR_UZUN = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = d => { if (!d) return 'Tarihsiz'; const [y,m,g] = d.split('-'); return `${+g} ${AYLAR_UZUN[+m-1]} ${y}`; };
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const STEAM = 'https://cdn.cloudflare.steamstatic.com/steam/apps/';
+const posterSrcs = it => it.image ? [it.image] : it.appid ? [`${STEAM}${it.appid}/library_600x900.jpg`, `${STEAM}${it.appid}/header.jpg`] : [];
+const heroSrcs = it => it.appid && !it.image ? [`${STEAM}${it.appid}/library_hero.jpg`, ...posterSrcs(it)] : posterSrcs(it);
+const hue = s => [...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360, 7);
+
+let items = [], view = [], filter = 'all', query = '';
+
+/* ---------- GitHub: veri deposu ---------- */
+// Site <kullanıcı>.github.io/<depo> adresinde çalışır; yerelde aşağıdaki varsayılanlar kullanılır.
+const CFG = (()=>{ const h = location.hostname;
+  if (h.endsWith('.github.io')) return { owner: h.split('.')[0], repo: location.pathname.split('/').filter(Boolean)[0] || h };
+  return { owner: 'furkanbjk46-stack', repo: 'ani-kuresi' }; })();
+const API = `https://api.github.com/repos/${CFG.owner}/${CFG.repo}`;
+const RAW = `https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/main/`;
+const ls = { get:k=>{ try{ return localStorage.getItem(k)||''; }catch{ return ''; } }, set:(k,v)=>{ try{ v?localStorage.setItem(k,v):localStorage.removeItem(k); }catch{} } };
+let token = ls.get('sr_token');
+const gh = (path, opt={}) => fetch(API+path, { cache:'no-store', ...opt, headers:{ Authorization:`Bearer ${token}`, Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', ...(opt.headers||{}) } });
+const toB64 = bytes => { let s=''; for (let i=0;i<bytes.length;i+=0x8000) s+=String.fromCharCode(...bytes.subarray(i,i+0x8000)); return btoa(s); };
+const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,'')), c=>c.charCodeAt(0)));
+
+async function fetchRemote(){ // en güncel veri + sürüm (sha)
+  const r = await gh('/contents/veri.json?ref=main');
+  if (r.status === 404) return { items:[], sha:null };
+  if (!r.ok) throw new Error(`GitHub ${r.status}`);
+  const j = await r.json(); let content = j.content;
+  if (!content) content = (await (await gh('/git/blobs/'+j.sha)).json()).content; // 1 MB üstü dosyalar
+  return { items: JSON.parse(fromB64(content)).items || [], sha: j.sha };
+}
+// Değişikliği her zaman depodaki en güncel verinin üstüne uygular (Steam botu araya girse bile kayıp olmaz)
+async function mutate(fn, message){
+  for (let attempt = 0; attempt < 3; attempt++){
+    const { items:latest, sha } = await fetchRemote();
+    fn(latest);
+    const body = { message, branch:'main', content: toB64(new TextEncoder().encode(JSON.stringify({ items:latest }, null, 1))) };
+    if (sha) body.sha = sha;
+    const r = await gh('/contents/veri.json', { method:'PUT', body:JSON.stringify(body) });
+    if (r.ok){ items = latest; rebuild(); return; }
+    if (r.status === 401) { logout(); throw new Error('Oturum geçersiz, tekrar giriş yap'); }
+    if (r.status === 403) throw new Error('Anahtarın bu depoya yazma izni yok (Contents: Read and write)');
+    if (r.status !== 409 && r.status !== 422) throw new Error(`Kaydedilemedi (GitHub ${r.status})`);
+  }
+  throw new Error('Kaydedilemedi, tekrar dene');
+}
+async function load(){
+  try {
+    if (token) items = (await fetchRemote()).items;
+    else throw 0;
+  } catch {
+    try {
+      const url = location.hostname.endsWith('.github.io') ? RAW+'veri.json' : 'veri.json';
+      items = (await (await fetch(url+'?'+Date.now(), { cache:'no-store' })).json()).items || [];
+    } catch { items = []; toast('Veri yüklenemedi'); }
+  }
+  rebuild();
+}
+
+/* ---------- Giriş ---------- */
+async function checkLogin(){
+  if (!token) return document.body.classList.remove('authed');
+  try {
+    const [ru, rr] = await Promise.all([fetch('https://api.github.com/user',{headers:{Authorization:`Bearer ${token}`}}), gh('')]);
+    if (!ru.ok || !rr.ok) throw new Error(ru.status===401 ? 'Anahtar geçersiz' : 'Depoya erişilemiyor (token bu depoyu kapsamalı)');
+    const u = await ru.json(), repo = await rr.json();
+    if (repo.permissions && !repo.permissions.push) throw new Error('Bu hesabın depoya yazma izni yok');
+    $('#lgWho').innerHTML = `<img src="${esc(u.avatar_url)}" alt=""><div><b>${esc(u.login)}</b><br><span style="color:var(--dim)">${esc(CFG.owner)}/${esc(CFG.repo)} deposuna yazabilirsin</span></div>`;
+    document.body.classList.add('authed'); return true;
+  } catch(e){ token=''; ls.set('sr_token',''); document.body.classList.remove('authed'); throw e; }
+}
+function logout(){ token=''; ls.set('sr_token',''); document.body.classList.remove('authed'); }
+$('#lgRepo').textContent = CFG.repo;
+$('#loginBtn').onclick = () => { $('#lgMsg').textContent=''; $('#lgMsg').className='msg'; open('login'); setTimeout(()=>$('#lgToken').focus(),50); };
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); const msg=$('#lgMsg'); msg.className='msg'; msg.textContent='Kontrol ediliyor…';
+  token = $('#lgToken').value.trim(); ls.set('sr_token', token);
+  try { await checkLogin(); $('#lgToken').value=''; msg.className='msg ok'; msg.textContent='Giriş yapıldı.'; await load(); setTimeout(()=>close(msg),700); }
+  catch(err){ msg.className='msg err'; msg.textContent=err.message; }
+});
+$('#lgOut').onclick = () => { logout(); close($('#lgOut')); toast('Çıkış yapıldı'); };
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2600); }
+
+/* ---------- Görsel yükleme (yedekli) ---------- */
+function firstOk(srcs){ // ilk açılabilen resmi bulur
+  return new Promise(res=>{ let i=0; const next=()=>{ if(i>=srcs.length) return res(null); const im=new Image(); const s=srcs[i++]; im.onload=()=>res(s); im.onerror=next; im.src=s; }; next(); });
+}
+const KIND = { film:'Film', series:'Dizi', game:'Oyun' }, SRC = { steam:'Steam', netflix:'Netflix' };
+const phHTML = t => `<div class="ph" style="background:linear-gradient(160deg,hsl(${hue(t)} 45% 28%),hsl(${(hue(t)+40)%360} 50% 10%))">${esc(t)}</div>`;
+const small = u => u.replace('/t/p/w500/', '/t/p/w185/');
+function imgHTML(it){
+  const s = posterSrcs(it).map(small);
+  if (!s.length) return phHTML(it.title);
+  return `<img decoding="async" draggable="false" src="${esc(s[0])}" data-alt="${esc(s.slice(1).join('|'))}" data-t="${esc(it.title)}" onerror="imgFail(this)" alt="">`;
+}
+window.imgFail = img => {
+  const alt = (img.dataset.alt||'').split('|').filter(Boolean);
+  if (alt.length){ img.dataset.alt = alt.slice(1).join('|'); img.src = alt[0]; return; }
+  img.outerHTML = phHTML(img.dataset.t || '');
+};
+
+/* ---------- Gerçekçi uzay gökyüzü (Anı küresi arka fonu) ---------- */
+// Sonsuz uzaklıkta bir gökküre: keskin yıldızlar ve soluk Samanyolu.
+// Kürenin dönüşüyle birebir aynı açıyla çizilir.
+const makeSky = canvas => {
+  const g = canvas.getContext('2d');
+  let seed = 20261201; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const onSphere = () => { const z = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - z * z); return [r * Math.cos(a), r * Math.sin(a), z]; };
+  const norm = v => { const l = Math.hypot(...v); return v.map(c => c / l); };
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  // çoğunlukla beyaz, hafif soğuk ya da sıcak tonlu yıldızlar
+  const COLS = [[214,224,255,.18],[240,244,255,.4],[255,250,242,.3],[255,232,205,.12]];
+  const pickCol = () => { let r = rnd(); for (const c of COLS){ if ((r -= c[3]) <= 0) return c; } return COLS[1]; };
+  const stars = [];
+  const add = (d, r, a, c) => stars.push({ x: d[0], y: d[1], z: d[2], r, s: `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})` });
+  for (let i = 0; i < 2300; i++){ const c = pickCol(); add(onSphere(), .35 + Math.pow(rnd(), 9) * 1.4, .2 + Math.pow(rnd(), 1.6) * .8, c); }
+  // Samanyolu: eğik büyük çember boyunca soluk yıldız tozu
+  const N = norm([.35, .86, .37]), U = norm(cross(N, [0, 0, 1])), V = cross(N, U);
+  const band = (t, w) => norm(U.map((u, i) => u * Math.cos(t) + V[i] * Math.sin(t) + N[i] * w));
+  const cw = t => .5 + .5 * Math.cos(t - 1.2);
+  for (let i = 0; i < 3600; i++){
+    const t = rnd() * Math.PI * 2; if (rnd() > .35 + .65 * cw(t)) { i--; continue; }
+    add(band(t, gauss() * (.05 + .04 * cw(t))), .3 + rnd() * .4, .08 + rnd() * .3, pickCol());
+  }
+  stars.sort((a, b) => a.r - b.r);
+  const bright = Array.from({ length: 30 }, () => { const d = onSphere(); return { x: d[0], y: d[1], z: d[2], r: 1.2 + rnd() * 1.4, c: pickCol() }; });
+  const glow = (r, gC, b, mid = .35) => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+    const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, `rgba(${r},${gC},${b},1)`); gr.addColorStop(mid, `rgba(${r},${gC},${b},.3)`); gr.addColorStop(1, `rgba(${r},${gC},${b},0)`);
+    x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return c; };
+  const SP = { band: glow(225, 228, 240), star: glow(255, 255, 255, .2) };
+  const clouds = [];
+  for (let i = 0; i < 70; i++){ const t = rnd() * Math.PI * 2; if (rnd() > cw(t)) { i--; continue; } const d = band(t, gauss() * .04);
+    clouds.push({ x: d[0], y: d[1], z: d[2], size: .1 + rnd() * .18 * (.5 + cw(t)), a: .012 + .022 * cw(t) * rnd() }); }
+
+
+  let W = 0, H = 0, dpr = 1;
+  function resize(){ dpr = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; canvas.width = W * dpr; canvas.height = H * dpr; }
+  function draw(yaw, pitch, P){
+    if (canvas.width !== Math.round(innerWidth * Math.min(1.5, devicePixelRatio || 1))) resize();
+    const RAD = Math.PI / 180, cy = Math.cos(yaw * RAD), sy = Math.sin(yaw * RAD), cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD);
+    const cx = W / 2, cyy = H / 2;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    const proj = (ox, oy, oz) => {                                     // CSS ile aynı dönüş: rotateX(pitch) rotateY(yaw)
+      const x1 = ox * cy + oz * sy, z1 = -ox * sy + oz * cy, y2 = oy * cp - z1 * sp, z2 = oy * sp + z1 * cp;
+      if (z2 > -.05) return null; const k = P / -z2; return [cx + x1 * k, cyy + y2 * k, k];
+    };
+    g.globalCompositeOperation = 'lighter';
+    for (const c of clouds){ const p = proj(c.x, c.y, c.z); if (!p) continue; const s = c.size * p[2] * 2;
+      if (p[0] < -s || p[0] > W + s || p[1] < -s || p[1] > H + s) continue; g.globalAlpha = c.a; g.drawImage(SP.band, p[0] - s, p[1] - s, s * 2, s * 2); }
+    g.globalAlpha = 1;
+    for (const st of stars){ const p = proj(st.x, st.y, st.z); if (!p || p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H) continue;
+      g.fillStyle = st.s; const r = st.r; if (r < 1) g.fillRect(p[0], p[1], r * 1.5, r * 1.5); else { g.beginPath(); g.arc(p[0], p[1], r, 0, 6.3); g.fill(); } }
+    for (const b of bright){ const p = proj(b.x, b.y, b.z); if (!p || p[0] < -20 || p[0] > W + 20 || p[1] < -20 || p[1] > H + 20) continue;
+      g.globalAlpha = .28; g.drawImage(SP.star, p[0] - b.r * 6, p[1] - b.r * 6, b.r * 12, b.r * 12);
+      g.globalAlpha = 1; g.fillStyle = `rgb(${b.c[0]},${b.c[1]},${b.c[2]})`; g.beginPath(); g.arc(p[0], p[1], b.r * .7, 0, 6.3); g.fill(); }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  }
+  return { draw, resize };
+};
+
+/* ---------- Anı küresi ---------- */
+// Sen kürenin tam ortasındasın; her kutu bir film ya da oyun. En yeniler göz hizasında, eskiler yukarıda ve aşağıda.
+const Sphere = (() => {
+  const root = $('#space'), glow = $('#glow'), scene = $('#scene'), world = $('#world'), RAD = Math.PI / 180;
+  const sky = makeSky($('#sky'));
+  let tiles = [], spin = 2.2, mx = -1, my = -1, hovTimer = 0, yaw = 0, pitch = 0, vy = 0, vp = 0, P = 500, Pt = 500, R = 900, last = performance.now(), drag = null, fly = null, hov = null, shown = undefined, paused = false, opened = false;
+  const SX = -1, SY = 1;                                          // sürükleme yönü (imleçle birlikte)
+  const modalOpen = () => !!$('.modal.show');
+  function build(list){
+    world.textContent = ''; tiles = []; hov = null;
+    const n = list.length; if (!n) return;
+    const W = 62, H = 93, G = 24;
+    // Küre, kayıtlar ufkun ±58° bandını dolduracak büyüklükte kurulur: az kayıtta küçülüp etrafını sarar, çoğaldıkça büyür
+    R = Math.max(380, Math.sqrt(n * (W + G) * (H + G) / (4 * Math.PI * .85)));
+    const latStep = (H + G) / R / RAD, rows = [];
+    for (let lat = 0; lat <= 78; lat += latStep){ rows.push(lat); if (lat) rows.push(-lat); }
+    rows.sort((a, b) => Math.abs(a) - Math.abs(b) || a - b);
+    let k = 0; const frag = document.createDocumentFragment();
+    for (const lat of rows){
+      if (k >= n) break;
+      const cnt = Math.floor(2 * Math.PI * R * Math.cos(lat * RAD) / (W + G)), off = (k * 7) % 360;
+      for (let i = 0; i < cnt && k < n; i++){
+        const lon = off + i * 360 / cnt, it = list[k++];
+        const el = document.createElement('div'); el.className = 't k-' + it.type; el.dataset.id = it.id;
+        el.style.cssText = `width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px;transform:rotateY(${lon.toFixed(2)}deg) rotateX(${lat.toFixed(2)}deg) translateZ(${-R}px);opacity:${(.55 + ((k * 37) % 45) / 100).toFixed(2)}`;
+        el.innerHTML = `<div class="tin">${imgHTML(it)}</div>`;
+        const ca = Math.cos(lat * RAD);
+        tiles.push({ el, it, lat, lon, x: -ca * Math.sin(lon * RAD), y: Math.sin(lat * RAD), z: -ca * Math.cos(lon * RAD), vis: true });
+        frag.appendChild(el);
+      }
+    }
+    world.appendChild(frag);
+  }
+  function flyTo(t, openIt){
+    let ty = -t.lon; ty += 360 * Math.round((yaw - ty) / 360);    // en kısa yoldan dön
+    fly = { yaw: ty, pitch: clamp(-t.lat, -70, 70), t, open: openIt };
+    $$('.t.sel').forEach(e => e.classList.remove('sel')); t.el.classList.add('sel');
+    Pt = openIt ? 1300 : 900;
+  }
+  function info(it){
+    if (it === shown) return; shown = it;
+    const el = $('#info');
+    if (!it){ el.innerHTML = ''; return; }
+    const bits = [fmtDate(it.date)];
+    if (it.type==='game' && it.playtime) bits.push(`${it.playtime.toLocaleString('tr')} saat`);
+    if (it.type==='series' && it.episodes) bits.push(`${it.episodes} bölüm`);
+    if (it.type!=='game' && it.extra) bits.push(it.extra);
+    if (it.rating) bits.push('★'.repeat(it.rating));
+    el.innerHTML = `<div class="kick">${KIND[it.type]||'Film'}</div><h1>${esc(it.title)}</h1><div class="meta">${esc(bits.join('  ·  '))}</div>`;
+    el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+    const y = it.date ? it.date.slice(0, 4) : '';
+    $('#bigYear').textContent = y;
+  }
+  root.addEventListener('wheel', e => { e.preventDefault(); Pt = clamp(Pt - e.deltaY * .9, 380, 1500); }, { passive:false });
+  root.addEventListener('pointerdown', e => {
+    drag = { x:e.clientX, y:e.clientY, lx:e.clientX, ly:e.clientY, t:performance.now(), moved:0, tile:e.target.closest('.t') }; fly = null; vy = vp = 0; hov = null; root.classList.add('drag');
+  });
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;                               // ışık bir sonraki karede taşınır (tüm kartların stili yeniden hesaplanmasın)
+    if (!drag) return;
+    const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly, now = performance.now(), dt = Math.max(.008, (now - drag.t) / 1000);
+    drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y));
+    // tuttuğun nokta imlecin altında kalır: piksel başına dönüş açısı = 1/P radyan
+    const k = 57.3 / P;
+    yaw += SX * dx * k; pitch = clamp(pitch + SY * dy * k, -70, 70);
+    // bırakınca savrulma: son hareketin hızı, yumuşatılarak
+    vy = clamp(vy * .5 + (SX * dx * k / dt) * .5, -150, 150); vp = clamp(vp * .5 + (SY * dy * k / dt) * .5, -150, 150);
+    drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now;
+  });
+  addEventListener('pointerup', () => {
+    if (!drag) return; const d = drag; drag = null; root.classList.remove('drag');
+    if (performance.now() - d.t > 90) vy = vp = 0;                // durup bıraktıysan savrulmasın
+    if (d.moved < 6 && d.tile){ vy = vp = 0; const t = tiles.find(t => t.el === d.tile); if (t) flyTo(t, true); }
+  });
+  // kartlar arasındaki boşluğa geçince bilgi hemen silinmesin (gidip gelme olmasın)
+  world.addEventListener('mouseover', e => { const t = e.target.closest('.t'); if (!t || drag) return; clearTimeout(hovTimer); hov = tiles.find(x => x.el === t) || null; });
+  world.addEventListener('mouseout', e => { if (e.relatedTarget?.closest?.('.t')) return; clearTimeout(hovTimer); hovTimer = setTimeout(() => hov = null, 350); });
+
+  function frame(t){
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    const mo = modalOpen();
+    if (opened && !mo){ opened = false; Pt = 500; $$('.t.sel').forEach(e => e.classList.remove('sel')); }
+    if (fly){
+      const k = Math.min(1, dt * 3.2); yaw += (fly.yaw - yaw) * k; pitch += (fly.pitch - pitch) * k;
+      if (Math.abs(fly.yaw - yaw) < .15 && Math.abs(fly.pitch - pitch) < .15 && Math.abs(Pt - P) < 20){
+        const f = fly; fly = null;
+        if (f.open){ opened = true; openDetail(f.t.it.id); } else setTimeout(() => { if (!fly && !opened){ Pt = 500; f.t.el.classList.remove('sel'); } }, 1600);
+      }
+    } else if (!drag){
+      // kendiliğinden dönüş kart üstünde birden durmaz, yumuşakça yavaşlar
+      spin += ((paused || mo || hov ? 0 : 2.2) - spin) * Math.min(1, dt * 2.5);
+      yaw += (vy + spin) * dt; pitch = clamp(pitch + vp * dt, -70, 70);
+      vy *= Math.pow(.06, dt); vp *= Math.pow(.06, dt);
+      if (!mo) pitch += (0 - pitch) * dt * .08;                   // yavaşça ufka dön
+    }
+    P += (Pt - P) * Math.min(1, dt * 3.5);
+    if (!document.hidden){
+      if (mx >= 0) glow.style.transform = `translate(${mx}px,${my}px)`;
+      scene.style.perspective = P.toFixed(1) + 'px';
+      world.style.transform = `translateZ(${P.toFixed(1)}px) rotateX(${pitch.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg)`;
+      sky.draw(yaw, pitch, P);
+      // arkada kalan kutuları gizle (görüşün dışındakiler çizilmesin)
+      const cy = Math.cos(yaw * RAD), sy = Math.sin(yaw * RAD), cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD);
+      const hw = innerWidth / 2 + 140, hh = innerHeight / 2 + 160;
+      for (const o of tiles){
+        const x1 = o.x * cy + o.z * sy, z1 = -o.x * sy + o.z * cy, y2 = o.y * cp - z1 * sp, z2 = o.y * sp + z1 * cp;
+        const k = P / -z2, v = z2 < -.2 && Math.abs(x1 * k) < hw && Math.abs(y2 * k) < hh;
+        if (v !== o.vis){ o.vis = v; o.el.style.visibility = v ? '' : 'hidden'; }
+      }
+      const focusT = hov || fly?.t;
+      info(mo ? shown : focusT ? focusT.it : null);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return {
+    build,
+    flyToId(id, openIt){ const t = tiles.find(t => t.it.id === id); if (t) flyTo(t, openIt); },
+    togglePause(){ paused = !paused; },
+    nudge(dy, dp){ vy += dy; vp += dp; }
+  };
+})();
+
+function rebuild(){
+  const q = query.trim().toLocaleLowerCase('tr');
+  // en yeni üstte: küre en yenileri göz hizasına yerleştirir
+  view = items.filter(i => (filter==='all'||i.type===filter) && i.date && (!q || i.title.toLocaleLowerCase('tr').includes(q)))
+              .sort((a,b)=> a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title,'tr'));
+  const films = items.filter(i=>i.type==='film').length, games = items.filter(i=>i.type==='game');
+  $('#sSeries').textContent = items.filter(i=>i.type==='series').length;
+  $('#sFilm').textContent = films; $('#sGame').textContent = games.length;
+  $('#sHours').textContent = Math.round(games.reduce((a,g)=>a+(g.playtime||0),0)).toLocaleString('tr');
+  $('#empty').classList.toggle('show', !view.length);
+  if (!items.length) { $('#empty h2').textContent='Küre Boş'; $('#empty p').textContent='İzlediğin ilk filmi ekle ya da Steam kütüphaneni bağla.'; }
+  else if (!view.length) { $('#empty h2').textContent='Anı Yok'; $('#empty p').textContent='Bu filtreye uyan kayıt bulunamadı.'; }
+  Sphere.build(view);
+}
+
+/* ---------- Etkileşim ---------- */
+$('#filter').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; $$('#filter button').forEach(x=>x.classList.toggle('on',x===b)); rebuild(); });
+$('#search').addEventListener('input',e=>{ query=e.target.value; clearTimeout(rebuild.t); rebuild.t=setTimeout(rebuild,180); });
+addEventListener('keydown',e=>{
+  if (e.key==='Escape') return $$('.modal.show').forEach(m=>m.classList.remove('show'));
+  if (/INPUT|TEXTAREA/.test(document.activeElement.tagName) || $('.modal.show')) return;
+  if (e.code==='Space'){ e.preventDefault(); Sphere.togglePause(); }
+  if (e.key==='ArrowRight') Sphere.nudge(-25, 0); if (e.key==='ArrowLeft') Sphere.nudge(25, 0);
+  if (e.key==='ArrowUp') Sphere.nudge(0, 25); if (e.key==='ArrowDown') Sphere.nudge(0, -25);
+});
+
+/* ---------- Modallar ---------- */
+const open = id => $('#'+id).classList.add('show');
+const close = el => el.closest('.modal').classList.remove('show');
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>close(b)));
+$$('.modal').forEach(m=>m.addEventListener('mousedown',e=>{ if(e.target===m) m.classList.remove('show'); }));
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-open]'); if(!b) return; b.dataset.open==='add'?openEdit():openSteam(); });
+$('#addBtn').onclick=()=>openEdit();
+$('#steamBtn').onclick=openSteam;
+
+// Ekle / düzenle
+let editing=null, eType='film', eRating=0;
+const form=$('#editForm');
+function setType(t){ eType=t; $$('#typeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#dateLbl').textContent = t!=='game'?'İzlediğim tarih':'Oynadığım tarih';
+  $('#extraLbl').textContent = t!=='game'?'Yapım yılı':'Platform';
+  form.extra.placeholder = t!=='game'?'ör. 2014':'ör. PS5, PC';
+  $('#epRow').hidden = t!=='series'; }
+function setStars(n){ eRating=n; $('#stars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" class="${i<=n?'on':''}">★</button>`).join(''); }
+$('#stars').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setStars(+b.dataset.s===eRating?0:+b.dataset.s); });
+$('#typeSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setType(b.dataset.t); });
+function preview(){ const it={image:form.image.value.trim(), appid: editing?.appid}; const s=posterSrcs(it)[0];
+  $('#pv').style.backgroundImage = s?`url("${s}")`:''; $('#pv').textContent = s?'':'Afiş yok'; }
+form.image.addEventListener('input',preview);
+$('#pickFile').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const msg=$('#editMsg'); msg.className='msg'; msg.textContent='Afiş yükleniyor…';
+  try {
+    // afişi en fazla 600×900'e küçült, JPEG yap (depo şişmesin)
+    const bmp = await createImageBitmap(f); const sc = Math.min(1, 600/bmp.width, 900/bmp.height);
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width*sc); c.height = Math.round(bmp.height*sc);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r=>c.toBlob(r, 'image/jpeg', .86));
+    const name = `${crypto.randomUUID()}.jpg`;
+    const r = await gh(`/contents/yuklemeler/${name}`, { method:'PUT', body:JSON.stringify({ message:`Afiş: ${form.title.value||name}`, branch:'main', content: toB64(new Uint8Array(await blob.arrayBuffer())) }) });
+    if (!r.ok) throw new Error(`Yüklenemedi (GitHub ${r.status})`);
+    form.image.value = RAW + 'yuklemeler/' + name; preview(); msg.textContent='';
+  } catch(err){ msg.className='msg err'; msg.textContent = err.message; }
+  e.target.value=''; };
+// Aynı ad (büyük/küçük harf, Türkçe karakter ve noktalama farkı gözetmeden) aynı türde varsa uyar
+const normT = s => (s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const findDup = (title, type, exceptId) => { const n = normT(title); if (!n) return null;
+  return items.find(i => i.id!==exceptId && (i.type==='game')===(type==='game') && normT(i.title)===n) || null; };
+let dupIt = null;
+function checkDup(){
+  dupIt = findDup(form.title.value, eType, editing?.id);
+  const w = $('#dupWarn'); w.classList.toggle('show', !!dupIt);
+  if (dupIt) w.innerHTML = `⚠ <b>${esc(dupIt.title)}</b> zaten arşivde (${KIND[dupIt.type]||'Film'}${dupIt.date?' · '+esc(fmtDate(dupIt.date)):''}). Tekrar izlediysen yenisini eklemek yerine onu güncelle.<button type="button" id="dupOpen">Onu aç</button>`;
+}
+form.title.addEventListener('input', checkDup);
+$('#typeSeg').addEventListener('click', () => setTimeout(checkDup));
+$('#dupWarn').addEventListener('click', e => { if (e.target.id==='dupOpen' && dupIt) openEdit(dupIt); });
+function openEdit(it=null){
+  editing=it; form.reset(); $('#editMsg').textContent='';
+  $('#editTitle').textContent = it?'Anıyı düzenle':'Anı ekle';
+  $('#toBulk').hidden = !!it;
+  setType(it?.type||'film'); setStars(it?.rating||0);
+  form.title.value=it?.title||''; form.date.value=it?.date||(it?'':new Date().toISOString().slice(0,10));
+  form.extra.value=it?.extra||''; form.image.value=it?.image||''; form.note.value=it?.note||''; form.episodes.value=it?.episodes||'';
+  preview(); checkDup(); $$('.modal.show').forEach(m=>m.classList.remove('show')); open('edit'); setTimeout(()=>form.title.focus(),50);
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v = { type:eType, title:form.title.value.trim(), date:form.date.value||null, extra:form.extra.value.trim(), image:form.image.value.trim(), note:form.note.value.trim(), rating:eRating };
+  if (!v.title) return;
+  if (eType==='series' && form.episodes.value!=='') v.episodes = Math.max(0, Math.round(+form.episodes.value)); else if (eType==='series') v.episodes = 0;
+  checkDup();
+  if (dupIt){ const msg=$('#editMsg'); msg.className='msg err'; msg.textContent='Bu kayıt zaten var, ikinci kez eklenmedi.'; form.title.focus(); return; }
+  const id = editing?.id || crypto.randomUUID(), wasEdit = !!editing;
+  const msg=$('#editMsg'), btn=form.querySelector('.btn.primary'); msg.className='msg'; msg.textContent='Kaydediliyor…'; btn.disabled=true;
+  try {
+    await mutate(list => {
+      const it = list.find(i=>i.id===id);
+      if (it){ if (it.source==='steam'||it.source==='netflix'){ if (v.date!==it.date) it.dateLocked=true; if (v.title!==it.title) it.titleLocked=true; if (v.episodes!=null && v.episodes!==(it.episodes||0)) it.epLocked=true; } if (v.title!==it.title || !v.image) delete it.tmdbMiss; Object.assign(it, v); }
+      else { if (list.some(i => (i.type==='game')===(v.type==='game') && normT(i.title)===normT(v.title))) throw new Error('Bu kayıt zaten var, ikinci kez eklenmedi.');
+        list.push({ id, source:'manual', ...v }); }
+    }, `${wasEdit?'Düzenlendi':'Eklendi'}: ${v.title}`);
+    close(form);
+    setTimeout(() => Sphere.flyToId(id, false), 300);
+    toast(wasEdit?'Anı güncellendi':'Küreye eklendi ✨');
+    if (v.type!=='game' && !v.image) fetchPoster(id);
+  } catch(err){ msg.className='msg err'; msg.textContent=err.message; }
+  btn.disabled=false;
+});
+
+// Toplu ekle
+let bType='film';
+const pad2 = n => String(n).padStart(2,'0');
+// "Ad, 2019" · "Ad, 2019-05" · "Ad, 12.05.2019" · "Ad, 2019-05-12" · "Ad" (tarih yoksa varsayılan)
+function parseBulk(){
+  const def = $('#bkDate').value || null, seen = new Set();
+  return $('#bkText').value.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+    let title = line, date = def, m;
+    const cut = line.match(/^(.*?)\s*[,;|\t]\s*([\d.\/-]+)\s*$/);
+    if (cut){
+      const d = cut[2];
+      if ((m = d.match(/^(\d{4})$/))) date = `${m[1]}-07-01`;
+      else if ((m = d.match(/^(\d{4})-(\d{1,2})$/))) date = `${m[1]}-${pad2(m[2])}-15`;
+      else if ((m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) date = `${m[1]}-${pad2(m[2])}-${pad2(m[3])}`;
+      else if ((m = d.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})$/))) date = `${m[3]}-${pad2(m[2])}-${pad2(m[1])}`;
+      if (date !== def || /^\d/.test(d)) title = cut[1];
+    }
+    const n = normT(title), dup = findDup(title, bType) || (seen.has(n) ? { title } : null); seen.add(n);
+    return { title, date, dup };
+  }).filter(r => r.title);
+}
+function renderBulk(){
+  const rows = parseBulk(), add = rows.filter(r => !r.dup);
+  $('#bkList').innerHTML = rows.map(r => `<div class="${r.dup?'dup':''}"><b>${esc(r.title)}</b><span>${r.dup ? 'zaten var, atlanacak' : r.date ? esc(fmtDate(r.date)) : 'tarihsiz — kürede görünmez'}</span></div>`).join('');
+  $('#bkGo').textContent = add.length ? `${add.length} kaydı ekle` : 'Ekle';
+  $('#bkGo').disabled = !add.length;
+}
+$('#bkText').addEventListener('input', renderBulk);
+$('#bkDate').addEventListener('input', renderBulk);
+$('#bkType').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; bType = b.dataset.t;
+  $$('#bkType button').forEach(x => x.classList.toggle('on', x === b)); renderBulk(); });
+function openBulk(){
+  $$('.modal.show').forEach(m => m.classList.remove('show'));
+  $('#bkMsg').textContent = ''; $('#bkMsg').className = 'msg';
+  if (!$('#bkDate').value) $('#bkDate').value = new Date().toISOString().slice(0,10);
+  renderBulk(); open('bulk'); setTimeout(() => $('#bkText').focus(), 50);
+}
+$('#toBulk').addEventListener('click', e => { e.preventDefault(); openBulk(); });
+$('#bulkForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const rows = parseBulk().filter(r => !r.dup); if (!rows.length) return;
+  const msg = $('#bkMsg'), btn = $('#bkGo'); msg.className = 'msg'; msg.textContent = 'Kaydediliyor…'; btn.disabled = true;
+  const recs = rows.map(r => ({ id: crypto.randomUUID(), source: 'manual', type: bType, title: r.title, date: r.date, extra: '', image: '', note: '', rating: 0 }));
+  try {
+    let added = 0;
+    await mutate(list => { added = 0;
+      for (const v of recs){
+        if (list.some(i => (i.type==='game')===(v.type==='game') && normT(i.title)===normT(v.title))) continue;
+        list.push({ ...v }); added++;
+      }
+    }, `Toplu eklendi: ${recs.length} kayıt`);
+    close(btn); $('#bkText').value = ''; renderBulk();
+    toast(`${added} kayıt küreye eklendi ✨`);
+    fetchPoster(recs.map(r => r.id));
+  } catch(err){ msg.className = 'msg err'; msg.textContent = err.message; }
+  btn.disabled = false;
+});
+
+// Detay
+let current=null;
+async function openDetail(id){
+  const it=items.find(i=>i.id===id); if(!it) return; current=it;
+  $('#dKick').textContent = (KIND[it.type]||'Film') + (SRC[it.source] ? ' · ' + SRC[it.source] : '');
+  $('#dTitle').textContent = it.title;
+  const facts = [[it.type==='game'?'Son oynama':it.type==='series'?'Son izleme':'İzlendi', fmtDate(it.date)]];
+  if (it.firstDate && it.firstDate!==it.date) facts.push(['İlk izleme', fmtDate(it.firstDate)]);
+  if (it.type==='series' && it.episodes) facts.push(['İzlenen bölüm', it.episodes]);
+  if (it.type==='game' && it.playtime!=null) facts.push(['Oynama süresi', `${(it.playtime||0).toLocaleString('tr')} sa`]);
+  if (it.extra) facts.push([it.type!=='game'?'Yapım yılı':'Platform', it.extra]);
+  facts.push(['Puan', it.rating ? '★'.repeat(it.rating)+'☆'.repeat(5-it.rating) : '—']);
+  $('#dFacts').innerHTML = facts.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
+  $('#dNote').textContent = it.note || (it.type!=='game' ? `Henüz not yok. Düzenle’ye basıp bu ${it.type==='series'?'dizi':'film'} hakkında bir şey yaz.` : 'Henüz not yok.');
+  $('#dBg').style.backgroundImage=''; $('#dPoster').style.backgroundImage='';
+  open('detail');
+  const [h,p] = await Promise.all([firstOk(heroSrcs(it)), firstOk(posterSrcs(it))]);
+  if (current!==it) return;
+  if (h) $('#dBg').style.backgroundImage=`url("${h}")`;
+  $('#dPoster').style.backgroundImage = p?`url("${p}")`:`linear-gradient(160deg,hsl(${hue(it.title)} 45% 28%),#111)`;
+}
+$('#dEdit').onclick=()=>openEdit(current);
+$('#dDel').onclick=async()=>{ if(!confirm(`"${current.title}" küreden silinsin mi?`)) return;
+  const id=current.id, title=current.title;
+  try { await mutate(list=>{ const i=list.findIndex(x=>x.id===id); if(i>=0) list.splice(i,1); }, `Silindi: ${title}`); close($('#dDel')); toast('Anı silindi'); }
+  catch(err){ toast(err.message); } };
+
+// Steam (GitHub Actions ile)
+const WF = '/actions/workflows/steam.yml';
+async function lastRun(){
+  try { const r = await gh(`${WF}/runs?per_page=1`); if (!r.ok) return null; return (await r.json()).workflow_runs?.[0] || null; } catch { return null; }
+}
+function describeRun(run){
+  if (!run) return 'Henüz hiç eşitleme yapılmadı.';
+  const when = new Date(run.run_started_at || run.created_at).toLocaleString('tr');
+  const st = run.status !== 'completed' ? 'sürüyor…' : run.conclusion === 'success' ? 'başarılı ✓' : 'başarısız ✗ (Secrets ayarlarını kontrol et)';
+  return `Son eşitleme: ${when} · ${st}`;
+}
+async function openSteam(){
+  $$('.modal.show').forEach(m=>m.classList.remove('show')); open('steam'); $('#stMsg').textContent=''; $('#stMsg').className='msg';
+  $('#stSecrets').href = `https://github.com/${CFG.owner}/${CFG.repo}/settings/secrets/actions`;
+  $('#stDomain').textContent = `${CFG.owner}.github.io`;
+  $('#stLast').textContent = 'Son eşitleme kontrol ediliyor…'; $('#stLast').textContent = describeRun(await lastRun());
+}
+$('#stSync').onclick=async()=>{
+  const msg=$('#stMsg'), btn=$('#stSync'); msg.className='msg'; msg.textContent='GitHub\'a eşitleme isteği gönderiliyor…'; btn.disabled=true;
+  try{
+    const before = (await lastRun())?.id;
+    const r = await gh(`${WF}/dispatches`, { method:'POST', body:JSON.stringify({ ref:'main' }) });
+    if (r.status === 403) throw new Error('Anahtarın Actions izni yok (Actions: Read and write)');
+    if (!r.ok) throw new Error(`İstek gönderilemedi (GitHub ${r.status})`);
+    msg.textContent = 'Steam kütüphanen çekiliyor, bu 1-2 dakika sürer…';
+    let run = null;
+    for (let i = 0; i < 30; i++){ // en fazla ~5 dk bekle
+      await new Promise(res=>setTimeout(res, 10000));
+      run = await lastRun();
+      if (run && run.id !== before) { $('#stLast').textContent = describeRun(run); if (run.status === 'completed') break; }
+    }
+    if (run?.conclusion === 'success'){ await load(); msg.className='msg ok'; msg.textContent='Oyunlar güncellendi. Hiç oynamadığın (tarihsiz) oyunlar kürede görünmez; tarih vermek için oyunu düzenleyebilirsin.'; }
+    else if (run?.status === 'completed'){ msg.className='msg err'; msg.innerHTML = `Eşitleme başarısız. Ayrıntı: <a style="color:var(--amber2)" target="_blank" rel="noopener" href="${esc(run.html_url)}">GitHub'daki kayıt</a>`; }
+    else msg.textContent = 'Hâlâ sürüyor; birazdan sayfayı yenile.';
+  }catch(e){ msg.className='msg err'; msg.textContent=e.message; }
+  btn.disabled=false;
+};
+
+// Afişsiz eklenen film/dizinin afişini TMDB'den hemen çek (GitHub Actions'taki TMDB işini tetikler, sonucu bekler)
+const TWF = '/actions/workflows/tmdb.yml';
+async function fetchPoster(ids){
+  ids = [].concat(ids);
+  try {
+    const last = async () => { const r = await gh(`${TWF}/runs?per_page=1`); return r.ok ? (await r.json()).workflow_runs?.[0] : null; };
+    const before = (await last())?.id;
+    const r = await gh(`${TWF}/dispatches`, { method:'POST', body:JSON.stringify({ ref:'main' }) });
+    if (!r.ok) return;
+    setTimeout(() => toast('Afiş aranıyor…'), 2800);
+    for (let i = 0; i < 24; i++){                                   // en fazla ~4 dk
+      await new Promise(res => setTimeout(res, 8000));
+      const run = await last();
+      if (run && run.id !== before && run.status === 'completed'){
+        const fresh = (await fetchRemote()).items, got = ids.filter(id => fresh.find(x => x.id === id)?.image);
+        items = fresh; rebuild();
+        if (ids.length === 1) toast(got.length ? 'Afiş eklendi 🎬' : 'Afiş bulunamadı, Düzenle’den kendin ekleyebilirsin');
+        else toast(`${got.length}/${ids.length} afiş eklendi 🎬`);
+        if (got.length) setTimeout(() => Sphere.flyToId(got[0], false), 300);
+        return;
+      }
+    }
+  } catch {}
+}
+checkLogin().catch(()=>{}).finally(load);
+// ---------- Seyir köprüsü: kıvılcımlar ve gösterge verileri ----------
+(() => {
+  const m = $('#motes');
+  for (let i = 0; i < 26; i++){ const b = document.createElement('b');
+    b.style.cssText = `left:${Math.random()*100}%;--dx:${(Math.random()*16-8).toFixed(1)}vw;animation-duration:${14+Math.random()*16}s;animation-delay:${-Math.random()*30}s;transform:scale(${.5+Math.random()})`;
+    m.appendChild(b); }
+  const w = $('#world');
+  setInterval(() => {
+    const t = w.style.transform, px = t.match(/rotateX\(([-\d.]+)deg\)/), py = t.match(/rotateY\(([-\d.]+)deg\)/);
+    if (py) $('#tYaw').textContent = ((((-py[1]) % 360) + 360) % 360).toFixed(1).padStart(5, '0') + '°';
+    if (px) { const v = -px[1]; $('#tPitch').textContent = (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1).padStart(4, '0') + '°'; }
+    $('#tAll').textContent = view.length.toLocaleString('tr');
+  }, 120);
+})();
+</script>
+</body>
+</html>
