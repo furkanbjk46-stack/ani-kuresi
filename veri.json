@@ -14810,6 +14810,17 @@
    "rating": 0,
    "note": "",
    "image": ""
+  },
+  {
+   "id": "dad58079-0771-473f-bf33-257414afe81e",
+   "source": "manual",
+   "type": "film",
+   "title": "Ray Gunn",
+   "date": "2026-12-20",
+   "extra": "2026",
+   "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/fb1b555d-2eec-4a25-87d1-eaf99f604e74.jpg",
+   "note": "",
+   "rating": 0
   }
  ]
 }
