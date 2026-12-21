@@ -2261,20 +2261,6 @@
    "tmdbId": "tv/245648"
   },
   {
-   "id": "1726c457-75cf-4ebe-aa46-8248c3776f65",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Kötü Karakterler Akademisi",
-   "title": "Kötü Karakterler Akademisi",
-   "date": "2025-09-26",
-   "firstDate": "2025-09-26",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/uiW2ff73RZzPABKtnjW5wmt43CU.jpg",
-   "extra": "2025",
-   "tmdbId": "movie/1428213"
-  },
-  {
    "id": "0d8a5e5f-cc86-4452-a27f-9f5e218ec82b",
    "type": "film",
    "source": "netflix",
