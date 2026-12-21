@@ -14833,6 +14833,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/18"
+  },
+  {
+   "id": "4cb239b4-fccb-4465-9ad0-33796abcb67c",
+   "source": "manual",
+   "type": "film",
+   "title": "Stajyer",
+   "date": "2026-05-16",
+   "extra": "2015",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
