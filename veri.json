@@ -14839,9 +14839,10 @@
    "title": "Guarding Stars",
    "date": "2026-12-21",
    "extra": "2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/4wFxYjp3zyW808K5zv79XQyQbSq.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1551025"
   }
  ]
 }
