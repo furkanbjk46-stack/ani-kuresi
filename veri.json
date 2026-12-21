@@ -14841,9 +14841,10 @@
    "title": "Stajyer",
    "date": "2026-05-16",
    "extra": "2015",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/cIQ2MCby9nTDmCg13RWizgQOhn6.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/257211"
   }
  ]
 }
