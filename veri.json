@@ -14851,10 +14851,11 @@
    "title": "Teach You A Lesson",
    "date": "2026-12-26",
    "extra": "2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/44iAuz8HkEDCOxjBmF4oogaXjnI.jpg",
    "note": "",
    "rating": 0,
-   "episodes": 10
+   "episodes": 10,
+   "tmdbId": "tv/276161"
   }
  ]
 }
