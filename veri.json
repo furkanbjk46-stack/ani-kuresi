@@ -14843,6 +14843,18 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/1551025"
+  },
+  {
+   "id": "d8b26521-1fd9-46fa-9b48-392d1e0a71b7",
+   "source": "manual",
+   "type": "series",
+   "title": "Teach You A Lesson",
+   "date": "2026-12-26",
+   "extra": "2026",
+   "image": "",
+   "note": "",
+   "rating": 0,
+   "episodes": 10
   }
  ]
 }
