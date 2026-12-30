@@ -8597,22 +8597,6 @@
    "cat": "drama"
   },
   {
-   "id": "a6e851e3-0d6e-4954-91e9-8b2c1d1c1ebf",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "To All the Guys who Loved Me",
-   "title": "To All the Guys who Loved Me",
-   "date": "2021-09-24",
-   "firstDate": "2021-09-24",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/x9shOpcBwRyirwLRbvPRM3j1bR6.jpg",
-   "extra": "2020",
-   "episodes": 1,
-   "tmdbId": "tv/104247",
-   "cat": "drama"
-  },
-  {
    "id": "48e6eed8-229f-452c-ba0b-e5152894eb14",
    "type": "series",
    "source": "netflix",
