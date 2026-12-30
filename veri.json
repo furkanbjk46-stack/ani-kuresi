@@ -11467,22 +11467,6 @@
    "cat": "drama"
   },
   {
-   "id": "4b0b6690-e735-4995-a655-a0d4762430f3",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Too Hot to Handle",
-   "title": "Too Hot to Handle",
-   "date": "2020-04-20",
-   "firstDate": "2020-04-20",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/jr21CagMMfglh7YVgcyov3Cj833.jpg",
-   "extra": "2020",
-   "episodes": 1,
-   "tmdbId": "tv/102085",
-   "cat": "anim"
-  },
-  {
    "id": "b610b07f-ccec-4b92-b94a-a3c30bd4eb00",
    "type": "film",
    "source": "netflix",
