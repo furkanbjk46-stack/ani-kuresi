@@ -3788,21 +3788,6 @@
    "cat": "scifi"
   },
   {
-   "id": "45efe425-4087-48b9-b5db-fffcfbeee9e6",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Erdal ile Ece",
-   "title": "Erdal ile Ece",
-   "date": "2024-08-10",
-   "firstDate": "2024-08-10",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/skSnBU4oPAXsstH3r56y0p7QExC.jpg",
-   "extra": "2024",
-   "tmdbId": "movie/952063",
-   "cat": "drama"
-  },
-  {
    "id": "a920091a-bad7-490a-87dd-899315abda15",
    "type": "film",
    "source": "netflix",
