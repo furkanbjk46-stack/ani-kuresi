@@ -14924,10 +14924,11 @@
    "title": "Loki",
    "date": "2026-02-19",
    "extra": "2021-2023",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/oJdVHUYrjdS2IqiNztVIP4GPB1p.jpg",
    "note": "",
    "rating": 0,
-   "episodes": 12
+   "episodes": 12,
+   "tmdbId": "tv/84958"
   }
  ]
 }
