@@ -14911,10 +14911,11 @@
    "type": "film",
    "title": "Avengers Doomsday",
    "date": "2026-12-26",
-   "extra": "",
-   "image": "",
+   "extra": "2026",
+   "image": "https://image.tmdb.org/t/p/w500/6G1pDOTBl1xN9YbYiZ3mlOZrGWQ.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1003596"
   }
  ]
 }
