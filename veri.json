@@ -7260,22 +7260,6 @@
    "cat": "action"
   },
   {
-   "id": "1573d36e-2fe3-4f66-92d9-bc0f32910127",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "So Not Worth It",
-   "title": "So Not Worth It",
-   "date": "2022-04-04",
-   "firstDate": "2022-04-04",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/enFzc2stqb5Z0jRtLy4rQlQ63po.jpg",
-   "extra": "2021",
-   "episodes": 1,
-   "tmdbId": "tv/110545",
-   "cat": "drama"
-  },
-  {
    "id": "51c52462-2b60-4d93-bd62-d0d85ef89939",
    "type": "film",
    "source": "netflix",
