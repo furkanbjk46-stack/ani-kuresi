@@ -10688,21 +10688,6 @@
    "tmdbId": "movie/72105"
   },
   {
-   "id": "922fad55-4be3-445f-b466-9fbbada04061",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Valeria",
-   "title": "Valeria",
-   "date": "2020-06-09",
-   "firstDate": "2020-05-10",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/9WN7hVLAx7LEhLn5ZPylUEghM4m.jpg",
-   "extra": "2020",
-   "episodes": 5,
-   "tmdbId": "tv/101918"
-  },
-  {
    "id": "e6491d1b-eb2b-4ad5-a35c-29a7b2514c7e",
    "type": "film",
    "source": "netflix",
