@@ -4720,21 +4720,6 @@
    "cat": "drama"
   },
   {
-   "id": "b3552241-9b19-4f29-a966-00879d4a0a8f",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Do Not Disturb",
-   "title": "Do Not Disturb",
-   "date": "2023-10-01",
-   "firstDate": "2023-10-01",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/q6awQsOv4H3ARmABir08Hmkk9iI.jpg",
-   "extra": "1999",
-   "tmdbId": "movie/15719",
-   "cat": "action"
-  },
-  {
    "id": "84d09746-7e4a-4215-a8ec-bb4dfe166c4a",
    "type": "film",
    "source": "netflix",
