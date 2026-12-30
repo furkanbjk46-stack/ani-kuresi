@@ -4938,22 +4938,6 @@
    "cat": "drama"
   },
   {
-   "id": "64ce849d-2efc-40a3-9d93-8f53958460de",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Mask Girl",
-   "title": "Mask Girl",
-   "date": "2023-08-20",
-   "firstDate": "2023-08-20",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/urnfhsTOFtLuW61GFKS3OXCDMZl.jpg",
-   "extra": "2023",
-   "episodes": 1,
-   "tmdbId": "tv/156888",
-   "cat": "drama"
-  },
-  {
    "id": "0c88a460-34bb-4196-8115-49a86c24657f",
    "type": "film",
    "source": "netflix",
