@@ -9061,21 +9061,6 @@
    "tmdbId": "movie/384018"
   },
   {
-   "id": "f3d8fef1-9b50-4195-810d-1acfb519781c",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Dragon's Dogma",
-   "title": "Dragon's Dogma",
-   "date": "2021-05-21",
-   "firstDate": "2021-05-21",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/vj0alCBuOutq55ZhmlLwEkalZpR.jpg",
-   "extra": "2020",
-   "episodes": 3,
-   "tmdbId": "tv/99769"
-  },
-  {
    "id": "fac313dd-0cab-400a-bd44-d7132102499c",
    "type": "series",
    "source": "netflix",
