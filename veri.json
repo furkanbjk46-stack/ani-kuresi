@@ -11411,21 +11411,6 @@
    "cat": "horror"
   },
   {
-   "id": "ddc736d9-f870-4f26-86bb-be9f6065c3e5",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Ufuk Faciası",
-   "title": "Ufuk Faciası",
-   "date": "2020-05-23",
-   "firstDate": "2020-05-23",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/cSQeBXr74aYR5hxdum8eBvXkHlJ.jpg",
-   "extra": "1997",
-   "tmdbId": "movie/8413",
-   "cat": "horror"
-  },
-  {
    "id": "2a56b95c-cf5a-4773-9f0d-4e1cad22c89a",
    "type": "film",
    "source": "netflix",
