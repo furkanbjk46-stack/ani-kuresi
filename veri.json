@@ -8565,22 +8565,6 @@
    "cat": "drama"
   },
   {
-   "id": "ed325f55-d80b-4323-ac6d-0058c0ecf7f6",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Hospital Playlist",
-   "title": "Hospital Playlist",
-   "date": "2021-10-06",
-   "firstDate": "2021-10-06",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/zy0FJYPsKkfOrZG5r5lFtTIx1up.jpg",
-   "extra": "2020",
-   "episodes": 1,
-   "tmdbId": "tv/96102",
-   "cat": "drama"
-  },
-  {
    "id": "7f6fe56f-5cfd-4a3c-ace2-844f86c94f22",
    "type": "series",
    "source": "netflix",
