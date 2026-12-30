@@ -3448,22 +3448,6 @@
    "cat": "anim"
   },
   {
-   "id": "d4addd25-ac03-4384-b995-927c4350458b",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "The Trunk",
-   "title": "The Trunk",
-   "date": "2024-12-04",
-   "firstDate": "2024-12-04",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/s0hxhkL7zet7yAIdnqglbITiB86.jpg",
-   "extra": "2024",
-   "episodes": 1,
-   "tmdbId": "tv/230777",
-   "cat": "drama"
-  },
-  {
    "id": "51482442-31a4-4ffb-9b79-90c2c9e25cf6",
    "type": "series",
    "source": "netflix",
