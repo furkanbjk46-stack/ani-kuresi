@@ -6678,22 +6678,6 @@
    "cat": "scifi"
   },
   {
-   "id": "ab977a4c-aeca-4593-8bcf-71db37e332dd",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "When My Love Blooms",
-   "title": "When My Love Blooms",
-   "date": "2022-06-19",
-   "firstDate": "2022-06-19",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/2NhS5ucmKrRIBlvy6XNuDAHyVDO.jpg",
-   "extra": "2020",
-   "episodes": 1,
-   "tmdbId": "tv/100595",
-   "cat": "drama"
-  },
-  {
    "id": "3633d899-42de-4d69-857f-f84c525236aa",
    "type": "series",
    "source": "netflix",
