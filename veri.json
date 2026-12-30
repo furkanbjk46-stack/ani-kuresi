@@ -4416,22 +4416,6 @@
    "cat": "action"
   },
   {
-   "id": "68d66d90-12f2-4dec-840f-23300491e7b4",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Chu Hakkında Konuşalım",
-   "title": "Chu Hakkında Konuşalım",
-   "date": "2024-02-10",
-   "firstDate": "2024-02-10",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/krmdKa9v0O6QGHRv86PatYSIgYG.jpg",
-   "extra": "2024",
-   "episodes": 1,
-   "tmdbId": "tv/209226",
-   "cat": "drama"
-  },
-  {
    "id": "adf8c8fe-267a-4462-8d6c-e7393641c030",
    "type": "film",
    "source": "netflix",
