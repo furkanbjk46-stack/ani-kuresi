@@ -15017,11 +15017,12 @@
    "title": "Avatar The Last Airbender",
    "date": "2025-08-13",
    "extra": "2024-2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/lzZpWEaqzP0qVA5nkCc5ASbNcSy.jpg",
    "note": "",
    "rating": 0,
    "episodes": 15,
-   "cat": "scifi"
+   "cat": "scifi",
+   "tmdbId": "tv/82452"
   }
  ]
 }
