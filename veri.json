@@ -13508,21 +13508,6 @@
    "cat": "horror"
   },
   {
-   "id": "7847fd74-0293-4a36-b624-bff958ffdc2c",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Nothing to Hide",
-   "title": "Nothing to Hide",
-   "date": "2018-12-11",
-   "firstDate": "2018-12-11",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/o0HS25cA2I5SgGqtM47zDVxFWDc.jpg",
-   "extra": "2017",
-   "tmdbId": "movie/477530",
-   "cat": "drama"
-  },
-  {
    "id": "2bf63a63-a2d0-4270-9ec8-b2a5b0a9738b",
    "type": "film",
    "source": "netflix",
