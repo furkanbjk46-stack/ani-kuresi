@@ -7493,22 +7493,6 @@
    "cat": "scifi"
   },
   {
-   "id": "0c46eb6a-1d75-4794-9365-779a211f10a4",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Romance Is a Bonus Book",
-   "title": "Romance Is a Bonus Book",
-   "date": "2022-03-09",
-   "firstDate": "2022-03-09",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/a6FCi34cwWguH9KQWrOh3PDlszd.jpg",
-   "extra": "2019",
-   "episodes": 1,
-   "tmdbId": "tv/85220",
-   "cat": "drama"
-  },
-  {
    "id": "d3ae8941-22b9-4b9b-ab43-87566eea530a",
    "type": "series",
    "source": "netflix",
