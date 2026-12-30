@@ -8770,22 +8770,6 @@
    "cat": "action"
   },
   {
-   "id": "146bc752-a7b5-4593-9f0a-e7d2243c0567",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "That Winter, the Wind Blows",
-   "title": "That Winter, the Wind Blows",
-   "date": "2021-08-24",
-   "firstDate": "2021-08-24",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/vF1zddTDpbRYVNM93oXPNV5myZn.jpg",
-   "extra": "2013",
-   "episodes": 1,
-   "tmdbId": "tv/47091",
-   "cat": "drama"
-  },
-  {
    "id": "37d93ecb-1e32-4264-9253-d0ca83b795b5",
    "type": "series",
    "source": "netflix",
