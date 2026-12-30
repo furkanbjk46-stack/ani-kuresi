@@ -7340,22 +7340,6 @@
    "cat": "drama"
   },
   {
-   "id": "8c2f8626-51bd-468b-8626-62c26307b521",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "My Fellow Citizens",
-   "title": "My Fellow Citizens",
-   "date": "2022-03-29",
-   "firstDate": "2022-03-29",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/tei4Kl3Ej2JXLq3qJSJnm1XFHuH.jpg",
-   "extra": "2019",
-   "episodes": 1,
-   "tmdbId": "tv/87408",
-   "cat": "anim"
-  },
-  {
    "id": "51c52462-2b60-4d93-bd62-d0d85ef89939",
    "type": "film",
    "source": "netflix",
