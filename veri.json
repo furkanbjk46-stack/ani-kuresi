@@ -8843,22 +8843,6 @@
    "cat": "action"
   },
   {
-   "id": "c1f1bb4d-a57f-4712-a817-f1d140601e08",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Nice Guy",
-   "title": "Nice Guy",
-   "date": "2021-07-26",
-   "firstDate": "2021-07-26",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/irs5SEcpxmIX4rUcWaZH5VLzxwz.jpg",
-   "extra": "2012",
-   "episodes": 1,
-   "tmdbId": "tv/44969",
-   "cat": "drama"
-  },
-  {
    "id": "781a3bac-4467-4052-8e4e-9e2592803ffc",
    "type": "film",
    "source": "netflix",
