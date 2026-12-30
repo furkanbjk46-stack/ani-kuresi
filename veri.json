@@ -14949,10 +14949,11 @@
    "title": "Fringe",
    "date": "2013-11-20",
    "extra": "2008-2013",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/sY9hg5dLJ93RJOyKEiu1nAtBRND.jpg",
    "note": "",
    "rating": 0,
-   "episodes": 100
+   "episodes": 100,
+   "tmdbId": "tv/1705"
   }
  ]
 }
