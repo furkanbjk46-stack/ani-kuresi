@@ -2032,22 +2032,6 @@
    "cat": "anim"
   },
   {
-   "id": "adccb55b-acec-415b-82e9-8e87817fc751",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Love & Anarchy",
-   "title": "Love & Anarchy",
-   "date": "2026-01-11",
-   "firstDate": "2026-01-11",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/8FybMnymoLe05r9bQRlueOlwakI.jpg",
-   "extra": "2020",
-   "episodes": 1,
-   "tmdbId": "tv/111743",
-   "cat": "drama"
-  },
-  {
    "id": "a3405ebe-a427-4d2b-bcb2-a16779abdccd",
    "type": "film",
    "source": "netflix",
