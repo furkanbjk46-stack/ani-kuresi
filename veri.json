@@ -6388,22 +6388,6 @@
    "cat": "scifi"
   },
   {
-   "id": "9a822d24-92a6-4510-a6b8-388eece0b674",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "The Midnight Club",
-   "title": "The Midnight Club",
-   "date": "2022-10-16",
-   "firstDate": "2022-10-16",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/2Y4F9BHkacKIMnDBZI3GGKpG1If.jpg",
-   "extra": "2022",
-   "episodes": 1,
-   "tmdbId": "tv/126254",
-   "cat": "horror"
-  },
-  {
    "id": "69fb9fd4-a5ae-4dab-b552-003d6ce6b2bf",
    "type": "film",
    "source": "netflix",
