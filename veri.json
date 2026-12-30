@@ -9391,22 +9391,6 @@
    "cat": "horror"
   },
   {
-   "id": "7e790ec9-930a-4a1d-908d-2d8ad4c418c8",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Alice",
-   "title": "Alice",
-   "date": "2021-03-12",
-   "firstDate": "2021-03-03",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/iEEtQs1mPz3kvvaEFR7HVnME9Or.jpg",
-   "extra": "1976",
-   "episodes": 4,
-   "tmdbId": "tv/494",
-   "cat": "scifi"
-  },
-  {
    "id": "b3da41f4-398d-4640-81ad-14b546fea1b2",
    "type": "film",
    "source": "netflix",
