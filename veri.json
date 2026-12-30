@@ -5719,22 +5719,6 @@
    "cat": "scifi"
   },
   {
-   "id": "6a5aee34-11d7-4389-9a5c-9a2c97133d4f",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Ölüme Eş",
-   "title": "Ölüme Eş",
-   "date": "2023-01-07",
-   "firstDate": "2023-01-07",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/a0dyqWUCjw5ZZJldumESZareBpf.jpg",
-   "extra": "2022",
-   "episodes": 1,
-   "tmdbId": "tv/214088",
-   "cat": "drama"
-  },
-  {
    "id": "2e01629f-1ed1-432a-84a3-b26cdf6c6b12",
    "type": "film",
    "source": "netflix",
