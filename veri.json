@@ -6135,22 +6135,6 @@
    "cat": "anim"
   },
   {
-   "id": "4ffff1ca-0bf4-4251-8c35-fff498862ad8",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Deniz Kurtlarının Adası",
-   "title": "Deniz Kurtlarının Adası",
-   "date": "2022-10-28",
-   "firstDate": "2022-10-28",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/czorJe5tld7NUBwZubwxDZksxrL.jpg",
-   "extra": "2022",
-   "episodes": 1,
-   "tmdbId": "tv/211694",
-   "cat": "drama"
-  },
-  {
    "id": "780b05aa-c130-4869-9fc4-6113feeaab54",
    "type": "series",
    "source": "netflix",
