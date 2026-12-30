@@ -6913,22 +6913,6 @@
    "cat": "drama"
   },
   {
-   "id": "f157bc8d-23f9-4eee-82e6-470db76b3c1f",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Jumping Girl",
-   "title": "Jumping Girl",
-   "date": "2022-04-13",
-   "firstDate": "2022-04-13",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/pM7xYDHizecV1YCE563uXcVrgLD.jpg",
-   "extra": "2015",
-   "episodes": 1,
-   "tmdbId": "tv/82043",
-   "cat": "drama"
-  },
-  {
    "id": "88489d34-287d-4fba-a59c-12000d46e26c",
    "type": "series",
    "source": "netflix",
