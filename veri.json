@@ -8026,20 +8026,6 @@
    "tmdbId": "tv/35007"
   },
   {
-   "id": "b8b4b4ae-b5f7-4919-bb29-d9b7c34c8cb8",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Cowboy Bebop: Kovboy İlahisi",
-   "title": "Cowboy Bebop: Kovboy İlahisi",
-   "date": "2021-11-19",
-   "firstDate": "2021-11-19",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/4iwcFGxdnsMWrvoqsgmU2TQfL6K.jpg",
-   "extra": "2001",
-   "tmdbId": "movie/11299"
-  },
-  {
    "id": "1a58c284-44e7-4ae8-9186-f9d85dc509b0",
    "type": "film",
    "source": "netflix",
