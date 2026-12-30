@@ -2758,22 +2758,6 @@
    "cat": "scifi"
   },
   {
-   "id": "4efc2773-e973-4226-ac4a-7c84cf4cd4a5",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Tastefully Yours",
-   "title": "Tastefully Yours",
-   "date": "2025-05-25",
-   "firstDate": "2025-05-25",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/i4AkVeH64zvm2CL33FtYfzZqMup.jpg",
-   "extra": "2025",
-   "episodes": 1,
-   "tmdbId": "tv/281006",
-   "cat": "drama"
-  },
-  {
    "id": "bdc5af47-e17f-4b1a-975a-f01ebfb66780",
    "type": "series",
    "source": "netflix",
