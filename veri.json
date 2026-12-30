@@ -10399,21 +10399,6 @@
    "cat": "drama"
   },
   {
-   "id": "68cf9e83-d754-42f8-ab3e-0c5e77f90461",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Fearless",
-   "title": "Fearless",
-   "date": "2021-01-06",
-   "firstDate": "2021-01-06",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/sFhzvwgv04VUmedB7pOO4cMP9xq.jpg",
-   "extra": "1993",
-   "tmdbId": "movie/10443",
-   "cat": "anim"
-  },
-  {
    "id": "644dcfcb-ec74-42bb-9199-ec1ac6e99b33",
    "type": "film",
    "source": "netflix",
