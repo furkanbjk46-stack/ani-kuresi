@@ -246,6 +246,26 @@ footer.bar{background:linear-gradient(transparent,rgba(3,4,12,.85) 45%)}
 label.f{font-family:var(--display);color:rgba(217,180,106,.75)}
 .in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.12)}
 .seg button.on{border-color:var(--gold);color:var(--gold2);background:rgba(217,180,106,.1)}
+
+/* kategoriler: seçili sekmenin altında beliren küçük takımyıldız */
+#cats{position:fixed;top:92px;left:0;z-index:29;display:flex;max-width:calc(100vw - 24px);padding:12px 10px 10px;border-radius:14px;border:1px solid rgba(217,180,106,.28);
+  background:rgba(5,8,22,.8);backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none;opacity:0;visibility:hidden;translate:0 -10px;transition:opacity .3s,translate .3s,visibility .3s}
+#cats::-webkit-scrollbar{display:none}
+#cats.show{opacity:1;visibility:visible;translate:0 0}
+#cats button{position:relative;flex:none;padding:18px 15px 2px;font-family:var(--display);font-size:10.5px;letter-spacing:.1em;color:rgba(244,236,216,.72);white-space:nowrap;transition:color .25s}
+#cats button::before{content:'';position:absolute;left:0;right:0;top:6px;height:1px;background:rgba(217,180,106,.35)}
+#cats button:first-child::before{left:50%}#cats button:last-child::before{right:50%}
+#cats button::after{content:'';position:absolute;left:50%;top:6.5px;width:7px;height:7px;margin:-3.5px;rotate:45deg;background:#0a1026;border:1px solid var(--gold);transition:.25s}
+#cats button small{display:block;margin-top:2px;font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:0;color:rgba(244,236,216,.55)}
+#cats button:hover,#cats button:focus-visible{color:var(--gold2);outline:0}
+#cats button.on{color:var(--gold2)}
+#cats button:hover::after,#cats button:focus-visible::after{background:var(--gold)}
+#cats button.on::after{background:var(--gold2);scale:1.35;box-shadow:0 0 12px 2px rgba(243,220,164,.75)}
+#catSeg,#dCat{flex-wrap:wrap}#dCat[hidden]{display:none}
+#catSeg button,#dCat button{flex:1 1 auto;padding:9px 12px;font-size:11px;letter-spacing:.06em;text-transform:none;white-space:nowrap}
+#dCat{margin-top:18px}
+@media (max-width:700px){#cats{top:auto;bottom:70px}}
+@media (prefers-reduced-motion:reduce){#cats{transition:none}}
 </style>
 </head>
 <body>
@@ -278,6 +298,7 @@ label.f{font-family:var(--display);color:rgba(217,180,106,.75)}
   <button class="btn admin" id="steamBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span>Steam</span></button>
   <button class="btn primary admin" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><span>Ekle</span></button>
 </header>
+<nav id="cats" aria-label="Kategoriler"></nav>
 
 <div id="empty">
   <div>
@@ -310,6 +331,7 @@ label.f{font-family:var(--display);color:rgba(217,180,106,.75)}
     <div><label class="f" id="extraLbl">Yapım yılı</label><input class="in" name="extra" placeholder="ör. 2014"></div>
   </div>
   <div id="epRow" hidden><label class="f">İzlenen bölüm</label><input class="in" type="number" min="0" step="1" name="episodes" placeholder="ör. 8"></div>
+  <div id="catRow"><label class="f">Kategori</label><div class="seg" id="catSeg"></div></div>
   <label class="f">Afiş</label>
   <div class="drop">
     <div class="pv" id="pv">Afiş yok</div>
@@ -388,7 +410,7 @@ label.f{font-family:var(--display);color:rgba(217,180,106,.75)}
     <div class="inner"><div class="poster" id="dPoster"></div><div><div class="kick" id="dKick"></div><h2 id="dTitle"></h2></div></div>
   </div>
   <div class="dbody">
-    <div><div class="facts" id="dFacts"></div><div class="note" id="dNote"></div></div>
+    <div><div class="facts" id="dFacts"></div><div class="note" id="dNote"></div><div class="seg admin" id="dCat"></div></div>
     <div class="dact admin"><button class="btn" id="dEdit">Düzenle</button><button class="btn danger" id="dDel">Sil</button></div>
   </div>
 </div></div>
@@ -407,7 +429,9 @@ const posterSrcs = it => it.image ? [it.image] : it.appid ? [`${STEAM}${it.appid
 const heroSrcs = it => it.appid && !it.image ? [`${STEAM}${it.appid}/library_hero.jpg`, ...posterSrcs(it)] : posterSrcs(it);
 const hue = s => [...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360, 7);
 
-let items = [], view = [], filter = 'all', query = '';
+let items = [], view = [], filter = 'all', cat = '', query = '';
+// Film ve dizi kategorileri (scripts/tmdb-posters.js aynı anahtarları kullanır)
+const CATS = { scifi:'Bilimkurgu / Fantastik', drama:'Drama / Romantik', action:'Aksiyon / Macera', anim:'Animasyon / Komedi', horror:'Korku' };
 
 /* ---------- GitHub: veri deposu ---------- */
 // Site <kullanıcı>.github.io/<depo> adresinde çalışır; yerelde aşağıdaki varsayılanlar kullanılır.
@@ -687,7 +711,7 @@ const Sphere = (() => {
 function rebuild(){
   const q = query.trim().toLocaleLowerCase('tr');
   // en yeni üstte: küre en yenileri göz hizasına yerleştirir
-  view = items.filter(i => (filter==='all'||i.type===filter) && i.date && (!q || i.title.toLocaleLowerCase('tr').includes(q)))
+  view = items.filter(i => (filter==='all'||i.type===filter) && (!cat||i.cat===cat) && i.date && (!q || i.title.toLocaleLowerCase('tr').includes(q)))
               .sort((a,b)=> a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title,'tr'));
   const films = items.filter(i=>i.type==='film').length, games = items.filter(i=>i.type==='game');
   $('#sSeries').textContent = items.filter(i=>i.type==='series').length;
@@ -696,11 +720,26 @@ function rebuild(){
   $('#empty').classList.toggle('show', !view.length);
   if (!items.length) { $('#empty h2').textContent='Küre Boş'; $('#empty p').textContent='İzlediğin ilk filmi ekle ya da Steam kütüphaneni bağla.'; }
   else if (!view.length) { $('#empty h2').textContent='Anı Yok'; $('#empty p').textContent='Bu filtreye uyan kayıt bulunamadı.'; }
+  renderCats();
   Sphere.build(view);
 }
 
 /* ---------- Etkileşim ---------- */
-$('#filter').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; $$('#filter button').forEach(x=>x.classList.toggle('on',x===b)); rebuild(); });
+$('#filter').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; cat=''; $$('#filter button').forEach(x=>x.classList.toggle('on',x===b)); rebuild(); });
+// Kategori çubuğu: yalnızca Filmler ve Diziler'de, basılan sekmenin altında
+function renderCats(){
+  const el = $('#cats'), on = filter==='film' || filter==='series'; el.classList.toggle('show', on); if (!on) return;
+  const list = items.filter(i => i.type===filter && i.date), n = k => list.filter(i => !k || i.cat===k).length;
+  el.innerHTML = [['','Hepsi'], ...Object.entries(CATS)].map(([k,l]) => `<button data-c="${k}" class="${k===cat?'on':''}" aria-pressed="${k===cat}">${l}<small>${n(k)}</small></button>`).join('');
+  placeCats();
+}
+function placeCats(){
+  const el = $('#cats'), b = $('#filter button.on').getBoundingClientRect(), w = el.offsetWidth;
+  el.style.left = Math.max(12, Math.min(innerWidth - w - 12, b.left + b.width/2 - w/2)) + 'px';
+}
+$('#cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const x = $('#cats').scrollLeft, k = b.dataset.c;
+  cat = k===cat ? '' : k; rebuild(); $('#cats').scrollLeft = x; $(`#cats [data-c="${k}"]`).focus({ preventScroll:true }); });
+addEventListener('resize', placeCats); document.fonts?.ready.then(placeCats);
 $('#search').addEventListener('input',e=>{ query=e.target.value; clearTimeout(rebuild.t); rebuild.t=setTimeout(rebuild,180); });
 addEventListener('keydown',e=>{
   if (e.key==='Escape') return $$('.modal.show').forEach(m=>m.classList.remove('show'));
@@ -720,13 +759,15 @@ $('#addBtn').onclick=()=>openEdit();
 $('#steamBtn').onclick=openSteam;
 
 // Ekle / düzenle
-let editing=null, eType='film', eRating=0;
+let editing=null, eType='film', eRating=0, eCat='';
 const form=$('#editForm');
 function setType(t){ eType=t; $$('#typeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $('#dateLbl').textContent = t!=='game'?'İzlediğim tarih':'Oynadığım tarih';
   $('#extraLbl').textContent = t!=='game'?'Yapım yılı':'Platform';
   form.extra.placeholder = t!=='game'?'ör. 2014':'ör. PS5, PC';
-  $('#epRow').hidden = t!=='series'; }
+  $('#epRow').hidden = t!=='series'; $('#catRow').hidden = t==='game'; }
+function setCat(k){ eCat=k; $('#catSeg').innerHTML=[['','Otomatik'],...Object.entries(CATS)].map(([c,l])=>`<button type="button" data-c="${c}" class="${c===k?'on':''}">${l}</button>`).join(''); }
+$('#catSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setCat(b.dataset.c); });
 function setStars(n){ eRating=n; $('#stars').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" class="${i<=n?'on':''}">★</button>`).join(''); }
 $('#stars').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setStars(+b.dataset.s===eRating?0:+b.dataset.s); });
 $('#typeSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setType(b.dataset.t); });
@@ -764,7 +805,7 @@ function openEdit(it=null){
   editing=it; form.reset(); $('#editMsg').textContent='';
   $('#editTitle').textContent = it?'Anıyı düzenle':'Anı ekle';
   $('#toBulk').hidden = !!it;
-  setType(it?.type||'film'); setStars(it?.rating||0);
+  setType(it?.type||'film'); setStars(it?.rating||0); setCat(it?.cat||'');
   form.title.value=it?.title||''; form.date.value=it?.date||(it?'':new Date().toISOString().slice(0,10));
   form.extra.value=it?.extra||''; form.image.value=it?.image||''; form.note.value=it?.note||''; form.episodes.value=it?.episodes||'';
   preview(); checkDup(); $$('.modal.show').forEach(m=>m.classList.remove('show')); open('edit'); setTimeout(()=>form.title.focus(),50);
@@ -774,6 +815,7 @@ form.addEventListener('submit',async e=>{
   const v = { type:eType, title:form.title.value.trim(), date:form.date.value||null, extra:form.extra.value.trim(), image:form.image.value.trim(), note:form.note.value.trim(), rating:eRating };
   if (!v.title) return;
   if (eType==='series' && form.episodes.value!=='') v.episodes = Math.max(0, Math.round(+form.episodes.value)); else if (eType==='series') v.episodes = 0;
+  if (eType!=='game') v.cat = eCat;
   checkDup();
   if (dupIt){ const msg=$('#editMsg'); msg.className='msg err'; msg.textContent='Bu kayıt zaten var, ikinci kez eklenmedi.'; form.title.focus(); return; }
   const id = editing?.id || crypto.randomUUID(), wasEdit = !!editing;
@@ -781,14 +823,14 @@ form.addEventListener('submit',async e=>{
   try {
     await mutate(list => {
       const it = list.find(i=>i.id===id);
-      if (it){ if (it.source==='steam'||it.source==='netflix'){ if (v.date!==it.date) it.dateLocked=true; if (v.title!==it.title) it.titleLocked=true; if (v.episodes!=null && v.episodes!==(it.episodes||0)) it.epLocked=true; } if (v.title!==it.title || !v.image) delete it.tmdbMiss; Object.assign(it, v); }
+      if (it){ if (it.source==='steam'||it.source==='netflix'){ if (v.date!==it.date) it.dateLocked=true; if (v.title!==it.title) it.titleLocked=true; if (v.episodes!=null && v.episodes!==(it.episodes||0)) it.epLocked=true; } if (v.title!==it.title || !v.image) delete it.tmdbMiss; Object.assign(it, v); if (!v.cat){ delete it.cat; delete it.catMiss; } }
       else { if (list.some(i => (i.type==='game')===(v.type==='game') && normT(i.title)===normT(v.title))) throw new Error('Bu kayıt zaten var, ikinci kez eklenmedi.');
         list.push({ id, source:'manual', ...v }); }
     }, `${wasEdit?'Düzenlendi':'Eklendi'}: ${v.title}`);
     close(form);
     setTimeout(() => Sphere.flyToId(id, false), 300);
     toast(wasEdit?'Anı güncellendi':'Küreye eklendi ✨');
-    if (v.type!=='game' && !v.image) fetchPoster(id);
+    if (v.type!=='game' && (!v.image || !v.cat)) fetchPoster(id, !!v.image);
   } catch(err){ msg.className='msg err'; msg.textContent=err.message; }
   btn.disabled=false;
 });
@@ -864,6 +906,8 @@ async function openDetail(id){
   if (it.extra) facts.push([it.type!=='game'?'Yapım yılı':'Platform', it.extra]);
   facts.push(['Puan', it.rating ? '★'.repeat(it.rating)+'☆'.repeat(5-it.rating) : '—']);
   $('#dFacts').innerHTML = facts.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
+  if (it.cat) $('#dKick').textContent += ' · ' + CATS[it.cat];
+  detailCat();
   $('#dNote').textContent = it.note || (it.type!=='game' ? `Henüz not yok. Düzenle’ye basıp bu ${it.type==='series'?'dizi':'film'} hakkında bir şey yaz.` : 'Henüz not yok.');
   $('#dBg').style.backgroundImage=''; $('#dPoster').style.backgroundImage='';
   open('detail');
@@ -872,6 +916,16 @@ async function openDetail(id){
   if (h) $('#dBg').style.backgroundImage=`url("${h}")`;
   $('#dPoster').style.backgroundImage = p?`url("${p}")`:`linear-gradient(160deg,hsl(${hue(it.title)} 45% 28%),#111)`;
 }
+// Detay penceresinden tek dokunuşla kategori değiştir
+function detailCat(){ const g = current.type==='game'; $('#dCat').hidden = g;
+  $('#dCat').innerHTML = g ? '' : Object.entries(CATS).map(([k,l]) => `<button type="button" data-c="${k}" class="${k===current.cat?'on':''}">${l}</button>`).join(''); }
+$('#dCat').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.c===current.cat) return;
+  const { id, title } = current, k = b.dataset.c; $$('#dCat button').forEach(x => { x.disabled = true; x.classList.toggle('on', x===b); });
+  try { await mutate(list => { const it = list.find(i => i.id===id); if (it){ it.cat = k; delete it.catMiss; } }, `Kategori: ${title}`);
+    toast(`${title} → ${CATS[k]}`); if (current.id===id) openDetail(id); }
+  catch(err){ toast(err.message); if (current.id===id) detailCat(); }
+});
 $('#dEdit').onclick=()=>openEdit(current);
 $('#dDel').onclick=async()=>{ if(!confirm(`"${current.title}" küreden silinsin mi?`)) return;
   const id=current.id, title=current.title;
@@ -918,20 +972,21 @@ $('#stSync').onclick=async()=>{
 
 // Afişsiz eklenen film/dizinin afişini TMDB'den hemen çek (GitHub Actions'taki TMDB işini tetikler, sonucu bekler)
 const TWF = '/actions/workflows/tmdb.yml';
-async function fetchPoster(ids){
+async function fetchPoster(ids, onlyCat){
   ids = [].concat(ids);
   try {
     const last = async () => { const r = await gh(`${TWF}/runs?per_page=1`); return r.ok ? (await r.json()).workflow_runs?.[0] : null; };
     const before = (await last())?.id;
     const r = await gh(`${TWF}/dispatches`, { method:'POST', body:JSON.stringify({ ref:'main' }) });
     if (!r.ok) return;
-    setTimeout(() => toast('Afiş aranıyor…'), 2800);
+    setTimeout(() => toast(onlyCat ? 'Kategori aranıyor…' : 'Afiş aranıyor…'), 2800);
     for (let i = 0; i < 24; i++){                                   // en fazla ~4 dk
       await new Promise(res => setTimeout(res, 8000));
       const run = await last();
       if (run && run.id !== before && run.status === 'completed'){
         const fresh = (await fetchRemote()).items, got = ids.filter(id => fresh.find(x => x.id === id)?.image);
         items = fresh; rebuild();
+        if (onlyCat){ const c = CATS[items.find(x => x.id === ids[0])?.cat]; toast(c ? `Kategori: ${c}` : 'Kategori bulunamadı, Düzenle’den seçebilirsin'); return; }
         if (ids.length === 1) toast(got.length ? 'Afiş eklendi 🎬' : 'Afiş bulunamadı, Düzenle’den kendin ekleyebilirsin');
         else toast(`${got.length}/${ids.length} afiş eklendi 🎬`);
         if (got.length) setTimeout(() => Sphere.flyToId(got[0], false), 300);

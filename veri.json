@@ -2045,7 +2045,7 @@
    "extra": "2020",
    "episodes": 1,
    "tmdbId": "tv/111743",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "a3405ebe-a427-4d2b-bcb2-a16779abdccd",
@@ -2771,7 +2771,7 @@
    "extra": "2025",
    "episodes": 1,
    "tmdbId": "tv/281006",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "bdc5af47-e17f-4b1a-975a-f01ebfb66780",
@@ -2940,7 +2940,7 @@
    "image": "https://image.tmdb.org/t/p/w500/qoItrYyO2XIvaaGgCQuEf2uwXQa.jpg",
    "extra": "2025",
    "tmdbId": "movie/1371202",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "503292ca-5ddf-4e37-b7f5-3d58589bb654",
@@ -3016,7 +3016,7 @@
    "image": "https://image.tmdb.org/t/p/w500/5IrrXBDFOSZYWSVH5k7po8ufFq9.jpg",
    "extra": "2016",
    "tmdbId": "movie/346672",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "5ed08c95-33cc-4aa5-8690-806b479e6371",
@@ -3275,7 +3275,8 @@
    "note": "",
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/8f36f462-abd0-430f-8a1a-2225a40bf120.jpg",
    "extra": "",
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "drama"
   },
   {
    "id": "77650474-9f43-42cd-8293-1228093162e3",
@@ -3476,7 +3477,7 @@
    "extra": "2020",
    "episodes": 12,
    "tmdbId": "tv/110316",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "2e29f223-d1bd-4464-a640-d7098760431b",
@@ -3829,7 +3830,7 @@
    "image": "https://image.tmdb.org/t/p/w500/pxdmeAKAjeoMIPBrhgULHAZct60.jpg",
    "extra": "2023",
    "tmdbId": "movie/1137064",
-   "cat": "action"
+   "cat": "anim"
   },
   {
    "id": "49e75043-72db-434c-8eac-a08eff2df0d6",
@@ -4028,7 +4029,7 @@
    "image": "https://image.tmdb.org/t/p/w500/KA4dVwWeN5woQXTITlH0RaBkJB.jpg",
    "extra": "1993",
    "tmdbId": "movie/11198",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "8dce85da-d97f-4c77-9988-2d11272d9a1d",
@@ -4104,7 +4105,7 @@
    "image": "https://image.tmdb.org/t/p/w500/6re5NBRLemS5Ysvc60mGUGHz8C6.jpg",
    "extra": "2019",
    "tmdbId": "movie/496967",
-   "cat": "scifi"
+   "cat": "drama"
   },
   {
    "id": "ba9aafd3-0885-4d9b-8ca6-0ced4af698e3",
@@ -4120,7 +4121,7 @@
    "extra": "2024",
    "episodes": 1,
    "tmdbId": "tv/139547",
-   "cat": "drama"
+   "cat": "scifi"
   },
   {
    "id": "1b95da3d-05e0-4db3-96e6-e48345537c3c",
@@ -4274,7 +4275,7 @@
    "extra": "2019",
    "episodes": 1,
    "tmdbId": "tv/86830",
-   "cat": "anim"
+   "cat": "action"
   },
   {
    "id": "fbdf3e4d-48ee-48cd-8263-bffc4ec020a0",
@@ -4289,7 +4290,7 @@
    "image": "https://image.tmdb.org/t/p/w500/qjITHUn6ex0R1aVxd3MCigE6tsM.jpg",
    "extra": "2021",
    "tmdbId": "movie/567748",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "5b623836-556e-44ec-a02d-1e450f3e6002",
@@ -4412,7 +4413,7 @@
    "extra": "2024",
    "episodes": 1,
    "tmdbId": "tv/202783",
-   "cat": "anim"
+   "cat": "action"
   },
   {
    "id": "4ff18d30-7772-470a-a855-a13e05dfb19f",
@@ -4612,7 +4613,7 @@
    "extra": "2023",
    "episodes": 9,
    "tmdbId": "tv/218539",
-   "cat": "horror"
+   "cat": "drama"
   },
   {
    "id": "25e80f92-0ad2-4f67-965f-e79e70015f55",
@@ -4750,7 +4751,7 @@
    "extra": "2024",
    "episodes": 3,
    "tmdbId": "tv/240125",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "85271351-e555-4b18-82ca-9fbf975e5eeb",
@@ -4827,7 +4828,7 @@
    "note": "",
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/7da593d5-190b-4ffe-b70e-cdfc28672f58.jpg",
    "extra": "",
-   "catMiss": true
+   "cat": "drama"
   },
   {
    "id": "e95ffc40-fc17-45b6-9a37-b20fe254f7f3",
@@ -5027,7 +5028,8 @@
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/66ffb34b-ea61-4feb-931d-f331e3b32997.jpg",
    "extra": "",
    "episodes": 17,
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "horror"
   },
   {
    "id": "db0b80f1-32c8-4634-9f4f-45bb68fde811",
@@ -5211,7 +5213,7 @@
    "extra": "2023",
    "episodes": 2,
    "tmdbId": "tv/156902",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "6238b281-3e6e-40a9-bcc8-1cad301ce925",
@@ -5442,7 +5444,7 @@
    "extra": "2023",
    "tmdbId": "movie/12101",
    "titleLocked": true,
-   "cat": "scifi"
+   "cat": "drama"
   },
   {
    "id": "d7813759-b345-4c1d-af94-b5abccaa0fae",
@@ -5534,7 +5536,7 @@
    "extra": "2021",
    "episodes": 12,
    "tmdbId": "tv/128883",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "f556d421-3d56-4943-a120-8962de43e44b",
@@ -5672,7 +5674,7 @@
    "image": "https://image.tmdb.org/t/p/w500/s1VzVhXlqsevi8zeCMG9A16nEUf.jpg",
    "extra": "2023",
    "tmdbId": "movie/638974",
-   "cat": "action"
+   "cat": "anim"
   },
   {
    "id": "74a667ea-b97e-4198-929b-0b6797d9e38b",
@@ -5808,7 +5810,8 @@
    "note": "",
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/36db6224-11ef-49fa-86e6-2a8679e02037.jpg",
    "extra": "",
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "drama"
   },
   {
    "id": "8a2373e5-2c16-443f-afc1-b91a2693aeb2",
@@ -5933,7 +5936,7 @@
    "image": "https://image.tmdb.org/t/p/w500/bxHULJqeW1GlPWr7uvRoWQWsDIe.jpg",
    "extra": "2004",
    "tmdbId": "movie/27275",
-   "cat": "scifi"
+   "cat": "anim"
   },
   {
    "id": "77ab8d21-e123-4298-ae0c-ed128a695386",
@@ -5948,7 +5951,7 @@
    "image": "https://image.tmdb.org/t/p/w500/7s4tHdjh8KRnuXPZ2QnbkZjieES.jpg",
    "extra": "1995",
    "tmdbId": "movie/9312",
-   "cat": "scifi"
+   "cat": "action"
   },
   {
    "id": "71b747d5-4b80-4b6a-ab1e-1b9237a22338",
@@ -5964,7 +5967,7 @@
    "extra": "2020",
    "episodes": 1,
    "tmdbId": "tv/112152",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "c9872fda-5db2-4253-b69b-b1722788e41a",
@@ -6165,7 +6168,7 @@
    "image": "https://image.tmdb.org/t/p/w500/dBz61uAt6xjJt4yqhiZXQt0a1bB.jpg",
    "extra": "2021",
    "tmdbId": "movie/845222",
-   "cat": "scifi"
+   "cat": "horror"
   },
   {
    "id": "821762d7-8f4b-4c82-97a0-d64c4fc2677b",
@@ -6258,7 +6261,7 @@
    "extra": "2021",
    "episodes": 15,
    "tmdbId": "tv/135897",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "3c7607ce-c2d9-482e-ac87-524951a22726",
@@ -6274,7 +6277,7 @@
    "extra": "2022",
    "episodes": 1,
    "tmdbId": "tv/130368",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "e29fc5a6-b122-43c7-b1e4-811cdfcaf525",
@@ -6351,7 +6354,7 @@
    "extra": "2019",
    "episodes": 6,
    "tmdbId": "tv/96049",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "453a1e06-2913-488a-8499-373db2d57784",
@@ -6505,7 +6508,7 @@
    "extra": "2020",
    "episodes": 7,
    "tmdbId": "tv/106465",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "7bb92a7c-5fd4-428f-9350-35d7ea118367",
@@ -6552,7 +6555,7 @@
    "image": "https://image.tmdb.org/t/p/w500/HKr6HSGZyZBcI38rR1NjwsIcc0.jpg",
    "extra": "2020",
    "tmdbId": "movie/575604",
-   "cat": "scifi"
+   "cat": "horror"
   },
   {
    "id": "82a5342d-ce1f-4204-a896-7b04735efa5d",
@@ -6568,7 +6571,7 @@
    "extra": "2016",
    "episodes": 6,
    "tmdbId": "tv/63210",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "5c6c1c7e-d93d-4144-9066-9e927adf22d0",
@@ -6616,7 +6619,7 @@
    "extra": "2017",
    "episodes": 16,
    "tmdbId": "tv/74074",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "c0557027-f139-4cd8-b647-d54fc197def7",
@@ -6772,7 +6775,7 @@
    "extra": "2020",
    "episodes": 16,
    "tmdbId": "tv/98827",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "fd766731-273e-4919-bd24-30b585116b08",
@@ -7054,7 +7057,7 @@
    "extra": "2017",
    "episodes": 1,
    "tmdbId": "tv/70813",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "5df87298-97ca-4049-9c3e-13a7666a5cbd",
@@ -7085,7 +7088,7 @@
    "extra": "2017",
    "episodes": 6,
    "tmdbId": "tv/75387",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "08594945-1923-43b9-84de-492c2eefc6e5",
@@ -7101,7 +7104,7 @@
    "extra": "2022",
    "episodes": 10,
    "tmdbId": "tv/154825",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "04ebc4b4-fff1-4733-a82d-de3588d6803d",
@@ -7209,7 +7212,7 @@
    "extra": "2020",
    "episodes": 1,
    "tmdbId": "tv/107851",
-   "cat": "drama"
+   "cat": "horror"
   },
   {
    "id": "20f1c4e2-6156-44c4-b901-87c48dc0f3e2",
@@ -7241,7 +7244,7 @@
    "extra": "2015",
    "episodes": 1,
    "tmdbId": "tv/82043",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "88489d34-287d-4fba-a59c-12000d46e26c",
@@ -7381,7 +7384,7 @@
    "extra": "2016",
    "episodes": 20,
    "tmdbId": "tv/64122",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "1ecefe9e-77f4-4af6-a50f-6ef714bb1a75",
@@ -7396,7 +7399,7 @@
    "image": "https://image.tmdb.org/t/p/w500/bl8QscB46amHszOcZaL1vH43ei6.jpg",
    "extra": "2018",
    "tmdbId": "movie/529210",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "1573d36e-2fe3-4f66-92d9-bc0f32910127",
@@ -7613,7 +7616,7 @@
    "image": "https://image.tmdb.org/t/p/w500/nx7TmJDMkgyBc09DVo5ze52Wt3F.jpg",
    "extra": "2019",
    "tmdbId": "movie/496243",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "f38d6bfe-a5ec-43f1-912d-a1fb1c929ddb",
@@ -7661,7 +7664,7 @@
    "extra": "2019",
    "episodes": 1,
    "tmdbId": "tv/85220",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "d3ae8941-22b9-4b9b-ab43-87566eea530a",
@@ -7816,7 +7819,7 @@
    "image": "https://image.tmdb.org/t/p/w500/3cccEF9QZgV9bLWyupJO41HSrOV.jpg",
    "extra": "2022",
    "tmdbId": "movie/890656",
-   "cat": "scifi"
+   "cat": "action"
   },
   {
    "id": "7f5fe798-a3f2-465f-b7f7-f580c13176b1",
@@ -7878,7 +7881,7 @@
    "extra": "2017",
    "episodes": 14,
    "tmdbId": "tv/70744",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "4f2ec12f-b268-43db-ad2b-30e9523cff6c",
@@ -7894,7 +7897,7 @@
    "extra": "2017",
    "episodes": 1,
    "tmdbId": "tv/74076",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "04509936-c867-4314-ba7b-39246a9df06f",
@@ -8003,7 +8006,7 @@
    "image": "https://image.tmdb.org/t/p/w500/jsE92b3KolZz1O88biKobhYx92r.jpg",
    "extra": "2021",
    "tmdbId": "movie/615678",
-   "cat": "scifi"
+   "cat": "anim"
   },
   {
    "id": "da766ecf-c7fa-4d38-8394-753a2fb304fc",
@@ -8171,7 +8174,8 @@
    "note": "",
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/f293c18e-841e-4b93-9bd9-78c2c7660faa.jpg",
    "extra": "",
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "scifi"
   },
   {
    "id": "afaf14fe-e08f-41b0-8431-9637d369746a",
@@ -8279,7 +8283,7 @@
    "extra": "2017",
    "episodes": 5,
    "tmdbId": "tv/74939",
-   "cat": "drama"
+   "cat": "scifi"
   },
   {
    "id": "bf6e3135-457f-45df-b640-5450fed9e7ed",
@@ -8295,7 +8299,7 @@
    "extra": "2017",
    "episodes": 33,
    "tmdbId": "tv/71446",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "8c1f2a59-4a01-4631-a7a3-486100b9cafb",
@@ -8653,7 +8657,7 @@
    "extra": "2021",
    "episodes": 8,
    "tmdbId": "tv/110356",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "40a4859c-d05b-4237-be7f-a009998779ef",
@@ -8732,7 +8736,7 @@
    "extra": "2020",
    "episodes": 9,
    "tmdbId": "tv/100897",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "ed325f55-d80b-4323-ac6d-0058c0ecf7f6",
@@ -8796,7 +8800,7 @@
    "extra": "2020",
    "episodes": 1,
    "tmdbId": "tv/104247",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "48e6eed8-229f-452c-ba0b-e5152894eb14",
@@ -8812,7 +8816,7 @@
    "extra": "2017",
    "episodes": 1,
    "tmdbId": "tv/68250",
-   "cat": "drama"
+   "cat": "scifi"
   },
   {
    "id": "14a516a2-bd70-4cec-ba77-b20bc5a3e99c",
@@ -8921,7 +8925,7 @@
    "image": "https://image.tmdb.org/t/p/w500/5v3xYyHyJJKIyraRyR64szqCTkO.jpg",
    "extra": "2008",
    "tmdbId": "movie/24426",
-   "cat": "scifi"
+   "cat": "anim"
   },
   {
    "id": "bf65b71b-1cff-4c84-9125-f22e71ab7584",
@@ -9032,7 +9036,7 @@
    "extra": "2011",
    "episodes": 1,
    "tmdbId": "tv/37678",
-   "cat": "anim"
+   "cat": "action"
   },
   {
    "id": "c4fb0554-65d1-4b8d-a248-e0b4eaa893a8",
@@ -9246,7 +9250,7 @@
    "image": "https://image.tmdb.org/t/p/w500/wv9zBDj3v8GsmHtfas8AUP902hg.jpg",
    "extra": "1976",
    "tmdbId": "movie/840208",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "e2a9089b-3806-459f-827c-9b7d5e99e221",
@@ -9310,7 +9314,7 @@
    "extra": "2026",
    "episodes": 13,
    "tmdbId": "tv/316705",
-   "catMiss": true
+   "cat": "drama"
   },
   {
    "id": "fa841c97-20e2-409f-ae10-d01778277498",
@@ -9529,7 +9533,7 @@
    "extra": "2012",
    "episodes": 1,
    "tmdbId": "tv/46437",
-   "cat": "anim"
+   "cat": "horror"
   },
   {
    "id": "15d14c56-313b-4a54-8ed7-4bbf1c250733",
@@ -9590,7 +9594,7 @@
    "image": "https://image.tmdb.org/t/p/w500/upAYxsju9jV7hU3k7pxYtS4exyL.jpg",
    "extra": "2018",
    "tmdbId": "movie/422128",
-   "cat": "drama"
+   "cat": "anim"
   },
   {
    "id": "75d9d2b2-207f-421a-ba85-3c3673ff39b4",
@@ -9650,7 +9654,7 @@
    "image": "https://image.tmdb.org/t/p/w500/mCAg3CStlGFw0de1U9MgmxKxwV7.jpg",
    "extra": "2021",
    "tmdbId": "movie/471498",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "9769f24a-7991-4c07-bbc1-c982b0c9b49f",
@@ -9665,7 +9669,7 @@
    "image": "https://image.tmdb.org/t/p/w500/wbHL4gTuRdalVy6dJaY9SZ9O5ne.jpg",
    "extra": "2013",
    "tmdbId": "movie/93456",
-   "cat": "anim"
+   "cat": "scifi"
   },
   {
    "id": "912ab235-f1f6-4718-9989-b3f61934fb7f",
@@ -9775,7 +9779,7 @@
    "image": "https://image.tmdb.org/t/p/w500/tBbXymWUqIjrzZ99iBg4NwlNeBX.jpg",
    "extra": "1946",
    "tmdbId": "movie/137586",
-   "cat": "scifi"
+   "cat": "action"
   },
   {
    "id": "a18f195d-686c-4c83-8617-59064828260d",
@@ -9790,7 +9794,7 @@
    "image": "https://image.tmdb.org/t/p/w500/q6td6iYznteJpVfEAImYCiGNDh2.jpg",
    "extra": "2026",
    "tmdbId": "movie/1620848",
-   "catMiss": true
+   "cat": "horror"
   },
   {
    "id": "a7999366-6ef7-45b3-a77d-54dc4bb158ac",
@@ -10052,7 +10056,7 @@
    "image": "https://image.tmdb.org/t/p/w500/uQACcCZqd7WCTRin9xRIW5gr1bd.jpg",
    "extra": "1993",
    "tmdbId": "movie/7305",
-   "cat": "action"
+   "cat": "horror"
   },
   {
    "id": "374c1bb7-c37d-4c99-8433-159e5c00d963",
@@ -10084,7 +10088,7 @@
    "extra": "1976",
    "episodes": 4,
    "tmdbId": "tv/494",
-   "cat": "anim"
+   "cat": "scifi"
   },
   {
    "id": "b3da41f4-398d-4640-81ad-14b546fea1b2",
@@ -10407,7 +10411,7 @@
    "image": "https://image.tmdb.org/t/p/w500/sFhzvwgv04VUmedB7pOO4cMP9xq.jpg",
    "extra": "1993",
    "tmdbId": "movie/10443",
-   "cat": "drama"
+   "cat": "anim"
   },
   {
    "id": "644dcfcb-ec74-42bb-9199-ec1ac6e99b33",
@@ -10499,7 +10503,7 @@
    "extra": "2017",
    "episodes": 16,
    "tmdbId": "tv/74682",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "3448d343-9961-457c-8978-55a2b3cb4e4b",
@@ -10515,7 +10519,7 @@
    "extra": "2015",
    "episodes": 5,
    "tmdbId": "tv/63351",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "6f6ced22-68d2-4bac-81b1-c662b7550725",
@@ -10609,7 +10613,7 @@
    "extra": "2016",
    "episodes": 16,
    "tmdbId": "tv/66393",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "5470310f-13bd-42e4-b708-73f1cacc93b7",
@@ -10657,7 +10661,7 @@
    "extra": "2020",
    "episodes": 1,
    "tmdbId": "tv/97766",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "432b388d-2c4d-4fbe-8430-04bfb5ced5bd",
@@ -10673,7 +10677,7 @@
    "extra": "2010",
    "episodes": 16,
    "tmdbId": "tv/33544",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "0df30c66-dfdc-4d74-a139-1835e4204d79",
@@ -10797,7 +10801,7 @@
    "extra": "2008",
    "episodes": 1,
    "tmdbId": "tv/1409",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "fc264542-e3af-45b3-86fd-84067e8a04ca",
@@ -10859,7 +10863,7 @@
    "extra": "2020",
    "episodes": 6,
    "tmdbId": "tv/87313",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "4c93d2ee-28ce-4a92-9c49-874c22fe30fa",
@@ -10938,7 +10942,7 @@
    "extra": "2016",
    "episodes": 16,
    "tmdbId": "tv/66330",
-   "cat": "drama"
+   "cat": "scifi"
   },
   {
    "id": "0d535654-c9aa-4b28-9dad-7ffc1d2f3cee",
@@ -10970,7 +10974,7 @@
    "extra": "2018",
    "episodes": 16,
    "tmdbId": "tv/78869",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "4e264f10-1a8e-4ad7-8fe6-976f1cc86cff",
@@ -10986,7 +10990,7 @@
    "extra": "2017",
    "episodes": 14,
    "tmdbId": "tv/71349",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "fb810b98-e272-4153-b1a2-ee4fc788d98d",
@@ -11298,7 +11302,7 @@
    "image": "https://image.tmdb.org/t/p/w500/7VmmoUkPaqdkoehBinSMNyjJd4c.jpg",
    "extra": "2012",
    "tmdbId": "movie/72105",
-   "cat": "scifi"
+   "cat": "anim"
   },
   {
    "id": "e6491d1b-eb2b-4ad5-a35c-29a7b2514c7e",
@@ -11599,7 +11603,8 @@
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/62884dab-afc3-48a3-b87c-3dc16afaa190.jpg",
    "extra": "2020",
    "episodes": 8,
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "drama"
   },
   {
    "id": "b906494e-dc75-40c1-a8b5-b6ca0bed4778",
@@ -11676,7 +11681,7 @@
    "image": "https://image.tmdb.org/t/p/w500/xobQ2MsXEoKcs3OdWNvY4vdFeVy.jpg",
    "extra": "2024",
    "tmdbId": "movie/1242765",
-   "cat": "action"
+   "cat": "scifi"
   },
   {
    "id": "451bb297-2e15-4dd5-90e0-ed1ccda71f7d",
@@ -11692,7 +11697,7 @@
    "extra": "2019",
    "episodes": 2,
    "tmdbId": "movie/640154",
-   "cat": "drama"
+   "cat": "anim"
   },
   {
    "id": "30abf175-0ec8-4b96-945f-c34880b920ca",
@@ -11801,7 +11806,7 @@
    "extra": "2016",
    "episodes": 16,
    "tmdbId": "tv/67084",
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "58ac4e9c-8116-4399-a359-0041e20d9ab5",
@@ -12059,7 +12064,7 @@
    "image": "https://image.tmdb.org/t/p/w500/febZShKS0a3zCaAIcTdnIlD2S0A.jpg",
    "extra": "2025",
    "tmdbId": "movie/1499875",
-   "cat": "action"
+   "cat": "scifi"
   },
   {
    "id": "1ab8fc53-6670-4304-899c-3657a5f9a9ba",
@@ -12244,7 +12249,8 @@
    "note": "",
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/30637b4c-93f9-4ad3-ad00-3ff9e5a1f452.jpg",
    "extra": "",
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "drama"
   },
   {
    "id": "d5457613-3078-44ce-98dd-c9a3e7d39fe8",
@@ -12336,7 +12342,7 @@
    "image": "https://image.tmdb.org/t/p/w500/p5vsOFlPOfdBEXSgrW9fcxdfJNC.jpg",
    "extra": "2019",
    "tmdbId": "movie/577990",
-   "cat": "action"
+   "cat": "anim"
   },
   {
    "id": "91b3551b-2c2c-4c28-96e7-f87e68a08df2",
@@ -12368,7 +12374,7 @@
    "extra": "2015",
    "tmdbId": "movie/65057",
    "dateLocked": true,
-   "cat": "anim"
+   "cat": "drama"
   },
   {
    "id": "6abf18aa-bf05-49ab-a50a-b69f496c9733",
@@ -12520,7 +12526,7 @@
    "image": "https://image.tmdb.org/t/p/w500/2Sy0anrKQ13GKgX78EXnGGpYUtz.jpg",
    "extra": "2016",
    "tmdbId": "movie/324786",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "c1f99995-c83c-404c-8a87-3e42f222d0a2",
@@ -12660,7 +12666,7 @@
    "image": "https://image.tmdb.org/t/p/w500/5f3xKikTFFeDCQAK47a1EwNxDcw.jpg",
    "extra": "2018",
    "tmdbId": "movie/517388",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "98940cf6-feb0-4753-a64f-061fdb30518c",
@@ -12798,7 +12804,7 @@
    "image": "https://image.tmdb.org/t/p/w500/l6rn8sMGG71tPnQr6Tq9GshLUi.jpg",
    "extra": "2013",
    "tmdbId": "movie/122906",
-   "cat": "scifi"
+   "cat": "drama"
   },
   {
    "id": "771884c8-7486-4088-9d8d-5584031e51e0",
@@ -12859,7 +12865,7 @@
    "image": "https://image.tmdb.org/t/p/w500/bSMSO9xupd4R4vwTPqigHn2quLN.jpg",
    "extra": "2019",
    "tmdbId": "movie/514999",
-   "cat": "drama"
+   "cat": "anim"
   },
   {
    "id": "ef591413-eb54-48d2-a801-c0b395a1ae49",
@@ -12997,7 +13003,7 @@
    "extra": "2019",
    "episodes": 3,
    "tmdbId": "tv/80055",
-   "cat": "drama"
+   "cat": "horror"
   },
   {
    "id": "f2987568-5667-45ab-893a-b8085cc2932f",
@@ -13269,7 +13275,7 @@
    "image": "https://image.tmdb.org/t/p/w500/pHPN5FEsSlfUxH4mX0ILtiEPOVE.jpg",
    "extra": "2018",
    "tmdbId": "movie/300668",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "ae09c7cf-dd38-4b8e-a1ed-dfae2c92efa3",
@@ -13299,7 +13305,7 @@
    "image": "https://image.tmdb.org/t/p/w500/oW1v3xDSOcjAH6ztghFXLCXiDL.jpg",
    "extra": "2022",
    "tmdbId": "movie/901563",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "58af8883-87c8-47db-9054-8d51ca696983",
@@ -13664,7 +13670,7 @@
    "image": "https://image.tmdb.org/t/p/w500/Al5j8kScwVoPOeIGJfys1Uhf61s.jpg",
    "extra": "2004",
    "tmdbId": "movie/21385",
-   "cat": "anim"
+   "cat": "action"
   },
   {
    "id": "664f571d-1576-4b7e-8939-29452cae83a0",
@@ -13862,7 +13868,7 @@
    "image": "https://image.tmdb.org/t/p/w500/lCeVXHccP1Z8NufF5mL21w4WYEk.jpg",
    "extra": "2018",
    "tmdbId": "movie/384521",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "5d308198-2941-442d-93ff-4037b3beb488",
@@ -13893,7 +13899,7 @@
    "image": "https://image.tmdb.org/t/p/w500/y4E5oRiHMTFkEB12IIcpbKbKzDW.jpg",
    "extra": "1932",
    "tmdbId": "movie/877",
-   "cat": "action"
+   "cat": "horror"
   },
   {
    "id": "95d837a6-e09f-4023-bcb1-a1c81a172834",
@@ -14058,7 +14064,8 @@
    "note": "",
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/41db7c18-6446-4037-beec-06a113849867.jpg",
    "extra": "2015",
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "action"
   },
   {
    "id": "7002b1ac-de4d-4c42-ac7c-3b6039cab432",
@@ -14073,7 +14080,7 @@
    "image": "https://image.tmdb.org/t/p/w500/qqYOlCee3X7cKg05EOQH1htcHmy.jpg",
    "extra": "2018",
    "tmdbId": "movie/411143",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "330360a5-03da-4c27-8750-12c469482493",
@@ -14171,7 +14178,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/133121",
-   "cat": "anim"
+   "cat": "horror"
   },
   {
    "id": "b542b5f0-6be2-46b3-9949-e967a8c814ed",
@@ -14184,7 +14191,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/13648",
-   "cat": "anim"
+   "cat": "horror"
   },
   {
    "id": "199898b9-2812-4bcf-b9d4-12f414f23c34",
@@ -14470,7 +14477,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/52520",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "baa6f61a-aa18-4737-a1a5-30e45179b4bd",
@@ -14600,7 +14607,8 @@
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/bcac4211-dab4-442b-af60-e751cb99fdef.jpg",
    "note": "",
    "rating": 0,
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "drama"
   },
   {
    "id": "1aba0884-f185-45eb-ada8-71ff79b9d1e1",
@@ -14627,7 +14635,7 @@
    "rating": 0,
    "episodes": 2,
    "tmdbId": "tv/5920",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "197276b0-8e12-4c80-b0bf-5b7b28e7e320",
@@ -14869,7 +14877,8 @@
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/87055f06-0b07-46fe-9c3b-b9826cfd2406.jpg",
    "note": "",
    "rating": 0,
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "scifi"
   },
   {
    "id": "e23686d6-eef9-49d4-9bcd-b5538be3fa5d",
@@ -14895,7 +14904,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/364394",
-   "cat": "scifi"
+   "cat": "anim"
   },
   {
    "id": "0daac2b7-19d8-4353-a4ee-df853bbb6b71",
@@ -14921,7 +14930,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/324544",
-   "cat": "horror"
+   "cat": "action"
   },
   {
    "id": "8546c0db-f8ee-4ab8-a136-1f48b0635927",
@@ -14946,7 +14955,8 @@
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/2cf8b956-37dc-4614-ba2b-db5732539792.jpg",
    "note": "",
    "rating": 0,
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "anim"
   },
   {
    "id": "fc3eba2b-35e8-4092-87ca-086d524bd46c",
@@ -15115,7 +15125,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/395992",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "80cb3105-3631-425f-9e28-cfff7cd179af",
@@ -15127,7 +15137,8 @@
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/8ad6ab0a-b4ef-4c2e-b76d-2ee2eb866160.jpg",
    "note": "",
    "rating": 0,
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "scifi"
   },
   {
    "id": "c2bdebb5-2947-4996-840f-4180741f3668",
@@ -15218,7 +15229,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/70981",
-   "cat": "horror"
+   "cat": "scifi"
   },
   {
    "id": "941e2add-2993-4ea3-a4dc-d016a330b182",
@@ -15244,7 +15255,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/14869",
-   "cat": "scifi"
+   "cat": "action"
   },
   {
    "id": "adde0a54-524d-4433-a2a3-37e4ca6408ab",
@@ -15257,7 +15268,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/72559",
-   "cat": "scifi"
+   "cat": "action"
   },
   {
    "id": "51878702-72df-4b03-a0e0-1614b71f88fa",
@@ -15295,7 +15306,8 @@
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/0f0c91ac-46c4-4caa-aad4-c71bdffaf3e1.jpg",
    "note": "",
    "rating": 0,
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "action"
   },
   {
    "id": "9660ba32-aca1-48ac-8542-f2f8263110ee",
@@ -15385,7 +15397,8 @@
    "image": "https://raw.githubusercontent.com/furkanbjk46-stack/ani-kuresi/main/yuklemeler/88b6c09b-cd04-4bab-8d98-d22d67370d20.jpg",
    "note": "",
    "rating": 0,
-   "tmdbMiss": true
+   "tmdbMiss": true,
+   "cat": "scifi"
   },
   {
    "id": "47c3cedb-9182-4bff-a1f4-e304e207cad3",
@@ -15528,7 +15541,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/1153576",
-   "cat": "scifi"
+   "cat": "action"
   },
   {
    "id": "86786d2d-a8e4-4814-8be4-6d5c8e8e963f",
@@ -15567,7 +15580,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/51828",
-   "cat": "drama"
+   "cat": "action"
   },
   {
    "id": "a6423237-006f-4e69-b0ad-804866df543e",
@@ -15580,7 +15593,7 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/280",
-   "cat": "scifi"
+   "cat": "action"
   },
   {
    "id": "1605ecdb-9dfd-428a-b149-7ec1824acc87",

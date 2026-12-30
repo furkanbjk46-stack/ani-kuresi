@@ -57,7 +57,7 @@ async function find(it) {
 }
 
 // Site kategorileri: scifi (bilimkurgu/fantastik) · drama (drama/romantik) · action (aksiyon/macera) · anim (animasyon/komedi) · horror (korku)
-const HORROR = /horror|zombie|haunt|slasher|demon|exorcis|supernatural horror|evil spirit/;
+const HORROR = /horror|zombie|haunt|slasher|exorcis/;
 function category(d) {
   const g = (d.genres || []).map(x => x.id), has = (...a) => a.some(x => g.includes(x));
   const kw = (d.keywords?.keywords || d.keywords?.results || []).map(k => k.name.toLowerCase());
@@ -66,6 +66,7 @@ function category(d) {
   if (has(878, 14, 10765)) return 'scifi';
   if (has(10749)) return 'drama';
   if (has(28, 12, 10759)) return 'action';
+  if (has(35) && has(18) && ['ko', 'zh', 'ja', 'th'].includes(d.original_language)) return 'drama';   // Uzak Doğu romantik komedi dizileri
   const lead = g.find(x => [35, 18].includes(x));
   if (lead === 35 || has(10764, 10767)) return 'anim';
   if (has(18, 99, 36, 10402, 10751, 10766, 10770)) return 'drama';
