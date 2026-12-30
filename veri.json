@@ -15009,6 +15009,19 @@
    "rating": 0,
    "cat": "action",
    "tmdbId": "movie/22832"
+  },
+  {
+   "id": "0116821e-2a81-4b0f-84d1-a1ca5e35cb81",
+   "source": "manual",
+   "type": "series",
+   "title": "Avatar The Last Airbender",
+   "date": "2025-08-13",
+   "extra": "2024-2026",
+   "image": "",
+   "note": "",
+   "rating": 0,
+   "episodes": 15,
+   "cat": "scifi"
   }
  ]
 }
