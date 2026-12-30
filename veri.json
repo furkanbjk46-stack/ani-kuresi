@@ -14887,10 +14887,11 @@
    "type": "film",
    "title": "Avengers Sonsuzluk Savaşı",
    "date": "2018-11-16",
-   "extra": "",
-   "image": "",
+   "extra": "2018",
+   "image": "https://image.tmdb.org/t/p/w500/7FQTJyrvhUp9oYDhHgujWRlxUES.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/299536"
   }
  ]
 }
