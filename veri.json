@@ -9737,21 +9737,6 @@
    "cat": "scifi"
   },
   {
-   "id": "eff90f69-697f-4dbb-8be3-7082ad47a77a",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Night in Paradise",
-   "title": "Night in Paradise",
-   "date": "2021-04-27",
-   "firstDate": "2021-04-27",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/tBbXymWUqIjrzZ99iBg4NwlNeBX.jpg",
-   "extra": "1946",
-   "tmdbId": "movie/137586",
-   "cat": "action"
-  },
-  {
    "id": "a18f195d-686c-4c83-8617-59064828260d",
    "type": "film",
    "source": "netflix",
