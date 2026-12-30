@@ -4426,22 +4426,6 @@
    "cat": "scifi"
   },
   {
-   "id": "d8d677fc-24cb-4ab9-93ed-949cc336facc",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "The Bequeathed",
-   "title": "The Bequeathed",
-   "date": "2024-01-21",
-   "firstDate": "2024-01-21",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/bsD8aEB3RYTUYjwkP6kIMH8HmW7.jpg",
-   "extra": "2024",
-   "episodes": 1,
-   "tmdbId": "tv/212553",
-   "cat": "drama"
-  },
-  {
    "id": "c6f28f84-8a0b-46c3-b27e-a03f6d350900",
    "type": "series",
    "source": "netflix",
