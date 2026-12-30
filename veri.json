@@ -6742,22 +6742,6 @@
    "cat": "drama"
   },
   {
-   "id": "df6c771f-7dd4-491c-863d-f71889e1de5c",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Fight for My Way",
-   "title": "Fight for My Way",
-   "date": "2022-05-11",
-   "firstDate": "2022-05-11",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/u6N8Uv5j7P0xi8y88db7ab8qcuL.jpg",
-   "extra": "2017",
-   "episodes": 1,
-   "tmdbId": "tv/70813",
-   "cat": "drama"
-  },
-  {
    "id": "5df87298-97ca-4049-9c3e-13a7666a5cbd",
    "type": "film",
    "source": "netflix",
