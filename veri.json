@@ -14875,10 +14875,11 @@
    "type": "film",
    "title": "Avengers Ultron Çağı",
    "date": "2015-11-03",
-   "extra": "",
-   "image": "",
+   "extra": "2015",
+   "image": "https://image.tmdb.org/t/p/w500/y3t1t4FlQpDdtpoVsXC6IzeMjUH.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/99861"
   }
  ]
 }
