@@ -12591,22 +12591,6 @@
    "cat": "horror"
   },
   {
-   "id": "74de3cc4-8e23-4a88-8647-0d9813602370",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Baby",
-   "title": "Baby",
-   "date": "2019-01-15",
-   "firstDate": "2019-01-15",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/kSKgyS5ZwiMj97VQ2lD9IBtg1Wd.jpg",
-   "extra": "2018",
-   "episodes": 1,
-   "tmdbId": "tv/82700",
-   "cat": "drama"
-  },
-  {
    "id": "7fc0a6ac-e369-479c-9385-4d0fa6ef6df5",
    "type": "film",
    "source": "netflix",
