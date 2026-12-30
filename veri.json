@@ -14920,6 +14920,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/333339"
+  },
+  {
+   "id": "7e44358a-bc96-4e34-8af4-ef86d1a4efa1",
+   "source": "manual",
+   "type": "film",
+   "title": "Valerian Ve Bin Gezegen İmparatorluğu",
+   "date": "2018-12-05",
+   "extra": "2017",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
