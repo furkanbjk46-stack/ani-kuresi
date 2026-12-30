@@ -11766,21 +11766,6 @@
    "cat": "action"
   },
   {
-   "id": "7d30f660-88fc-44cf-8b09-16d191d0e2d9",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Annem",
-   "title": "Annem",
-   "date": "2020-03-04",
-   "firstDate": "2020-03-04",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/oqmhLbEvqJLHybNP5ODWA5tBpil.jpg",
-   "extra": "2004",
-   "tmdbId": "movie/48266",
-   "cat": "drama"
-  },
-  {
    "id": "0a9f3e54-6735-4dd7-b755-1fff06d58176",
    "type": "film",
    "source": "netflix",
