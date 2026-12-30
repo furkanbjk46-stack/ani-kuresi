@@ -4723,22 +4723,6 @@
    "cat": "action"
   },
   {
-   "id": "d242041c-9dc0-4cb3-a68f-aed5236cb188",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Trillion Game",
-   "title": "Trillion Game",
-   "date": "2023-11-18",
-   "firstDate": "2023-11-18",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/1AZR7verJU9q38CjGXWKTc6YScR.jpg",
-   "extra": "2024",
-   "episodes": 3,
-   "tmdbId": "tv/240125",
-   "cat": "drama"
-  },
-  {
    "id": "85271351-e555-4b18-82ca-9fbf975e5eeb",
    "type": "film",
    "source": "netflix",
