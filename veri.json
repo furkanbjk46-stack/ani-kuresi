@@ -9263,20 +9263,6 @@
    "tmdbId": "movie/137586"
   },
   {
-   "id": "a54cfa96-11f9-41a2-bb13-ec028327bfb8",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Dragon Quest Your Story",
-   "title": "Dragon Quest Your Story",
-   "date": "2021-04-27",
-   "firstDate": "2021-04-27",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/hehlwNM5Lpzo7ndkint6RnpQGeo.jpg",
-   "extra": "2019",
-   "tmdbId": "movie/592867"
-  },
-  {
    "id": "a18f195d-686c-4c83-8617-59064828260d",
    "type": "film",
    "source": "netflix",
