@@ -7137,22 +7137,6 @@
    "cat": "drama"
   },
   {
-   "id": "37463f7f-f71c-45e1-bcc2-5ad85ee91830",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Goedam",
-   "title": "Goedam",
-   "date": "2022-04-15",
-   "firstDate": "2022-04-15",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/8uki437wGs5bOCnFOBf3x6xnnqe.jpg",
-   "extra": "2020",
-   "episodes": 1,
-   "tmdbId": "tv/107851",
-   "cat": "horror"
-  },
-  {
    "id": "20f1c4e2-6156-44c4-b901-87c48dc0f3e2",
    "type": "series",
    "source": "netflix",
