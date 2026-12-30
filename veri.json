@@ -8191,22 +8191,6 @@
    "cat": "scifi"
   },
   {
-   "id": "24f775eb-6b0a-4c74-84b5-8403e5746124",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "The King's Affection",
-   "title": "The King's Affection",
-   "date": "2021-12-04",
-   "firstDate": "2021-12-04",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/11zesPrRj06jiAx1lIVcg5ykQH5.jpg",
-   "extra": "2021",
-   "episodes": 1,
-   "tmdbId": "tv/129478",
-   "cat": "drama"
-  },
-  {
    "id": "1e1577a1-13f4-47d3-8059-c6f9192a82eb",
    "type": "film",
    "source": "netflix",
