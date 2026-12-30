@@ -14929,6 +14929,17 @@
    "rating": 0,
    "episodes": 12,
    "tmdbId": "tv/84958"
+  },
+  {
+   "id": "aaf7dadf-8e59-4819-94f0-06fc0013cacb",
+   "source": "manual",
+   "type": "film",
+   "title": "Supergirl",
+   "date": "2026-08-20",
+   "extra": "2026",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
