@@ -14145,20 +14145,6 @@
    "cat": "drama"
   },
   {
-   "id": "420fcbe4-974a-4583-a382-75d13b667386",
-   "source": "manual",
-   "type": "series",
-   "title": "Off Campus",
-   "date": "2026-09-30",
-   "extra": "2026",
-   "image": "https://image.tmdb.org/t/p/w500/tcPc5ZMBO4y2BtCJMe3o2nwZb2B.jpg",
-   "note": "",
-   "rating": 0,
-   "episodes": 1,
-   "tmdbId": "tv/273240",
-   "cat": "drama"
-  },
-  {
    "id": "ddd11e90-2689-4725-8bb5-6c7fec6050fc",
    "source": "manual",
    "type": "film",
