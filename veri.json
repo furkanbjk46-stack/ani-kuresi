@@ -14983,6 +14983,18 @@
    "rating": 0,
    "tmdbId": "movie/82700",
    "cat": "scifi"
+  },
+  {
+   "id": "55db3fd4-98d7-4206-aa87-a35ac297e915",
+   "source": "manual",
+   "type": "film",
+   "title": "Kral Arthur Kılıç Efsanesi",
+   "date": "2025-06-11",
+   "extra": "2017",
+   "image": "",
+   "note": "",
+   "rating": 0,
+   "cat": "scifi"
   }
  ]
 }
