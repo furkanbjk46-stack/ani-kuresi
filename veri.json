@@ -6646,22 +6646,6 @@
    "cat": "scifi"
   },
   {
-   "id": "fd20c1f3-53a3-4c96-8d78-e80d13df812e",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "My Liberation Notes",
-   "title": "My Liberation Notes",
-   "date": "2022-07-05",
-   "firstDate": "2022-06-13",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/mrOxruke1FI0Sx6v6BOdpu4yppZ.jpg",
-   "extra": "2022",
-   "episodes": 3,
-   "tmdbId": "tv/154887",
-   "cat": "drama"
-  },
-  {
    "id": "bcfd649e-a2e4-461c-b8b7-9fc9fa0e6caf",
    "type": "series",
    "source": "netflix",
