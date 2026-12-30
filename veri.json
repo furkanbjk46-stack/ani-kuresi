@@ -9427,22 +9427,6 @@
    "cat": "scifi"
   },
   {
-   "id": "0f8cc137-830a-4716-bcca-4147e4e19793",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Kingdom",
-   "title": "Kingdom",
-   "date": "2021-06-02",
-   "firstDate": "2021-06-02",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/c0kLtHi4K08asQkj48CWLxS3YY.jpg",
-   "extra": "2012",
-   "episodes": 1,
-   "tmdbId": "tv/46437",
-   "cat": "horror"
-  },
-  {
    "id": "15d14c56-313b-4a54-8ed7-4bbf1c250733",
    "type": "film",
    "source": "netflix",
