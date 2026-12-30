@@ -14912,6 +14912,17 @@
    "rating": 0,
    "episodes": 100,
    "tmdbId": "tv/1705"
+  },
+  {
+   "id": "f747e0a8-a81b-4069-bc70-be320bceab9d",
+   "source": "manual",
+   "type": "film",
+   "title": "Bol Şans İyi Eğlenceler Ölme",
+   "date": "2026-03-12",
+   "extra": "2025",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
