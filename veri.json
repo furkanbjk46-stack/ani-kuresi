@@ -7322,22 +7322,6 @@
    "cat": "drama"
   },
   {
-   "id": "aa38d8eb-2b38-4eab-9065-098eeeb94f27",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Crash Landing on You",
-   "title": "Crash Landing on You",
-   "date": "2022-03-20",
-   "firstDate": "2022-03-20",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/mvy18bPg93JNLwTQHHP2ZjPYP0A.jpg",
-   "extra": "2019",
-   "episodes": 2,
-   "tmdbId": "tv/94796",
-   "cat": "drama"
-  },
-  {
    "id": "a7f35c8f-e5c0-4ffe-8b0b-a1c63d4788b6",
    "type": "series",
    "source": "netflix",
