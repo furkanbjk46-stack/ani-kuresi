@@ -13827,21 +13827,6 @@
    "cat": "anim"
   },
   {
-   "id": "838e7778-cad4-43b9-927d-8263a1a9d4c6",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Z Nation: Misafirlerimiz Var",
-   "title": "Z Nation: Misafirlerimiz Var",
-   "date": "2018-10-08",
-   "firstDate": "2018-10-08",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/y4E5oRiHMTFkEB12IIcpbKbKzDW.jpg",
-   "extra": "1932",
-   "tmdbId": "movie/877",
-   "cat": "horror"
-  },
-  {
    "id": "95d837a6-e09f-4023-bcb1-a1c81a172834",
    "type": "film",
    "source": "netflix",
