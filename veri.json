@@ -14904,6 +14904,17 @@
    "note": "",
    "rating": 0,
    "tmdbId": "movie/299534"
+  },
+  {
+   "id": "259c112a-1c26-4f0a-9a66-ac2ab8766bc2",
+   "source": "manual",
+   "type": "film",
+   "title": "Avengers Doomsday",
+   "date": "2026-12-26",
+   "extra": "",
+   "image": "",
+   "note": "",
+   "rating": 0
   }
  ]
 }
