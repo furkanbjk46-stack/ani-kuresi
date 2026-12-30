@@ -5293,21 +5293,6 @@
    "cat": "drama"
   },
   {
-   "id": "27bcba54-8e66-4e27-a93c-c1c3dd5146fe",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Barış Akarsu Merhaba",
-   "title": "Barış Akarsu Merhaba",
-   "date": "2023-05-27",
-   "firstDate": "2023-05-27",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/3gYc7mLMN1zjDpXCJgA7UKEgeOJ.jpg",
-   "extra": "2022",
-   "tmdbId": "movie/982768",
-   "cat": "drama"
-  },
-  {
    "id": "fb260a00-3d05-45bb-8033-68cdffe60841",
    "type": "film",
    "source": "netflix",
