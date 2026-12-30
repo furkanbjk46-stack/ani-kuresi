@@ -15004,10 +15004,11 @@
    "title": "Ninjanın İntikamı",
    "date": "2018-06-08",
    "extra": "2009",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/6bCaLqTiisxUecZ5CcOQdmOWDEf.jpg",
    "note": "",
    "rating": 0,
-   "cat": "action"
+   "cat": "action",
+   "tmdbId": "movie/22832"
   }
  ]
 }
