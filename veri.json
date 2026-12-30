@@ -14549,18 +14549,6 @@
    "tmdbId": "movie/76757"
   },
   {
-   "id": "2cce3d44-5b7c-448b-a10d-8c74d7d1988b",
-   "source": "manual",
-   "type": "film",
-   "title": "Evrim",
-   "date": "2015-05-15",
-   "extra": "2001",
-   "image": "https://image.tmdb.org/t/p/w500/dwIrP544LxJtXToLpzkEa08pIMm.jpg",
-   "note": "",
-   "rating": 0,
-   "tmdbId": "movie/9397"
-  },
-  {
    "id": "a565ff11-1e4c-4585-ace9-009e5a1fa4ef",
    "source": "manual",
    "type": "film",
