@@ -11135,22 +11135,6 @@
    "cat": "drama"
   },
   {
-   "id": "11232f12-0ca1-405e-9afa-4668d4fd2569",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Reality Z",
-   "title": "Reality Z",
-   "date": "2020-06-13",
-   "firstDate": "2020-06-13",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/wJ56eshpiSkQUSqaCvCveKwnFNJ.jpg",
-   "extra": "2020",
-   "episodes": 3,
-   "tmdbId": "tv/104108",
-   "cat": "horror"
-  },
-  {
    "id": "14da163c-c840-4fcc-af57-7089307cb83d",
    "type": "film",
    "source": "netflix",
