@@ -8237,22 +8237,6 @@
    "cat": "scifi"
   },
   {
-   "id": "49161a38-a676-4af6-8492-485d0c11226f",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Light the Night",
-   "title": "Light the Night",
-   "date": "2021-11-28",
-   "firstDate": "2021-11-28",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/1ZKzcjkweKyITDcMgMrhL76LSca.jpg",
-   "extra": "2021",
-   "episodes": 1,
-   "tmdbId": "tv/130330",
-   "cat": "drama"
-  },
-  {
    "id": "c3848a16-c995-4dfe-8682-b890e990e623",
    "type": "series",
    "source": "netflix",
