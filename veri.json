@@ -5010,22 +5010,6 @@
    "cat": "anim"
   },
   {
-   "id": "77a0f9ae-22aa-44ea-8083-5f938e1776ed",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Celebrity",
-   "title": "Celebrity",
-   "date": "2023-07-01",
-   "firstDate": "2023-07-01",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/8ByqUYXl132OltM7066YY527Y6w.jpg",
-   "extra": "2023",
-   "episodes": 1,
-   "tmdbId": "tv/131305",
-   "cat": "drama"
-  },
-  {
    "id": "4b440c74-3725-4652-a333-47022e0d3328",
    "type": "film",
    "source": "netflix",
