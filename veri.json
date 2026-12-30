@@ -14991,10 +14991,11 @@
    "title": "Kral Arthur Kılıç Efsanesi",
    "date": "2025-06-11",
    "extra": "2017",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/gB9yom8oS4YsJ6YZe1lkeFcsDgs.jpg",
    "note": "",
    "rating": 0,
-   "cat": "scifi"
+   "cat": "scifi",
+   "tmdbId": "movie/274857"
   }
  ]
 }
