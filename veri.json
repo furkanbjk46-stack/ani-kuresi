@@ -4816,22 +4816,6 @@
    "cat": "drama"
   },
   {
-   "id": "e95ffc40-fc17-45b6-9a37-b20fe254f7f3",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Usher Evi'nin Çöküşü",
-   "title": "Usher Evi'nin Çöküşü",
-   "date": "2023-10-17",
-   "firstDate": "2023-10-17",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/8m8fcm2cyynEjxM2uoAA1UOMTdP.jpg",
-   "extra": "2023",
-   "episodes": 2,
-   "tmdbId": "tv/157065",
-   "cat": "horror"
-  },
-  {
    "id": "05846c03-b42e-4d63-b002-10a9bdd83100",
    "type": "series",
    "source": "netflix",
