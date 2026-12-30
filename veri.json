@@ -12344,22 +12344,6 @@
    "cat": "action"
   },
   {
-   "id": "c1f99995-c83c-404c-8a87-3e42f222d0a2",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "How I Met Your Mother",
-   "title": "How I Met Your Mother",
-   "date": "2019-08-20",
-   "firstDate": "2019-04-02",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/b34jPzmB0wZy7EjUZoleXOl2RRI.jpg",
-   "extra": "2005",
-   "episodes": 25,
-   "tmdbId": "tv/1100",
-   "cat": "anim"
-  },
-  {
    "id": "0e4f810c-7a5f-49f1-bd5d-7639aa2a31a8",
    "type": "film",
    "source": "netflix",
