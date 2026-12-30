@@ -8081,22 +8081,6 @@
    "cat": "anim"
   },
   {
-   "id": "31c32b22-8466-4a48-a979-69d7b68e75c6",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Rain or Shine",
-   "title": "Rain or Shine",
-   "date": "2021-12-10",
-   "firstDate": "2021-12-10",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/gLh0AA7W7cA4Ah4hFUy1uTtS5Bx.jpg",
-   "extra": "2017",
-   "episodes": 1,
-   "tmdbId": "tv/74829",
-   "cat": "drama"
-  },
-  {
    "id": "2671fd48-6063-45d7-800d-30966e6e2c0c",
    "type": "film",
    "source": "netflix",
