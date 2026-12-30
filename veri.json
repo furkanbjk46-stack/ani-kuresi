@@ -9391,22 +9391,6 @@
    "cat": "horror"
   },
   {
-   "id": "374c1bb7-c37d-4c99-8433-159e5c00d963",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Love Alarm",
-   "title": "Love Alarm",
-   "date": "2021-03-13",
-   "firstDate": "2021-03-13",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/ncJ7naaHoGabVHB4FriUXP9IW3t.jpg",
-   "extra": "2019",
-   "episodes": 3,
-   "tmdbId": "tv/89641",
-   "cat": "scifi"
-  },
-  {
    "id": "7e790ec9-930a-4a1d-908d-2d8ad4c418c8",
    "type": "series",
    "source": "netflix",
