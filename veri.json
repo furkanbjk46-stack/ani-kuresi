@@ -14937,9 +14937,10 @@
    "title": "Supergirl",
    "date": "2026-08-20",
    "extra": "2026",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/qXrV3K4aCENHlp7zbrDnGqci7wj.jpg",
    "note": "",
-   "rating": 0
+   "rating": 0,
+   "tmdbId": "movie/1081003"
   }
  ]
 }
