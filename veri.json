@@ -1985,22 +1985,6 @@
    "cat": "anim"
   },
   {
-   "id": "822f2ae4-a223-430c-a399-fdc9a66eda59",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Can This Love Be Translated?",
-   "title": "Can This Love Be Translated?",
-   "date": "2026-01-23",
-   "firstDate": "2026-01-23",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/ePz0D6B6wbxoLHsUtcaqfGx7E41.jpg",
-   "extra": "2026",
-   "episodes": 1,
-   "tmdbId": "tv/229891",
-   "cat": "drama"
-  },
-  {
    "id": "a5ea53a8-4614-480d-b3cd-5edc18f10291",
    "type": "film",
    "source": "netflix",
