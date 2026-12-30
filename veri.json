@@ -11058,22 +11058,6 @@
    "cat": "scifi"
   },
   {
-   "id": "95e775f4-d39d-430f-8655-be62439fc5c9",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Exatlon",
-   "title": "Exatlon",
-   "date": "2020-07-05",
-   "firstDate": "2020-07-05",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/gOyY7SFvCbozVK3R513CnuxtI95.jpg",
-   "extra": "2016",
-   "episodes": 10,
-   "tmdbId": "tv/81740",
-   "cat": "anim"
-  },
-  {
    "id": "6d019080-4b78-4a84-a3b2-c354d51cb024",
    "type": "series",
    "source": "netflix",
