@@ -14996,6 +14996,18 @@
    "rating": 0,
    "cat": "scifi",
    "tmdbId": "movie/274857"
+  },
+  {
+   "id": "46f308a2-1352-4c34-b8e3-91e0ebc76621",
+   "source": "manual",
+   "type": "film",
+   "title": "Ninjanın İntikamı",
+   "date": "2018-06-08",
+   "extra": "2009",
+   "image": "",
+   "note": "",
+   "rating": 0,
+   "cat": "action"
   }
  ]
 }
