@@ -9223,21 +9223,6 @@
    "cat": "action"
   },
   {
-   "id": "929a19f2-04d2-4b4f-901d-003f3a334f2d",
-   "type": "film",
-   "source": "netflix",
-   "nfTitle": "Sweet & Sour",
-   "title": "Sweet & Sour",
-   "date": "2021-07-22",
-   "firstDate": "2021-07-22",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/wv9zBDj3v8GsmHtfas8AUP902hg.jpg",
-   "extra": "1976",
-   "tmdbId": "movie/840208",
-   "cat": "drama"
-  },
-  {
    "id": "e2a9089b-3806-459f-827c-9b7d5e99e221",
    "type": "series",
    "source": "netflix",
