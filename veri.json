@@ -3941,22 +3941,6 @@
    "cat": "scifi"
   },
   {
-   "id": "8f275577-d1b5-4675-a87b-33c3fd5b4ffe",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Bridgerton",
-   "title": "Bridgerton",
-   "date": "2024-05-19",
-   "firstDate": "2024-05-19",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/uXTg565ahu9RwonCX1V2Hex1NU6.jpg",
-   "extra": "2020",
-   "episodes": 1,
-   "tmdbId": "tv/91239",
-   "cat": "drama"
-  },
-  {
    "id": "9d2197f5-f46e-4924-8642-42db346b499f",
    "type": "film",
    "source": "netflix",
