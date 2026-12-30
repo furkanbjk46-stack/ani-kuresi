@@ -7571,22 +7571,6 @@
    "cat": "horror"
   },
   {
-   "id": "c92b034d-abae-4fc3-865c-21ffd48952a7",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Inventing Anna",
-   "title": "Inventing Anna",
-   "date": "2022-03-01",
-   "firstDate": "2022-03-01",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/aZraQSnS9Dbvipv4WLJQ5xrhG3g.jpg",
-   "extra": "2022",
-   "episodes": 1,
-   "tmdbId": "tv/95665",
-   "cat": "drama"
-  },
-  {
    "id": "4233498b-9641-42ba-9341-7c9f90f1cc44",
    "type": "series",
    "source": "netflix",
