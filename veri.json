@@ -13766,19 +13766,6 @@
    "tmdbId": "movie/166426"
   },
   {
-   "id": "fc7099ea-1b81-4011-96da-1b6c21ccd4f1",
-   "source": "manual",
-   "type": "film",
-   "title": "Drakula",
-   "date": "2026-12-05",
-   "extra": "2025",
-   "image": "https://image.tmdb.org/t/p/w500/hCKkybW6EfSZoOW3xia9ZsQwaUd.jpg",
-   "note": "",
-   "rating": 0,
-   "firstDate": "2026-09-06",
-   "tmdbId": "movie/1246049"
-  },
-  {
    "id": "cb043f5e-690a-46d2-be8d-02d7d6416a73",
    "source": "manual",
    "type": "film",
