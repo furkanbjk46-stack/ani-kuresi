@@ -13761,19 +13761,6 @@
    "tmdbId": "movie/701387"
   },
   {
-   "id": "46061c69-f59c-4411-bc43-d1a5c8ffed5b",
-   "source": "manual",
-   "type": "series",
-   "title": "Shining Vale",
-   "date": "2026-11-13",
-   "extra": "2022",
-   "image": "https://image.tmdb.org/t/p/w500/hp2W5D5rahuFsZbm4gkgUhpHLLr.jpg",
-   "note": "",
-   "rating": 0,
-   "episodes": 3,
-   "tmdbId": "tv/136745"
-  },
-  {
    "id": "3fa4938b-11bd-47b0-924f-d54fd0409f07",
    "source": "manual",
    "type": "series",
