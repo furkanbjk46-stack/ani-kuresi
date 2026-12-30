@@ -5934,22 +5934,6 @@
    "cat": "drama"
   },
   {
-   "id": "94301e1b-95e2-446c-a657-686a5b41bac1",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Birthcare Center",
-   "title": "Birthcare Center",
-   "date": "2022-12-04",
-   "firstDate": "2022-12-04",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/whKwjM5hwCcFsKwBvRvTVVGr5BB.jpg",
-   "extra": "2020",
-   "episodes": 1,
-   "tmdbId": "tv/111292",
-   "cat": "drama"
-  },
-  {
    "id": "95d51155-9c46-4680-b23d-16e8a2b2f4d3",
    "type": "series",
    "source": "netflix",
