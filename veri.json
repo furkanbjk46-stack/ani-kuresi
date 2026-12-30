@@ -8549,22 +8549,6 @@
    "cat": "scifi"
   },
   {
-   "id": "4437ace0-94e1-4ff5-8cb9-18ee7c2984d7",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "The Chestnut Man",
-   "title": "The Chestnut Man",
-   "date": "2021-10-09",
-   "firstDate": "2021-10-09",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/wLZTY1apb8895dmj9QLHYRT51UZ.jpg",
-   "extra": "2021",
-   "episodes": 1,
-   "tmdbId": "tv/127865",
-   "cat": "drama"
-  },
-  {
    "id": "4a617375-880f-4249-901b-6bd374d8bbb8",
    "type": "series",
    "source": "netflix",
