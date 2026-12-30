@@ -4888,22 +4888,6 @@
    "cat": "anim"
   },
   {
-   "id": "b40dbc58-1586-4748-9c6c-220ab21f91a6",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "King the Land",
-   "title": "King the Land",
-   "date": "2023-07-19",
-   "firstDate": "2023-07-18",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/7LiOlsfy8rlD9BojJ8qSYqFh4e4.jpg",
-   "extra": "2023",
-   "episodes": 3,
-   "tmdbId": "tv/198004",
-   "cat": "drama"
-  },
-  {
    "id": "fc167e1e-c0e7-4555-8c07-5044b9298634",
    "type": "film",
    "source": "netflix",
