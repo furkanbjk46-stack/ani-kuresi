@@ -6476,22 +6476,6 @@
    "cat": "drama"
   },
   {
-   "id": "fd766731-273e-4919-bd24-30b585116b08",
-   "type": "series",
-   "source": "netflix",
-   "nfTitle": "Zeytin Ağacı",
-   "title": "Zeytin Ağacı",
-   "date": "2022-08-18",
-   "firstDate": "2022-08-18",
-   "rating": 0,
-   "note": "",
-   "image": "https://image.tmdb.org/t/p/w500/p2UqCeIEdDqq0MTR8HwGEfZfu6J.jpg",
-   "extra": "2022",
-   "episodes": 1,
-   "tmdbId": "tv/206180",
-   "cat": "drama"
-  },
-  {
    "id": "03a0c1b1-b3cb-4dab-811a-a0dc5c249baf",
    "type": "film",
    "source": "netflix",
