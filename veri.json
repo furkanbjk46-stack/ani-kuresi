@@ -1959,15 +1959,17 @@
    "source": "netflix",
    "nfTitle": "Rick and Morty",
    "title": "Rick and Morty",
-   "date": "2026-01-26",
+   "date": "2027-01-26",
    "firstDate": "2023-12-26",
    "rating": 0,
    "note": "",
    "image": "https://image.tmdb.org/t/p/w500/owhkU6KRqdXoUQpjV8uyZGPtX58.jpg",
    "extra": "2013",
-   "episodes": 81,
+   "episodes": 90,
    "tmdbId": "tv/60625",
-   "cat": "anim"
+   "cat": "anim",
+   "dateLocked": true,
+   "epLocked": true
   },
   {
    "id": "d01b0294-713a-4bd4-a5b2-679b553bc616",
