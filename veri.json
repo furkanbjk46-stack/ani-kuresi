@@ -15038,6 +15038,18 @@
    "rating": 0,
    "cat": "drama",
    "tmdbId": "movie/13"
+  },
+  {
+   "id": "968612e9-0dcb-4fdb-aa47-c1a0965b78ca",
+   "source": "manual",
+   "type": "film",
+   "title": "Harry Potter Ve Felsefe Taşı",
+   "date": "2027-01-02",
+   "extra": "2026",
+   "image": "",
+   "note": "",
+   "rating": 0,
+   "cat": "scifi"
   }
  ]
 }
