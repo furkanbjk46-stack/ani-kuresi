@@ -15033,10 +15033,11 @@
    "title": "Forrest Gump",
    "date": "2025-11-05",
    "extra": "1994",
-   "image": "",
+   "image": "https://image.tmdb.org/t/p/w500/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
    "note": "",
    "rating": 0,
-   "cat": ""
+   "cat": "drama",
+   "tmdbId": "movie/13"
   }
  ]
 }
