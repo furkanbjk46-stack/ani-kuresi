@@ -15025,6 +15025,18 @@
    "episodes": 15,
    "cat": "scifi",
    "tmdbId": "tv/82452"
+  },
+  {
+   "id": "42ca7489-8739-40ab-8a55-87fd760a10e1",
+   "source": "manual",
+   "type": "film",
+   "title": "Forrest Gump",
+   "date": "2025-11-05",
+   "extra": "1994",
+   "image": "",
+   "note": "",
+   "rating": 0,
+   "cat": ""
   }
  ]
 }
